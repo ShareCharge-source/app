@@ -127,7 +127,7 @@ class LoginScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              const Spacer(),
+              80.height,
               ActionSpawnWidget(
                 title: 'Don\'t have an account?',
                 actionTitle: 'Sign Up',

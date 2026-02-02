@@ -1,4 +1,4 @@
-package com.jordan.mygarage
+package com.vincent.sharecharge
 
 import io.flutter.embedding.android.FlutterActivity
 

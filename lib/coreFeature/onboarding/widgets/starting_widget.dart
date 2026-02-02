@@ -1,0 +1,56 @@
+/*
+ * @Author: Km Muzahid
+ * @Date: 2026-02-02 12:34:12
+ * @Email: km.muzahid@gmail.com
+ */
+/*
+ * @Author: Km Muzahid
+ * @Date: 2026-02-02 12:34:12
+ * @Email: km.muzahid@gmail.com
+ */
+import 'package:core_kit/button/common_button.dart';
+import 'package:core_kit/image/common_image.dart';
+import 'package:core_kit/utils/core_screen_utils.dart';
+import 'package:flutter/material.dart';
+import 'package:mygarage/config/color/app_color.dart';
+import 'package:mygarage/constant/app_string.dart';
+import 'package:mygarage/gen/assets.gen.dart';
+
+class StartingWidget extends StatelessWidget {
+  const StartingWidget({super.key, required this.onTap});
+  final Function() onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      height: double.infinity,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [AppColor.secondary, AppColor.primary],
+          stops: const [0.2, 0.9],
+        ),
+      ),
+      padding: EdgeInsets.symmetric(horizontal: 90.w),
+      child: Column(
+        children: [
+          const Spacer(),
+          CommonImage(src: Assets.images.appIcon.path, fill: BoxFit.contain),
+          const Spacer(),
+          CommonButton(
+            buttonWidth: double.infinity,
+            buttonRadius: 8,
+            buttonColor: const Color(0xFFB0F3BA),
+            borderColor: Colors.transparent,
+            titleColor: Colors.black,
+            titleText: AppString.get_started,
+            onTap: onTap,
+          ),
+          150.height,
+        ],
+      ),
+    );
+  }
+}

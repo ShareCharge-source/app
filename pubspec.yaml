@@ -9,12 +9,12 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  # core_kit:
-  #   path: C:\Users\KmMuzahid\Documents\others\core_kit
   core_kit:
-    git:
-      url: https://github.com/kmmuzahid/flutter_core_kit.git
-      ref: 1.0.11
+    path: C:\Users\KmMuzahid\Documents\others\core_kit
+  # core_kit:
+  #   git:
+  #     url: https://github.com/kmmuzahid/flutter_core_kit.git
+  #     ref: 1.0.11
 
   cupertino_icons: 
   auto_route: 
@@ -36,6 +36,7 @@ dev_dependencies:
   flutter_auto_size_text:
   change_app_package_name: 
   pin_code_fields:
+  rename_app: 
 
 
 flutter_icons:

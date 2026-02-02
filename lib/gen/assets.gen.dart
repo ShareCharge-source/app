@@ -34,6 +34,15 @@ class $AssetsImagesGen {
   /// File path: assets/images/category.svg
   String get category => 'assets/images/category.svg';
 
+  /// File path: assets/images/onboarding_1.svg
+  String get onboarding1 => 'assets/images/onboarding_1.svg';
+
+  /// File path: assets/images/onboarding_2.svg
+  String get onboarding2 => 'assets/images/onboarding_2.svg';
+
+  /// File path: assets/images/onboarding_3.svg
+  String get onboarding3 => 'assets/images/onboarding_3.svg';
+
   /// File path: assets/images/profile.svg
   String get profile => 'assets/images/profile.svg';
 
@@ -42,7 +51,16 @@ class $AssetsImagesGen {
       const AssetGenImage('assets/images/sample_1.png');
 
   /// List of all assets
-  List<dynamic> get values => [appIcon, back, category, profile, sample1];
+  List<dynamic> get values => [
+    appIcon,
+    back,
+    category,
+    onboarding1,
+    onboarding2,
+    onboarding3,
+    profile,
+    sample1,
+  ];
 }
 
 class Assets {

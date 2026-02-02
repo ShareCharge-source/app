@@ -10,7 +10,8 @@ import 'package:flutter/material.dart';
 import 'package:mygarage/config/color/app_color.dart';
 import 'package:mygarage/config/route/app_router.dart';
 import 'package:mygarage/config/route/app_router.gr.dart';
-import 'package:mygarage/coreFeature/auth/widgets/action_spawn_widget.dart';
+import 'package:mygarage/constant/app_string.dart' show AppString;
+import 'package:mygarage/coreFeature/onboarding/widgets/starting_widget.dart';
 import 'package:mygarage/gen/assets.gen.dart';
 
 @RoutePage()
@@ -21,114 +22,127 @@ class OnboardingScreen extends StatefulWidget {
   State<OnboardingScreen> createState() => _OnboardingScreenState();
 }
 
-class _OnboardingScreenState extends State<OnboardingScreen> {
+class _OnboardingScreenState extends State<OnboardingScreen> { 
+  bool showPages = false;
+  List<Map<String, String>> pages = [
+    {
+      'title': AppString.welcome_to_sharecharge,
+      'subtitle': AppString.find_ev_charging_points_and_rental_parking_spaces_easily,
+      'image': Assets.images.onboarding1,
+    },
+    {
+      'title': AppString.search_book_charging_points,
+      'subtitle': AppString.quickly_find_nearby_charging_stations_and_reserve_your_spot_directly,
+      'image': Assets.images.onboarding2,
+    },
+    {
+      'title': AppString.rent_your_parking_space,
+      'subtitle': AppString.earn_money_with_your_parking_spaces_by_offering_ev_charging,
+      'image': Assets.images.onboarding3,
+    },
+  ];
+
+  late PageController pageController;
+
+  @override
+  void initState() {
+    super.initState();
+    pageController = PageController(initialPage: 0);
+  }
+
   @override
   Widget build(BuildContext context) {
+ 
     return Scaffold(
-      body: Stack(
-        children: [
-          AppBar(backgroundColor: Colors.transparent),
-          // 1. Background Image Section
-          Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            height: MediaQuery.of(context).size.height * 0.45,
-            child: CommonImage(src: Assets.images.sample1.path),
-          ),
-
-          // 2. Content Card Section
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: Container(
-              height: MediaQuery.of(context).size.height * 0.6,
-              padding: EdgeInsets.symmetric(horizontal: 30.w, vertical: 20.h),
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [AppColor.background.withValues(alpha: .9), AppColor.background],
-                ),
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(30.r),
-                  topRight: Radius.circular(30.r),
-                ),
+      appBar: !showPages
+          ? null
+          : CommonAppBar(
+              height: 160,
+              disableBack: true,
+              hideBack: true,
+              linearGradientBackground: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [AppColor.secondary, AppColor.primary],
               ),
-              child: Column(
-                children: [
-                  10.height,
-
-                  CommonText(
-                    text: "Time To Get Your",
-                    textColor: AppColor.onPrimary,
-                    fontSize: 32,
-                    fontWeight: FontWeight.bold,
-                  ),
-                  CommonText(
-                    text: "Car Ranked.",
-                    textColor: AppColor.primary,
-                    fontSize: 36,
-                    fontWeight: FontWeight.bold,
-                  ),
-                  20.height,
-
-                  // Subtitle
-                  CommonText(
-                    text:
-                        "Discover exclusive builds, vote on the best designs, and earn rewards as you climb the ranks of the car community.",
-                    textAlign: TextAlign.center,
-                    textColor: AppColor.onPrimary,
-                    maxLines: 5,
-                    fontSize: 15,
-                    height: 1.5,
-                  ),
-                  const Spacer(),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    children: [
-                      _buildFeatureIcon(Icons.directions_car_filled_outlined, "Discover"),
-                      _buildFeatureIcon(Icons.how_to_vote_outlined, "Vote"),
-                      _buildFeatureIcon(Icons.leaderboard_outlined, "Rank Up"),
-                    ],
-                  ),
-                  20.height,
-
-                  CommonButton(
-                    buttonWidth: double.infinity, 
-                    titleText: "Get Started",
-                    onTap: () {
-                      appRouter.replace(const SignUpRoute());
-                    },
-                  ),
-                  20.height,
-
-                  ActionSpawnWidget(
-                    title: 'Already have an account?',
-                    actionTitle: 'Log In',
-                    onTap: () {
-                      appRouter.replace(const LoginRoute());
-                    },
-                  ),
-                  20.height,
-                ],
-              ),
+              bottomLeftRadius: 25,
+              bottomRightRadius: 25,
+              leadingAlignment: Alignment.topLeft,
+              titleAlignment: Alignment.bottomCenter,
+              titleWidget: CommonImage(src: Assets.images.appIcon.path, width: 215, height: 86),
             ),
-          ),
-        ],
-      ),
+      body: showPages
+          ? Column(
+              children: [
+                SizedBox(
+                  height: MediaQuery.of(context).size.height * 0.6, // 75% of screen
+                  child: PageView.builder(
+                    controller: pageController,
+                    itemCount: pages.length,
+                    itemBuilder: (context, index) {
+                      return _page(
+                        pages[index]['title']!,
+                        pages[index]['subtitle']!,
+                        pages[index]['image']!,
+                      );
+                    },
+                  ),
+                ), 
+                CommonButton(
+                  onTap: () {
+                    if (pageController.page == pages.length - 1) {
+                      appRouter.push(const LoginRoute());
+                    } else {
+                      pageController.nextPage(
+                        duration: const Duration(milliseconds: 300),
+                        curve: Curves.ease,
+                      );
+                    }
+                  },
+                  buttonWidth: 221,
+
+                  titleText: 'Next',
+                ), 
+              ],
+            )
+          : StartingWidget(
+              onTap: () {
+                setState(() {
+                  showPages = true;
+                });
+              },
+            ),
     );
   }
 
-  Widget _buildFeatureIcon(IconData icon, String label) {
+  Column _page(String title, String subtitle, String image) {
     return Column(
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
-        Container(
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(color: Colors.white.withOpacity(0.05), shape: BoxShape.circle),
-          child: Icon(icon, color: Colors.blue, size: 28),
+        Column(
+          children: [
+            CommonText(
+              text: title,
+              fontSize: 24.sp,
+              fontWeight: FontWeight.w600,
+              textAlign: TextAlign.left,
+              left: 10,
+              right: 10,
+            ),
+            CommonText(
+              text: subtitle,
+              fontSize: 16.sp,
+              fontWeight: FontWeight.w400,
+              textAlign: TextAlign.left,
+              left: 10,
+              right: 10,
+            ),
+          ],
         ),
-        const SizedBox(height: 8),
-        Text(label, style: const TextStyle(color: Colors.white, fontSize: 12)),
+        AspectRatio(
+          aspectRatio: 1,
+          child: CommonImage(src: image, width: double.infinity, fill: BoxFit.fitWidth),
+        ),
       ],
     );
   }
