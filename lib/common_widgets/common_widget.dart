@@ -7,8 +7,8 @@ Widget buildLabel(String text) {
     padding: const EdgeInsets.only(bottom: 8.0, left: 4),
     child: CommonText(
       text: text,
-      textColor: AppColor.onPrimary,
-      fontSize: 16,
+      textColor: AppColor.textGray,
+      fontSize: 12,
       fontWeight: FontWeight.w500,
     ),
   );

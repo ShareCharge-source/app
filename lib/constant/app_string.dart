@@ -12,6 +12,7 @@ class _AppString {
   static final _AppString instance = _AppString._();
   //splash screen
   final String get_started = 'Get Started';
+  final String continueString = 'Continue';
   final String welcome_to_sharecharge = 'Welcome to ShareCharge';
   final String find_ev_charging_points_and_rental_parking_spaces_easily =
       'Find EV charging points and rental parking spaces easily';
@@ -23,4 +24,30 @@ class _AppString {
 
   final String earn_money_with_your_parking_spaces_by_offering_ev_charging =
       'Earn money with your parking spaces by offering EV charging.';
+
+  //signin screen
+
+  final String sign_in_now = 'Sign In Now';
+  final String please_sign_in_to_continue_our_app = 'Please Sign in to Continue Our App';
+  final String forget_password = 'Forget Password?';
+  final String sign_in_as_parking_owner = 'Sign In as Parking Owner';
+  final String sign_in_as_ev_owner = 'Sign In as EV Owner';
+  final String or_continue_with = 'Or continue with';
+  final String dont_have_an_account = 'Don’t have an account?';
+  final String sign_up = 'Sign up';
+  final String privacy_policy = 'Privacy Policy';
+  final String terms_and_condition = 'Terms & Condition';
+
+  //singup
+  final String please_fill_the_details_and_create_account =
+      'Please Fill the Details and Create Account';
+
+  final String name = 'Name';
+  final String email = 'Email';
+  final String password = 'Password';
+  final String confirm_password = 'Confirm Password';
+  final String forgot_password = 'Forgot Password?';
+  final String have_you_already_an_account = 'Have you already an account?';
+  final String sign_in = 'Sign in';
+ 
 }

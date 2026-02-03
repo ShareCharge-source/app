@@ -8,7 +8,8 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 
 class AppColor {
-  static Color get background => const Color(0xFFFFFFFF);
+  static Color get background => const Color(0xFFF8FAF9);
+  static Color get white => const Color(0xFFFFFFFF);
   static Color get primary => const Color(0xFF146B3E);
   static Color get secondary => const Color(0xFF3BA54B);
   static Color get onPrimary => const Color(0xFFFFFFFF);
@@ -18,4 +19,5 @@ class AppColor {
   static Color get textSecondary => const Color(0xFF94A3B8);
   static Color get surfaceColor => const Color(0xFF1C2936);
   static Color get outlineColor => const Color(0xFFEEEEEE); 
+  static Color get textGray => const Color(0xFF94A3B8);
 }

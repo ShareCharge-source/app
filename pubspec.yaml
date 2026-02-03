@@ -21,7 +21,7 @@ dependencies:
   flutter_bloc: 
   get_it: 
   flutter_secure_storage: 
-  equatable:
+  equatable: 
 
 
 dev_dependencies:

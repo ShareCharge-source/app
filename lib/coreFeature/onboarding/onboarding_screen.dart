@@ -44,10 +44,23 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   late PageController pageController;
 
+  int pageIndex = 0;
+
   @override
   void initState() {
     super.initState();
     pageController = PageController(initialPage: 0);
+    pageController.addListener(() {
+      setState(() {
+        pageIndex = pageController.page!.round();
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    pageController.dispose();
+    super.dispose();
   }
 
   @override
@@ -88,10 +101,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     },
                   ),
                 ), 
+                10.height,
+                _pageIndicator(),
+                20.height,
+
                 CommonButton(
-                  onTap: () {
+                  onTap: () { 
                     if (pageController.page == pages.length - 1) {
-                      appRouter.push(const LoginRoute());
+                      appRouter.replace(const LoginRoute());
                     } else {
                       pageController.nextPage(
                         duration: const Duration(milliseconds: 300),
@@ -101,7 +118,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   },
                   buttonWidth: 221,
 
-                  titleText: 'Next',
+                  titleText: pageIndex == pages.length - 1 ? AppString.continueString : 'Next',
                 ), 
               ],
             )
@@ -112,6 +129,23 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 });
               },
             ),
+    );
+  }
+
+  Widget _pageIndicator() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: List.generate(pages.length, (index) {
+        return Container(
+          margin: const EdgeInsets.symmetric(horizontal: 4),
+          width: 8,
+          height: 8,
+          decoration: BoxDecoration(
+            color: pageIndex == index ? AppColor.primary : Colors.grey,
+            shape: BoxShape.circle,
+          ),
+        );
+      }),
     );
   }
 

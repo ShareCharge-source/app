@@ -1,5 +1,10 @@
 /*
  * @Author: Km Muzahid
+ * @Date: 2026-02-01 09:37:24
+ * @Email: km.muzahid@gmail.com
+ */
+/*
+ * @Author: Km Muzahid
  * @Date: 2026-01-08 12:44:55
  * @Email: km.muzahid@gmail.com
  */
@@ -7,11 +12,13 @@ import 'package:auto_route/auto_route.dart';
 import 'package:core_kit/core_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mygarage/common_widgets/appbar/appbar_gradient_expanded.dart';
 import 'package:mygarage/common_widgets/common_widget.dart';
 import 'package:mygarage/config/bloc/cubit_scope.dart';
 import 'package:mygarage/config/color/app_color.dart';
 import 'package:mygarage/config/route/app_router.dart';
 import 'package:mygarage/config/route/app_router.gr.dart';
+import 'package:mygarage/constant/app_string.dart';
 import 'package:mygarage/constant/constants.dart';
 import 'package:mygarage/coreFeature/auth/cubit/auth_cubit.dart';
 import 'package:mygarage/coreFeature/auth/cubit/auth_flow_cubit.dart';
@@ -26,33 +33,32 @@ class LoginScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const CommonAppBar(disableBack: true, hideBack: true),
+      appBar: AppBarGradientExpanded(hideBack: true),
       body: FormBuilder(
         entity: LoginEntity(),
         builder: (context, formKey, entity) => Padding(
           padding: Constants.bodyPadding,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Center(child: CommonImage(size: 80, src: Assets.images.appIcon.path)),
-              40.height,
+            children: [ 
+
+              20.height,
               CommonText(
-                text: "Welcome Back!",
-                textColor: AppColor.onPrimary,
-                fontSize: 28.sp,
-                fontWeight: FontWeight.bold,
+                text: AppString.sign_in_now,
+                fontSize: 18.sp,
+                fontWeight: FontWeight.w500,
               ).center,
-              const CommonText(
-                text: "Please log in to continue",
-                textColor: Colors.white70,
-                fontSize: 16,
+              CommonText(
+                text: AppString.please_sign_in_to_continue_our_app,
+                fontSize: 14,
+                textColor: AppColor.textGray,
               ).center,
               40.height,
 
               // Email Field
-              buildLabel("Email Address"),
+              buildLabel(AppString.email),
               CommonTextField(
-                hintText: "Enter email address here...",
+                hintText: AppString.email,
                 validationType: ValidationType.validateEmail,
                 prefixIcon: const Icon(Icons.email_outlined),
                 onSaved: (value, controller) => entity.email = value,
@@ -60,9 +66,9 @@ class LoginScreen extends StatelessWidget {
               20.height,
 
               // Password Field
-              buildLabel("Password"),
+              buildLabel(AppString.password),
               CommonTextField(
-                hintText: "Enter password here...",
+                hintText: AppString.password,
                 validationType: ValidationType.validatePassword,
                 prefixIcon: const Icon(Icons.lock_outline),
                 onSaved: (value, controller) => entity.password = value,
@@ -81,9 +87,14 @@ class LoginScreen extends StatelessWidget {
                   );
                 },
                 child: CommonText(
-                  text: "Forgot Password?",
-                  textColor: AppColor.primary,
-                  fontSize: 16,
+                  text: AppString.forgot_password,
+                  textColor: AppColor.errorColor,
+                  fontSize: 12,
+                  style: TextStyle(
+                    decoration: TextDecoration.underline,
+                    decorationThickness: 2,
+                    decorationColor: AppColor.errorColor,
+                  ),
                   fontWeight: FontWeight.bold,
                 ).end,
               ),
@@ -93,7 +104,22 @@ class LoginScreen extends StatelessWidget {
               CubitScope(
                 create: () => AuthFlowCubit(context.read<AuthCubit>()),
                 builder: (context, cubit, state) {
-                  return CommonButton(
+                  return Column(
+                    children: [
+                      CommonButton(
+                        isLoading: state,
+                        onTap: () {
+                          // formKey.currentState?.save();
+                          // if ((formKey.currentState?.validate() ?? false)) {
+                          cubit.login(entity);
+                          // }
+                        },
+                        titleText: AppString.sign_in_as_parking_owner,
+                        buttonWidth: double.infinity,
+                      ),
+                      20.height,
+
+                      CommonButton(
                     isLoading: state,
                     onTap: () {
                       formKey.currentState?.save();
@@ -101,40 +127,61 @@ class LoginScreen extends StatelessWidget {
                         cubit.login(entity);
                       }
                     },
-                    titleText: "Log In",
-                    buttonWidth: double.infinity,
+                        titleText: AppString.sign_in_as_ev_owner,
+                        buttonColor: AppColor.background,
+                        titleColor: AppColor.textGray,
+                        borderColor: AppColor.textGray,
+                        buttonWidth: double.infinity,
+                      ),
+
+                      25.height,
+                      Center(
+                        child: CommonText(
+                          text: AppString.or_continue_with,
+                          textColor: AppColor.textGray,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      10.height,
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          GestureDetector(
+                            onTap: () {},
+                            child: CommonImage(
+                              size: 38,
+                              fill: BoxFit.contain,
+                              src: Assets.images.google,
+                            ),
+                          ),
+                          20.width,
+                          GestureDetector(
+                            onTap: () {
+                              
+                            },
+                            child: CommonImage(
+                              size: 33,
+                              fill: BoxFit.contain,
+                              src: Assets.images.apple.path,
+                            ),
+                          ), 
+                        ],
+                      ),
+                    ],
                   );
                 },
               ),
 
-              25.height,
-              const Center(
-                child: Text("OR", style: TextStyle(color: Colors.white38)),
-              ),
-              25.height,
-
-              // Google Login Button
-              SizedBox(
-                width: double.infinity,
-                height: 55,
-                child: OutlinedButton.icon(
-                  onPressed: () {},
-                  icon: const Icon(Icons.g_mobiledata, size: 30, color: Colors.white),
-                  label: const Text("Log in With Google", style: TextStyle(color: Colors.white)),
-                  style: OutlinedButton.styleFrom(
-                    side: const BorderSide(color: Colors.white24),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
-                  ),
-                ),
-              ),
-              80.height,
+              60.height,
               ActionSpawnWidget(
-                title: 'Don\'t have an account?',
-                actionTitle: 'Sign Up',
+                title: AppString.dont_have_an_account,
+                actionTitle: AppString.sign_up,
                 onTap: () {
-                  appRouter.replace(const SignUpRoute());
+                  appRouter.push(const SignUpRoute());
                 },
               ).center,
+
 
               50.height,
             ],

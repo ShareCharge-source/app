@@ -28,11 +28,17 @@ class $AssetsImagesGen {
   AssetGenImage get appIcon =>
       const AssetGenImage('assets/images/app_icon.png');
 
+  /// File path: assets/images/apple.png
+  AssetGenImage get apple => const AssetGenImage('assets/images/apple.png');
+
   /// File path: assets/images/back.svg
   String get back => 'assets/images/back.svg';
 
   /// File path: assets/images/category.svg
   String get category => 'assets/images/category.svg';
+
+  /// File path: assets/images/google.svg
+  String get google => 'assets/images/google.svg';
 
   /// File path: assets/images/onboarding_1.svg
   String get onboarding1 => 'assets/images/onboarding_1.svg';
@@ -53,8 +59,10 @@ class $AssetsImagesGen {
   /// List of all assets
   List<dynamic> get values => [
     appIcon,
+    apple,
     back,
     category,
+    google,
     onboarding1,
     onboarding2,
     onboarding3,

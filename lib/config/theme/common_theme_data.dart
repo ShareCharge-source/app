@@ -6,8 +6,12 @@
 import 'package:flutter/material.dart';
 import 'package:mygarage/config/color/app_color.dart';
 
-String fontFamily = 'Poppins';
-final TextTheme baseTextTheme = ThemeData.light().textTheme.apply(fontFamily: fontFamily);
+String fontFamily = 'Inter';
+final TextTheme baseTextTheme = ThemeData.light().textTheme.apply(
+  fontFamily: fontFamily,
+  displayColor: Colors.black,
+  bodyColor: Colors.black,
+);
 final ThemeData commonThemeData = ThemeData(
   useMaterial3: true,
   scaffoldBackgroundColor: AppColor.background,
@@ -26,14 +30,16 @@ final ThemeData commonThemeData = ThemeData(
   ),
   inputDecorationTheme: InputDecorationTheme(
     filled: true,
-    fillColor: Colors.transparent,
+    fillColor: AppColor.white,
     border: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(40),
+      borderRadius: BorderRadius.circular(8),
       borderSide: BorderSide(color: AppColor.outlineColor, width: 1.5),
     ),
 
     hintStyle: TextStyle(
-      color: AppColor.textSecondary,
+      color: Colors.grey.shade500,
+      fontSize: 12,
+      fontWeight: FontWeight.w400,
       fontStyle: FontStyle.normal,
     ), //hint and prefix color
   ),
