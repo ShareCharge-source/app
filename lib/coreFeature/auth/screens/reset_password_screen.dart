@@ -45,7 +45,7 @@ class ResetPasswordScreen extends StatelessWidget {
                 ).center,
 
                 // Password Field
-                buildLabel("Password"),
+                const BuildLabel("Password"),
                 CommonTextField(
                   hintText: "Enter password here...",
                   validationType: ValidationType.validatePassword,
@@ -53,7 +53,7 @@ class ResetPasswordScreen extends StatelessWidget {
                   onSaved: (value, controller) => entity.password = value,
                 ),
                 10.height,
-                buildLabel("Confirm Password"),
+                const BuildLabel("Confirm Password"),
                 CommonTextField(
                   hintText: "Enter confirm password here...",
                   originalPassword: () => entity.password ?? '',

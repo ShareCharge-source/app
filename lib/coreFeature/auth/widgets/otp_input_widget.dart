@@ -103,7 +103,8 @@ class _OtpVerifyWidgetState extends State<OtpInputWidget> {
 
   Widget _otpBuilder(BuildContext context) {
     return PinCodeTextField(  
-      cursorColor: getTheme.textSelectionTheme.cursorColor,
+      cursorColor: AppColor.primary,
+      backgroundColor: AppColor.background,
       textStyle: getTheme.textTheme.bodyMedium?.copyWith(fontSize: 25, color: AppColor.primary),
       appContext: context,
       autoFocus: true,
@@ -111,13 +112,14 @@ class _OtpVerifyWidgetState extends State<OtpInputWidget> {
         otp = value;
       },
       pinTheme: PinTheme(
+        
         shape: PinCodeFieldShape.box,
         borderRadius: BorderRadius.circular(4),
         fieldHeight: 40,
         fieldWidth: 40,
-        activeFillColor: Colors.transparent,
-        selectedFillColor: Colors.transparent,
-        inactiveFillColor: Colors.transparent,
+        activeFillColor: AppColor.background,
+        selectedFillColor: AppColor.background,
+        inactiveFillColor: AppColor.background,
         borderWidth: 0.1,
         selectedColor: getTheme.primaryColor.withAlpha(80),
         activeColor: getTheme.primaryColor.withAlpha(80),

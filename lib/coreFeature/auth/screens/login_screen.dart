@@ -20,6 +20,7 @@ import 'package:mygarage/config/route/app_router.dart';
 import 'package:mygarage/config/route/app_router.gr.dart';
 import 'package:mygarage/constant/app_string.dart';
 import 'package:mygarage/constant/constants.dart';
+import 'package:mygarage/constant/enums.dart';
 import 'package:mygarage/coreFeature/auth/cubit/auth_cubit.dart';
 import 'package:mygarage/coreFeature/auth/cubit/auth_flow_cubit.dart';
 import 'package:mygarage/coreFeature/auth/entity/login_entity.dart';
@@ -40,8 +41,7 @@ class LoginScreen extends StatelessWidget {
           padding: Constants.bodyPadding,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [ 
-
+            children: [
               20.height,
               CommonText(
                 text: AppString.sign_in_now,
@@ -56,7 +56,7 @@ class LoginScreen extends StatelessWidget {
               40.height,
 
               // Email Field
-              buildLabel(AppString.email),
+              BuildLabel(AppString.email),
               CommonTextField(
                 hintText: AppString.email,
                 validationType: ValidationType.validateEmail,
@@ -66,7 +66,7 @@ class LoginScreen extends StatelessWidget {
               20.height,
 
               // Password Field
-              buildLabel(AppString.password),
+              BuildLabel(AppString.password),
               CommonTextField(
                 hintText: AppString.password,
                 validationType: ValidationType.validatePassword,
@@ -78,7 +78,7 @@ class LoginScreen extends StatelessWidget {
                 onTap: () {
                   final email = entity.email ?? '';
                   appRouter.push(
-                    SendOtpRoute( 
+                    SendOtpRoute(
                       onSuccess: ({required email, required token}) {
                         appRouter.push(ResetPasswordRoute(verificationToken: token, email: email));
                       },
@@ -87,7 +87,7 @@ class LoginScreen extends StatelessWidget {
                   );
                 },
                 child: CommonText(
-                  text: AppString.forgot_password,
+                  text: AppString.forget_password,
                   textColor: AppColor.errorColor,
                   fontSize: 12,
                   style: TextStyle(
@@ -109,6 +109,7 @@ class LoginScreen extends StatelessWidget {
                       CommonButton(
                         isLoading: state,
                         onTap: () {
+                          entity.role = Role.parkingOwner;
                           // formKey.currentState?.save();
                           // if ((formKey.currentState?.validate() ?? false)) {
                           cubit.login(entity);
@@ -120,13 +121,14 @@ class LoginScreen extends StatelessWidget {
                       20.height,
 
                       CommonButton(
-                    isLoading: state,
-                    onTap: () {
-                      formKey.currentState?.save();
-                      if ((formKey.currentState?.validate() ?? false)) {
-                        cubit.login(entity);
-                      }
-                    },
+                        isLoading: state,
+                        onTap: () {
+                          entity.role = Role.evOwner;
+                          formKey.currentState?.save();
+                          // if ((formKey.currentState?.validate() ?? false)) {
+                          cubit.login(entity);
+                          // }
+                        },
                         titleText: AppString.sign_in_as_ev_owner,
                         buttonColor: AppColor.background,
                         titleColor: AppColor.textGray,
@@ -157,15 +159,13 @@ class LoginScreen extends StatelessWidget {
                           ),
                           20.width,
                           GestureDetector(
-                            onTap: () {
-                              
-                            },
+                            onTap: () {},
                             child: CommonImage(
                               size: 33,
                               fill: BoxFit.contain,
                               src: Assets.images.apple.path,
                             ),
-                          ), 
+                          ),
                         ],
                       ),
                     ],
@@ -181,7 +181,6 @@ class LoginScreen extends StatelessWidget {
                   appRouter.push(const SignUpRoute());
                 },
               ).center,
-
 
               50.height,
             ],

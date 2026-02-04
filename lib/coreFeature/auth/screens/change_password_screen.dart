@@ -19,7 +19,7 @@ class ChangePasswordScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return Scaffold( 
       appBar: const CommonAppBar(title: "Change Password", actions: [NotificationIconWidget()]),
       body: Padding(
         padding: Constants.bodyPadding,
@@ -44,7 +44,7 @@ class ChangePasswordScreen extends StatelessWidget {
             20.height,
 
             // Password Field
-            buildLabel("Current password"),
+            const BuildLabel("Current password"),
             CommonTextField(
               hintText: "Enter current password here...",
               validationType: ValidationType.validatePassword,
@@ -52,7 +52,7 @@ class ChangePasswordScreen extends StatelessWidget {
               onSaved: (value, controller) {},
             ),
             10.height,
-            buildLabel("New password"),
+            const BuildLabel("New password"),
             CommonTextField(
               hintText: "Enter new password here...",
               validationType: ValidationType.validatePassword,
@@ -60,7 +60,7 @@ class ChangePasswordScreen extends StatelessWidget {
               onSaved: (value, controller) {},
             ),
             10.height,
-            buildLabel("Confirm new password"),
+            const BuildLabel("Confirm new password"),
             CommonTextField(
               hintText: "Enter confirm new password here...",
               validationType: ValidationType.validatePassword,

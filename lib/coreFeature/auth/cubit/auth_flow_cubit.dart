@@ -6,6 +6,9 @@
 import 'package:mygarage/config/bloc/safe_cubit.dart';
 import 'package:mygarage/config/route/app_router.dart';
 import 'package:mygarage/config/route/app_router.gr.dart';
+import 'package:mygarage/config/storage/storage.dart';
+import 'package:mygarage/config/storage/storage_key.dart';
+import 'package:mygarage/constant/enums.dart';
 import 'package:mygarage/coreFeature/auth/cubit/auth_cubit.dart';
 import 'package:mygarage/coreFeature/auth/entity/forget_pass_entity.dart';
 import 'package:mygarage/coreFeature/auth/entity/login_entity.dart';
@@ -19,7 +22,9 @@ class AuthFlowCubit extends SafeCubit<bool> {
 
   Future<void> login(LoginEntity entity) async {
     //remove it on integration
+    StorageService.instance.role = entity.role!.name;
     appRouter.replaceAll([const NavigationRoute()]);
+
     //uncomment it on integration
     // emit(true);
     // final result = await _authRepository.login(entity);
@@ -49,12 +54,15 @@ class AuthFlowCubit extends SafeCubit<bool> {
 
   Future<void> signup(SignUpEntity entity) async {
     //remove it on integration
+
     appRouter.push(
       SendOtpRoute(
         onSuccess: ({required email, required token}) async {
+          print('OTP Verified Successfully. Token: $token, Email: $email Role: ${entity.role}');
           final loginEntity = LoginEntity();
           loginEntity.email = email;
           loginEntity.password = entity.password;
+          loginEntity.role = entity.role;
           login(loginEntity);
         },
         username: entity.email!,

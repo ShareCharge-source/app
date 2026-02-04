@@ -46,8 +46,14 @@ class _AppString {
   final String email = 'Email';
   final String password = 'Password';
   final String confirm_password = 'Confirm Password';
-  final String forgot_password = 'Forgot Password?';
+  final String forgot_password_title = 'Forgot Password!';
   final String have_you_already_an_account = 'Have you already an account?';
   final String sign_in = 'Sign in';
+
+final String sign_up_as_parking_owner = 'Sign Up as Parking Owner';
+  final String sign_up_as_ev_owner = 'Sign Up as EV Owner';
+
+  final String enter_your_email_account_to_rest_your_password =
+      'Enter Your Email Account to Rest Your Password';
  
 }

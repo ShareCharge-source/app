@@ -41,7 +41,7 @@ class _OtpSendState extends State<OtpSend> {
             //   child: CommonPhoneNumberTextFiled(controller: controller, countryChange: (value) {}),
             // ),
             // 12.height,
-            40.height,
+            10.height,
             const Align(
               alignment: Alignment.centerLeft,
               child: CommonText(text: 'Email Address', textColor: Colors.white, fontSize: 14),
@@ -61,8 +61,7 @@ class _OtpSendState extends State<OtpSend> {
               builder: (context, cubit, state) {
                 return CommonButton(
                   titleText: 'Send OTP',
-                  isLoading: state.isLoading,
-                  buttonRadius: 40,
+                  isLoading: state.isLoading, 
                   buttonWidth: double.infinity,
                   titleSize: 12,
                   titleWeight: FontWeight.w500,

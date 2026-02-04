@@ -14,6 +14,7 @@ import 'package:mygarage/config/route/app_router.dart';
 import 'package:mygarage/config/route/app_router.gr.dart';
 import 'package:mygarage/constant/app_string.dart';
 import 'package:mygarage/constant/constants.dart';
+import 'package:mygarage/constant/enums.dart';
 import 'package:mygarage/coreFeature/auth/cubit/auth_cubit.dart';
 import 'package:mygarage/coreFeature/auth/cubit/auth_flow_cubit.dart';
 import 'package:mygarage/coreFeature/auth/entity/signup_entity.dart';
@@ -50,7 +51,7 @@ class SignUpScreen extends StatelessWidget {
                 20.height,
         
                 // Email Field
-                buildLabel(AppString.name),
+                BuildLabel(AppString.name),
                 CommonTextField(
                   hintText: AppString.name,
                   validationType: ValidationType.validateRequired,
@@ -59,7 +60,7 @@ class SignUpScreen extends StatelessWidget {
                 ),
                 10.height,
                 // Email Field
-                buildLabel(AppString.email),
+                BuildLabel(AppString.email),
                 CommonTextField(
                   hintText: AppString.email,
                   validationType: ValidationType.validateEmail,
@@ -69,7 +70,7 @@ class SignUpScreen extends StatelessWidget {
                 10.height,
         
                 // Password Field
-                buildLabel(AppString.password),
+                BuildLabel(AppString.password),
                 CommonTextField(
                   hintText: AppString.password,
                   validationType: ValidationType.validatePassword,
@@ -79,7 +80,7 @@ class SignUpScreen extends StatelessWidget {
                 10.height,
         
                 // Password Field
-                buildLabel(AppString.confirm_password),
+                BuildLabel(AppString.confirm_password),
                 CommonTextField(
                   hintText: AppString.confirm_password,
                   originalPassword: () => entity.password ?? '',
@@ -87,31 +88,55 @@ class SignUpScreen extends StatelessWidget {
                   prefixIcon: const Icon(Icons.lock_outline),
                   onSaved: (value, controller) => entity.confirmPassword = value,
                 ),
-                10.height,
-                CubitScope(
-                  create: () => AuthFlowCubit(AuthCubit()),
-                  builder: (context, cubit, state) {
-                    return CommonButton(
-                      onTap: () {
-                        formKey.currentState?.save();
-                        if ((formKey.currentState?.validate() ?? false) && entity.isAgree) {
-                          cubit.signup(entity);
-                        }
-                      },
-                      isLoading: state,
-                      titleText: AppString.sign_up,
-                      buttonWidth: double.infinity,
-                    );
-                  },
-                ),
-        
-                30.height,
+                20.height,
                 TermsAgreementWidget(
                   onChanged: (value) {
                     entity.isAgree = value;
                   },
                 ),
+                20.height,
+
+                CubitScope(
+                  create: () => AuthFlowCubit(AuthCubit()),
+                  builder: (context, cubit, state) {
+                    return Column(
+                      children: [
+                        CommonButton(
+                          onTap: () {
+                            formKey.currentState?.save();
+                            // if ((formKey.currentState?.validate() ?? false) && entity.isAgree) {
+                            entity.role = Role.parkingOwner;
+                            cubit.signup(entity);
+                            // }
+                          },
+                          isLoading: state,
+                          titleText: AppString.sign_up_as_parking_owner,
+                          buttonWidth: double.infinity,
+                        ),
+                        20.height,
+                        CommonButton(
+                          borderColor: AppColor.textGray,
+                          borderWidth: 1.5,
+                          buttonColor: AppColor.background,
+                          titleColor: AppColor.textGray,
+                          onTap: () {
+                            formKey.currentState?.save();
+                            // if ((formKey.currentState?.validate() ?? false) && entity.isAgree) {
+                            entity.role = Role.evOwner;
+                            cubit.signup(entity);
+                            // }
+                          },
+                          isLoading: state,
+                          titleText: AppString.sign_in_as_ev_owner,
+                          buttonWidth: double.infinity,
+                        ),
+                      ],
+                    );
+                  },
+                ),
         
+                30.height,
+              
                 ActionSpawnWidget(
                   title: AppString.have_you_already_an_account,
                   actionTitle: AppString.sign_in,

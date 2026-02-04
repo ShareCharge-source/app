@@ -8,6 +8,7 @@ import 'package:mygarage/config/route/app_router.dart';
 import 'package:mygarage/config/route/app_router.gr.dart'
     show LoginRoute, NavigationRoute, OnboardingRoute;
 import 'package:mygarage/config/storage/storage_key.dart';
+import 'package:mygarage/constant/enums.dart';
 import 'package:mygarage/coreFeature/auth/cubit/auth_state.dart';
 import 'package:mygarage/coreFeature/auth/repository/auth_repository.dart';
 
@@ -20,14 +21,30 @@ class AuthCubit extends SafeCubit<AuthState> {
     // await StorageService.instance.clearDb();
     await Future.delayed(_delaySplash);
 
-    final accessToken = await StorageService.instance.accessToken;
-    final refreshToken = await StorageService.instance.refreshToken;
-    if ((accessToken?.isNotEmpty ?? false) && (refreshToken?.isNotEmpty ?? false)) {
-      emit(AuthState(accessToken: accessToken!, refreshToken: refreshToken!));
-      appRouter.replaceAll([const NavigationRoute()]);
-    } else {
-      appRouter.replace(const OnboardingRoute());
+    final roleData = await StorageService.instance.role;
+    if (roleData != null) {
+      Role? role;
+      if (roleData == Role.parkingOwner.name) {
+        role = Role.parkingOwner;
+      } else if (roleData == Role.evOwner.name) {
+        role = Role.evOwner;
+      }
+      if (role != null) {
+        emit(AuthState(role: role));
+        appRouter.replaceAll([const NavigationRoute()]);
+        return;
+      }
     }
+    appRouter.replace(const OnboardingRoute());
+
+    // final accessToken = await StorageService.instance.accessToken;
+    // final refreshToken = await StorageService.instance.refreshToken;
+    // if ((accessToken?.isNotEmpty ?? false) && (refreshToken?.isNotEmpty ?? false)) {
+    //   emit(AuthState(accessToken: accessToken!, refreshToken: refreshToken!, role: Role.));
+    //   appRouter.replaceAll([const NavigationRoute()]);
+    // } else {
+    //   appRouter.replace(const OnboardingRoute());
+    // }
   }
 
   Future<void> updateTokens(String accessToken, String refreshToken) async {
@@ -36,17 +53,19 @@ class AuthCubit extends SafeCubit<AuthState> {
     StorageService.instance.refreshToken = refreshToken;
   }
 
-  void logout() async {
-    final result = await _authRepository.logout(
-      refreshToken: state.refreshToken,
-      accessToken: state.accessToken,
-    );
-    if (result.isSuccess) {
-      clearTokens();
-    }
+  Future<void> logout() async {
+    // final result = await _authRepository.logout(
+    //   refreshToken: state.refreshToken,
+    //   accessToken: state.accessToken,
+    // );
+    // if (result.isSuccess) {
+    //   clearTokens();
+    // }
+
+    clearTokens();
   }
 
-  void clearTokens() async {
+  Future<void> clearTokens() async {
     await StorageService.instance.clearDb();
     emit(const AuthState());
     appRouter.replaceAll([const LoginRoute()]);
