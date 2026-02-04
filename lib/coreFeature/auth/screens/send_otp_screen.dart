@@ -66,7 +66,7 @@ class SendOtpScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     CommonText(
-                      text: 'Enter verification code',
+                      text: AppString.otp_verification.toUpperCase(),
                       style: getTheme.textTheme.bodyLarge,
                       alignment: MainAxisAlignment.center,
                     ),
@@ -81,15 +81,23 @@ class SendOtpScreen extends StatelessWidget {
                 ),
               ],
               if (state.isOtpSent)
+                ...[
                 CommonText(
                   text:
-                      'Verification code has been sent to ${username.isNotEmpty ? username : state.username}',
-                  fontSize: 12,
+                      '${AppString.verification_code_has_been_sent_to} ${username.isNotEmpty ? username : state.username}',
+                  fontSize: 14,
                   textColor: AppColor.textSecondary,
                   isDescription: true,
                   alignment: MainAxisAlignment.center,
                 ),
               20.height,
+                CommonText(
+                  text: AppString.enter_verification_code,
+                  textColor: AppColor.textGray,
+                  fontSize: 12,
+                ).start,
+              ],
+              4.height,
               AnimatedCrossFade(
                 firstChild: OtpSend(
                   username: showSendToField ? username : null,

@@ -29,7 +29,7 @@ class ProfileScreen extends StatelessWidget {
                       Stack(
                         children: [
                           CommonImage(
-                            src: Assets.images.sample1.path,
+                            src: Assets.images.mapSampleImage.path,
                             size: 100,
                             borderRadius: 100,
                             fill: BoxFit.contain,

@@ -3,8 +3,6 @@
  * @Date: 2026-01-07 14:20:59
  * @Email: km.muzahid@gmail.com
  */
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 
 class AppColor {
@@ -17,7 +15,7 @@ class AppColor {
   static Color get errorColor => const Color(0xFFEF4444);
   static Color get warningColor => const Color(0xFFD97706);
   static Color get textSecondary => const Color(0xFF94A3B8);
-  static Color get surfaceColor => const Color(0xFF1C2936);
+  static Color get surfaceColor => Colors.white; //bottom naviagation bar
   static Color get outlineColor => const Color(0xFFEEEEEE); 
   static Color get textGray => const Color(0xFF94A3B8);
 }

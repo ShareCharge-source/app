@@ -42,7 +42,7 @@ final ThemeData commonThemeData = ThemeData(
       fontWeight: FontWeight.w400,
       fontStyle: FontStyle.normal,
     ), //hint and prefix color
-  ),
+  ), 
 
   elevatedButtonTheme: ElevatedButtonThemeData(
     style: ElevatedButton.styleFrom(

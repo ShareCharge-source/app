@@ -1,5 +1,10 @@
 /*
  * @Author: Km Muzahid
+ * @Date: 2026-02-01 09:37:24
+ * @Email: km.muzahid@gmail.com
+ */
+/*
+ * @Author: Km Muzahid
  * @Date: 2026-01-12 16:57:56
  * @Email: km.muzahid@gmail.com
  */
@@ -7,13 +12,14 @@ import 'package:auto_route/auto_route.dart';
 import 'package:core_kit/core_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:mygarage/common_widgets/build_circular_icon.dart';
 import 'package:mygarage/config/bloc/cubit_scope_value.dart';
 import 'package:mygarage/config/color/app_color.dart';
+import 'package:mygarage/constant/enums.dart';
+import 'package:mygarage/coreFeature/auth/cubit/auth_cubit.dart';
 import 'package:mygarage/coreFeature/navigation/cubit/navigation_cubit.dart';
 import 'package:mygarage/coreFeature/navigation/cubit/navigation_state.dart';
-import 'package:mygarage/coreFeature/navigation/widget/drawer_widget.dart';
-import 'package:mygarage/coreFeature/notification/notification_button.dart';
+import 'package:mygarage/coreFeature/navigation/nav_utils/navigator_item.dart';
+import 'package:mygarage/features/ev_owner/ev_home/ev_home_screen.dart';
 import 'package:mygarage/gen/assets.gen.dart';
 
 final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey();
@@ -22,48 +28,70 @@ final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey();
 class NavigationScreen extends StatelessWidget {
   const NavigationScreen({super.key});
 
+  List<NavigatorItem> getpage(Role role) {
+    final evItems = <NavigatorItem>[
+      NavigatorItem(imagePath: Assets.navigators.home, screen: const EvHomeScreen()),
+      NavigatorItem(imagePath: Assets.navigators.booking, screen: const EvHomeScreen()),
+      NavigatorItem(imagePath: Assets.navigators.payment, screen: const EvHomeScreen()),
+      NavigatorItem(imagePath: Assets.navigators.profile, screen: const EvHomeScreen()),
+    ];
+
+    final parkItems = <NavigatorItem>[
+      NavigatorItem(imagePath: Assets.navigators.home, screen: const EvHomeScreen()),
+      NavigatorItem(imagePath: Assets.navigators.home, screen: const EvHomeScreen()),
+      NavigatorItem(imagePath: Assets.navigators.home, screen: const EvHomeScreen()),
+      NavigatorItem(imagePath: Assets.navigators.home, screen: const EvHomeScreen()),
+    ];
+
+    if (role == Role.evOwner) {
+      return evItems;
+    } else {
+      return parkItems;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final role = context.read<AuthCubit>().state.role;
+  
     return CubitScopeValue(
       cubit: context.read<NavigationCubit>(),
       builder: (context, cubit, state) {
         return Scaffold(
           key: scaffoldKey,
-          body: SafeArea(
-            top: true,
-            bottom: false,
-            child: Column(
-              children: [
-                Row(
-                  children: [
-                    20.width,
-                    CommonImage(src: Assets.images.appIcon.path, size: 48),
-                    const Spacer(),
-                    const NotificationIconWidget(),
-                    10.width,
-                    buildCircularButton(
-                      child: const Icon(Icons.menu, color: Colors.white, size: 28),
-                      onTap: () {
-                        scaffoldKey.currentState?.openDrawer();
-                      },
-                    ),
-                  ],
-                ),
-                Divider(color: AppColor.outlineColor),
-                Expanded(child: state.pages[state.currentIndex]),
-              ],
+          backgroundColor: AppColor.background,
+          body: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 350),
+            transitionBuilder: (child, animation) {
+              return SlideTransition(
+                position: Tween(
+                  begin: const Offset(0.2, 0),
+                  end: Offset.zero,
+                ).animate(CurvedAnimation(parent: animation, curve: Curves.easeOutCubic)),
+                child: FadeTransition(opacity: animation, child: child),
+              );
+            },
+            child: KeyedSubtree(
+              key: ValueKey(state.currentIndex),
+              child: getpage(role)[state.currentIndex].screen,
             ),
           ),
           bottomNavigationBar: BottomNavigationBar(
             currentIndex: state.currentIndex,
             backgroundColor: AppColor.background,
             onTap: (index) => cubit.changeIndex(index),
-            items: [
-              _navBuilder(index: 0, image: Assets.images.category, state: state),
-              _navBuilder(index: 4, image: Assets.images.profile, state: state),
-            ],
+            items: getpage(role)
+                .asMap()
+                .map(
+                  (index, value) => MapEntry(
+                    index,
+                    _navBuilder(index: index, image: value.imagePath, state: state),
+                  ),
+                )
+                .values
+                .toList(),
           ),
-          drawer: const DrawerWidget(),
+          // drawer: const DrawerWidget(),
         );
       },
     );
@@ -74,25 +102,50 @@ class NavigationScreen extends StatelessWidget {
     required String image,
     required NavigationState state,
   }) {
-    final isSelected = index == state.currentIndex;
-    final color = isSelected ? AppColor.primary : Colors.grey;
-    final icon = Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        CommonImage(size: 25, fill: BoxFit.contain, src: image, imageColor: color),
-        const SizedBox(height: 4),
-        AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          curve: Curves.easeInOut,
-          height: 2,
-          width: isSelected ? 20 : 0,
-          decoration: BoxDecoration(
-            color: isSelected ? color : Colors.transparent,
-            borderRadius: BorderRadius.circular(1),
+
+    final isSelected = index == state.currentIndex; 
+
+    final icon = AnimatedScale(
+      scale: isSelected ? 1.05 : 1.0,
+      duration: const Duration(milliseconds: 260),
+      curve: Curves.easeOutBack,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 280),
+        padding: isSelected ? const EdgeInsets.all(10) : EdgeInsets.zero,
+        margin: const EdgeInsets.only(top: 10),
+        decoration: BoxDecoration(
+          borderRadius: const BorderRadius.only(
+            topLeft: Radius.circular(25),
+            topRight: Radius.circular(25),
+            bottomLeft: Radius.circular(25),
           ),
+          gradient: LinearGradient(
+            colors: isSelected
+                ? [AppColor.secondary, AppColor.primary]
+                : [AppColor.background, AppColor.background],
+          ),
+          boxShadow: isSelected
+              ? [
+                  BoxShadow(
+                    color: AppColor.primary.withOpacity(0.35),
+                    blurRadius: 12,
+                    offset: const Offset(0, 6),
+                  ),
+                ]
+              : [],
         ),
-      ],
-    );
-    return BottomNavigationBarItem(label: '', icon: icon);
+        child: CommonImage(
+          size: isSelected ? 25 : 30,
+          fill: BoxFit.contain,
+          src: image,
+          imageColor: isSelected ? Colors.white : Colors.grey,
+        ),
+      ),
+);
+
+return BottomNavigationBarItem(label: '', icon: icon);
+ 
   }
+
+  
 }

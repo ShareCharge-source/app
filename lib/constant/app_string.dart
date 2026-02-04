@@ -50,10 +50,17 @@ class _AppString {
   final String have_you_already_an_account = 'Have you already an account?';
   final String sign_in = 'Sign in';
 
-final String sign_up_as_parking_owner = 'Sign Up as Parking Owner';
+  final String sign_up_as_parking_owner = 'Sign Up as Parking Owner';
   final String sign_up_as_ev_owner = 'Sign Up as EV Owner';
 
   final String enter_your_email_account_to_rest_your_password =
       'Enter Your Email Account to Rest Your Password';
- 
+  final String verify_otp = 'Verify OTP';
+  final String resend_code_in = 'Resend Code in';
+  final String seconds = 'seconds';
+  final String didnt_recive_code = 'Didnt Recive Code';
+  final String resend_code = 'Resend Code';
+  final String verification_code_has_been_sent_to = 'Verification code has been sent to';
+  final String otp_verification = 'OTP Verification';
+  final String enter_verification_code = 'Enter verification code';
 }

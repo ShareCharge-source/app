@@ -31,14 +31,12 @@ class $AssetsImagesGen {
   /// File path: assets/images/apple.png
   AssetGenImage get apple => const AssetGenImage('assets/images/apple.png');
 
-  /// File path: assets/images/back.svg
-  String get back => 'assets/images/back.svg';
-
-  /// File path: assets/images/category.svg
-  String get category => 'assets/images/category.svg';
-
   /// File path: assets/images/google.svg
   String get google => 'assets/images/google.svg';
+
+  /// File path: assets/images/map_sample_image.jpg
+  AssetGenImage get mapSampleImage =>
+      const AssetGenImage('assets/images/map_sample_image.jpg');
 
   /// File path: assets/images/onboarding_1.svg
   String get onboarding1 => 'assets/images/onboarding_1.svg';
@@ -49,26 +47,41 @@ class $AssetsImagesGen {
   /// File path: assets/images/onboarding_3.svg
   String get onboarding3 => 'assets/images/onboarding_3.svg';
 
-  /// File path: assets/images/profile.svg
-  String get profile => 'assets/images/profile.svg';
-
-  /// File path: assets/images/sample_1.png
-  AssetGenImage get sample1 =>
-      const AssetGenImage('assets/images/sample_1.png');
-
   /// List of all assets
   List<dynamic> get values => [
     appIcon,
     apple,
-    back,
-    category,
     google,
+    mapSampleImage,
     onboarding1,
     onboarding2,
     onboarding3,
-    profile,
-    sample1,
   ];
+}
+
+class $AssetsNavigatorsGen {
+  const $AssetsNavigatorsGen();
+
+  /// File path: assets/navigators/booking.svg
+  String get booking => 'assets/navigators/booking.svg';
+
+  /// File path: assets/navigators/home.svg
+  String get home => 'assets/navigators/home.svg';
+
+  /// File path: assets/navigators/myspace.svg
+  String get myspace => 'assets/navigators/myspace.svg';
+
+  /// File path: assets/navigators/payment.svg
+  String get payment => 'assets/navigators/payment.svg';
+
+  /// File path: assets/navigators/profile.svg
+  String get profile => 'assets/navigators/profile.svg';
+
+  /// File path: assets/navigators/user.svg
+  String get user => 'assets/navigators/user.svg';
+
+  /// List of all assets
+  List<String> get values => [booking, home, myspace, payment, profile, user];
 }
 
 class Assets {
@@ -76,6 +89,7 @@ class Assets {
 
   static const $AssetsIconGen icon = $AssetsIconGen();
   static const $AssetsImagesGen images = $AssetsImagesGen();
+  static const $AssetsNavigatorsGen navigators = $AssetsNavigatorsGen();
 }
 
 class AssetGenImage {

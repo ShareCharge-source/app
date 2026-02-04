@@ -28,7 +28,7 @@ class DrawerWidget extends StatelessWidget {
               alignment: Alignment.bottomRight,
               children: [
                 CommonImage(
-                  src: Assets.images.sample1.path,
+                  src: Assets.images.mapSampleImage.path,
                   borderRadius: 100,
                   size: 100,
                   fill: BoxFit.contain,
