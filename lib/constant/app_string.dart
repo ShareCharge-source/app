@@ -63,4 +63,5 @@ class _AppString {
   final String verification_code_has_been_sent_to = 'Verification code has been sent to';
   final String otp_verification = 'OTP Verification';
   final String enter_verification_code = 'Enter verification code';
+  final String schedule_booking = 'Schedule Booking';
 }

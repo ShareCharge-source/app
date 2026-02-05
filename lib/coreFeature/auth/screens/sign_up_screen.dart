@@ -105,7 +105,7 @@ class SignUpScreen extends StatelessWidget {
                           onTap: () {
                             formKey.currentState?.save();
                             // if ((formKey.currentState?.validate() ?? false) && entity.isAgree) {
-                            entity.role = Role.parkingOwner;
+                            entity.role = Role.PARKING_OWNER;
                             cubit.signup(entity);
                             // }
                           },
@@ -122,7 +122,7 @@ class SignUpScreen extends StatelessWidget {
                           onTap: () {
                             formKey.currentState?.save();
                             // if ((formKey.currentState?.validate() ?? false) && entity.isAgree) {
-                            entity.role = Role.evOwner;
+                            entity.role = Role.EV_OWNER;
                             cubit.signup(entity);
                             // }
                           },

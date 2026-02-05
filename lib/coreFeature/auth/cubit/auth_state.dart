@@ -16,7 +16,7 @@ class AuthState extends Equatable {
     this.accessToken = '',
     this.refreshToken = '',
     this.isLoading = false,
-    this.role = Role.evOwner,
+    this.role = Role.EV_OWNER,
   });
 
   AuthState copyWith({String? accessToken, String? refreshToken, bool? isLoading, Role? role}) {

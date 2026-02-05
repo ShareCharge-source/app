@@ -24,10 +24,10 @@ class AuthCubit extends SafeCubit<AuthState> {
     final roleData = await StorageService.instance.role;
     if (roleData != null) {
       Role? role;
-      if (roleData == Role.parkingOwner.name) {
-        role = Role.parkingOwner;
-      } else if (roleData == Role.evOwner.name) {
-        role = Role.evOwner;
+      if (roleData == Role.PARKING_OWNER.name) {
+        role = Role.PARKING_OWNER;
+      } else if (roleData == Role.EV_OWNER.name) {
+        role = Role.EV_OWNER;
       }
       if (role != null) {
         emit(AuthState(role: role));

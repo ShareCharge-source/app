@@ -43,7 +43,7 @@ class NavigationScreen extends StatelessWidget {
       NavigatorItem(imagePath: Assets.navigators.home, screen: const EvHomeScreen()),
     ];
 
-    if (role == Role.evOwner) {
+    if (role == Role.EV_OWNER) {
       return evItems;
     } else {
       return parkItems;

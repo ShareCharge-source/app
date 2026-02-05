@@ -109,7 +109,7 @@ class LoginScreen extends StatelessWidget {
                       CommonButton(
                         isLoading: state,
                         onTap: () {
-                          entity.role = Role.parkingOwner;
+                          entity.role = Role.PARKING_OWNER;
                           // formKey.currentState?.save();
                           // if ((formKey.currentState?.validate() ?? false)) {
                           cubit.login(entity);
@@ -123,7 +123,7 @@ class LoginScreen extends StatelessWidget {
                       CommonButton(
                         isLoading: state,
                         onTap: () {
-                          entity.role = Role.evOwner;
+                          entity.role = Role.EV_OWNER;
                           formKey.currentState?.save();
                           // if ((formKey.currentState?.validate() ?? false)) {
                           cubit.login(entity);

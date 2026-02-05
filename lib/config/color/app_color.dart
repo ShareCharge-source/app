@@ -18,4 +18,6 @@ class AppColor {
   static Color get surfaceColor => Colors.white; //bottom naviagation bar
   static Color get outlineColor => const Color(0xFFEEEEEE); 
   static Color get textGray => const Color(0xFF94A3B8);
+  static Color get secondButtonColor => Colors.lightBlue;
+
 }
