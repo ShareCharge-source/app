@@ -7,3 +7,4 @@
 enum Role { PARKING_OWNER, EV_OWNER }
 
 enum EvType { AC, DC }
+

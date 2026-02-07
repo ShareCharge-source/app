@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:mygarage/config/color/app_color.dart';
 import 'package:mygarage/constant/enums.dart';
 import 'package:mygarage/coreFeature/notification/notification_button.dart';
-import 'package:mygarage/features/ev_owner/ev_home/widgets/parking_point_widgets.dart';
+import 'package:mygarage/features/ev_owner/booking/widgets/parking_point_widgets.dart';
 import 'package:mygarage/gen/assets.gen.dart';
 
 class EvHomeScreen extends StatelessWidget {

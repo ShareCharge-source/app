@@ -19,7 +19,9 @@ import 'package:mygarage/coreFeature/auth/cubit/auth_cubit.dart';
 import 'package:mygarage/coreFeature/navigation/cubit/navigation_cubit.dart';
 import 'package:mygarage/coreFeature/navigation/cubit/navigation_state.dart';
 import 'package:mygarage/coreFeature/navigation/nav_utils/navigator_item.dart';
+import 'package:mygarage/features/ev_owner/booking_info/screens/ev_booking_info_screen.dart';
 import 'package:mygarage/features/ev_owner/ev_home/ev_home_screen.dart';
+import 'package:mygarage/features/ev_owner/payments/screens/payment_screen.dart';
 import 'package:mygarage/gen/assets.gen.dart';
 
 final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey();
@@ -31,8 +33,8 @@ class NavigationScreen extends StatelessWidget {
   List<NavigatorItem> getpage(Role role) {
     final evItems = <NavigatorItem>[
       NavigatorItem(imagePath: Assets.navigators.home, screen: const EvHomeScreen()),
-      NavigatorItem(imagePath: Assets.navigators.booking, screen: const EvHomeScreen()),
-      NavigatorItem(imagePath: Assets.navigators.payment, screen: const EvHomeScreen()),
+      NavigatorItem(imagePath: Assets.navigators.booking, screen: const EvBookingInfoScreen()),
+      NavigatorItem(imagePath: Assets.navigators.payment, screen: const PaymentScreen()),
       NavigatorItem(imagePath: Assets.navigators.profile, screen: const EvHomeScreen()),
     ];
 

@@ -64,4 +64,18 @@ class _AppString {
   final String otp_verification = 'OTP Verification';
   final String enter_verification_code = 'Enter verification code';
   final String schedule_booking = 'Schedule Booking';
+  final String book_now = 'Book Now';
+  final String date = 'Date';
+  final String time = 'Time';
+  final String month = 'Month';
+  final String price = 'Price';
+  final String charger_type = 'Charger Type';
+  final String distance = 'Distance';
+  final String from = 'From';
+  final String to = 'To';
+  final String select_a_date_for_booking = 'Select a date for booking';
+  final String select_date_to_view_info = 'Select date to view info';
+  final String booking_info = 'Booking Info';
+  final String spot_booked = 'Spot Booked';
+  final String payment = 'Payment';
 }

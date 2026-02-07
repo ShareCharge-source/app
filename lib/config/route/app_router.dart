@@ -58,5 +58,6 @@ class AppRouter extends RootStackRouter {
     AutoRoute(page: ChangePasswordRoute.page),
     AutoRoute(page: NotificationRoute.page),
     AutoRoute(page: ResetPasswordRoute.page),
+    AutoRoute(page: ScheduleBookingRoute.page),
   ];
 }

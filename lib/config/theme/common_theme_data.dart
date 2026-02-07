@@ -44,6 +44,29 @@ final ThemeData commonThemeData = ThemeData(
     ), //hint and prefix color
   ), 
 
+  dropdownMenuTheme: DropdownMenuThemeData(
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: AppColor.white,
+      hintStyle: TextStyle(
+        color: Colors.grey.shade500,
+        fontSize: 12,
+        fontWeight: FontWeight.w400,
+        fontStyle: FontStyle.normal,
+      ),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(8),
+        borderSide: BorderSide(color: AppColor.outlineColor, width: 1.5),
+      ),
+    ),
+    textStyle: const TextStyle(
+      color: Colors.black,
+      fontSize: 12,
+      fontWeight: FontWeight.w400,
+      fontStyle: FontStyle.normal,
+    ),
+  ),
+
   elevatedButtonTheme: ElevatedButtonThemeData(
     style: ElevatedButton.styleFrom(
       minimumSize: const Size(80, 50),

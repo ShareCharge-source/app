@@ -22,6 +22,7 @@ dependencies:
   get_it: 
   flutter_secure_storage: 
   equatable: 
+  table_calendar:
 
 
 dev_dependencies:

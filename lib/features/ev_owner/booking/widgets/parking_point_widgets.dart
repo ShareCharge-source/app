@@ -5,8 +5,9 @@
  */
 import 'package:core_kit/core_kit.dart';
 import 'package:flutter/material.dart';
+import 'package:mygarage/config/color/app_color.dart';
 import 'package:mygarage/constant/enums.dart';
-import 'package:mygarage/features/ev_owner/ev_home/widgets/parking_booking_widget.dart';
+import 'package:mygarage/features/ev_owner/booking/widgets/parking_booking_widget.dart';
 
 class ParkingPointWidgets extends StatelessWidget {
   const ParkingPointWidgets({
@@ -39,7 +40,7 @@ class ParkingPointWidgets extends StatelessWidget {
               topRight: Radius.circular(20),
             ),
           ),
-          builder: (_) => const BookingBottomSheet(),
+          builder: (_) => const ParkingBookingBottomSheet(),
         );
       },
       child: Column(
@@ -51,7 +52,7 @@ class ParkingPointWidgets extends StatelessWidget {
               text: '${evType.name} \$$cost',
               fontSize: 14,
               fontWeight: FontWeight.bold,
-              textColor: Colors.green,
+              textColor: AppColor.primary,
             ),
           ),
           _buildIcon(),
@@ -63,7 +64,7 @@ class ParkingPointWidgets extends StatelessWidget {
   Widget _buildIcon() {
     return Container(
       decoration: BoxDecoration(
-        color: isAvailable ? Colors.green : Colors.red,
+        color: isAvailable ? AppColor.primary : Colors.red,
         shape: BoxShape.circle,
         border: Border.all(color: Colors.white, width: 4),
       ),
