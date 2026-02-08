@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mygarage/constant/app_string.dart';
 
 class BalanceCardWidget extends StatelessWidget {
   final double balance;
@@ -10,16 +11,16 @@ class BalanceCardWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(vertical: 40),
+      padding: const EdgeInsets.symmetric(vertical: 40), 
       decoration: BoxDecoration(
         color: const Color(0xFFE8F5E9), // Light green background
         borderRadius: BorderRadius.circular(24),
       ),
       child: Column(
         children: [
-          const Text(
-            'Current balance',
-            style: TextStyle(
+          Text(
+            AppString.spend_amount,
+            style: const TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.w600,
               color: Color(0xFF1B5E20), // Dark green text

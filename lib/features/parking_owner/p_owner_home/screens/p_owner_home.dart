@@ -1,0 +1,210 @@
+/*
+ * @Author: Km Muzahid
+ * @Date: 2026-02-08 15:52:17
+ * @Email: km.muzahid@gmail.com
+ */
+import 'package:core_kit/core_kit.dart';
+import 'package:flutter/material.dart';
+import 'package:mygarage/constant/app_string.dart';
+import 'package:mygarage/constant/constants.dart';
+
+class POwnerHome extends StatelessWidget {
+  const POwnerHome({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFF8FAFB),
+      body: Padding(
+        padding: Constants.bodyPadding,
+        child: SmartListLoader(
+          itemCount: 20,
+          appbar: _header(),
+          itemBuilder: (context, index) {
+            return _buildBookingItem();
+          },
+        ),
+      ),
+    );
+  }
+
+  Column _header() {
+    return Column(
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: _buildStatCard(
+                AppString.active_sessions,
+                "12",
+                Icons.directions_car,
+                Colors.blue,
+              ),
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: _buildStatCard(
+                AppString.pending_sessions,
+                "2",
+                Icons.assignment_late,
+                Colors.orange,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 16),
+        // Total Earning Card
+        _buildEarningCard(),
+        15.height,
+        _onColapse(),
+      ],
+    );
+  }
+
+  Widget _onColapse() => Row(
+    children: [
+      CommonText(
+        text: AppString.today_bookings,
+        fontSize: 18,
+        fontWeight: FontWeight.bold,
+        textColor: Colors.black,
+        bottom: 8,
+      ),
+    ],
+  );
+
+  Widget _buildStatCard(String title, String value, IconData icon, Color color, {String? subText}) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.blue.withOpacity(0.1)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              CommonText(text: title, fontSize: 14, textColor: Colors.grey),
+              Icon(icon, color: color, size: 20),
+            ],
+          ),
+          CommonText(text: value, fontSize: 24, textColor: color),
+          if (subText != null) CommonText(text: subText, fontSize: 12, textColor: Colors.grey),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildEarningCard() {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF1F9F6),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(AppString.total_earning, style: const TextStyle(color: Colors.blueGrey)),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Text(
+                  AppString.this_month,
+                  style: const TextStyle(fontSize: 12, color: Colors.grey),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            "€1550.90",
+            style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Colors.black),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildBookingItem() {
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Row(
+          children: [
+            const CommonImage(
+              src: 'https://picsum.photos/id/1/200/300',
+              size: 50,
+              borderRadius: 50,
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const CommonText(
+                        text: 'Marcus Chen',
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: Colors.green.withOpacity(0.1),
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                        child: const CommonText(
+                          text: 'Active',
+                          fontSize: 10,
+                          textColor: Colors.green,
+                        ),
+                      ),
+                    ],
+                  ),
+                  CommonText(
+                    text: "${AppString.charger_type}: AC",
+                    fontSize: 12,
+                    textColor: Colors.grey,
+                  ),
+                  const Row(
+                    children: [
+                      Icon(Icons.calendar_today, size: 12, color: Colors.grey),
+                      SizedBox(width: 4),
+                      CommonText(text: "12-12-2024", fontSize: 11, textColor: Colors.grey),
+                      SizedBox(width: 12),
+                      Icon(Icons.access_time, size: 12, color: Colors.grey),
+                      SizedBox(width: 4),
+                      CommonText(text: "10:00 AM - 12:00 PM", fontSize: 11, textColor: Colors.grey),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            const CommonText(
+              text: "€12.00",
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+              textColor: Colors.grey,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

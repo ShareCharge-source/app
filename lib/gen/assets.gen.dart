@@ -31,6 +31,9 @@ class $AssetsImagesGen {
   /// File path: assets/images/apple.png
   AssetGenImage get apple => const AssetGenImage('assets/images/apple.png');
 
+  /// File path: assets/images/country_flag.svg
+  String get countryFlag => 'assets/images/country_flag.svg';
+
   /// File path: assets/images/google.svg
   String get google => 'assets/images/google.svg';
 
@@ -51,6 +54,7 @@ class $AssetsImagesGen {
   List<dynamic> get values => [
     appIcon,
     apple,
+    countryFlag,
     google,
     mapSampleImage,
     onboarding1,

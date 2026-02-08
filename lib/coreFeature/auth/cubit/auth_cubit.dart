@@ -3,6 +3,7 @@
  * @Date: 2026-01-07 14:10:08
  * @Email: km.muzahid@gmail.com
  */
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mygarage/config/bloc/safe_cubit.dart';
 import 'package:mygarage/config/route/app_router.dart';
 import 'package:mygarage/config/route/app_router.gr.dart'
@@ -11,6 +12,7 @@ import 'package:mygarage/config/storage/storage_key.dart';
 import 'package:mygarage/constant/enums.dart';
 import 'package:mygarage/coreFeature/auth/cubit/auth_state.dart';
 import 'package:mygarage/coreFeature/auth/repository/auth_repository.dart';
+import 'package:mygarage/coreFeature/navigation/cubit/navigation_cubit.dart';
 
 class AuthCubit extends SafeCubit<AuthState> {
   AuthCubit() : super(const AuthState());
@@ -69,5 +71,6 @@ class AuthCubit extends SafeCubit<AuthState> {
     await StorageService.instance.clearDb();
     emit(const AuthState());
     appRouter.replaceAll([const LoginRoute()]);
+    appRouter.navigatorKey.currentContext?.read<NavigationCubit>().changeIndex(0);
   }
 }

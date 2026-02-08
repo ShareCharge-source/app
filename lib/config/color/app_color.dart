@@ -19,5 +19,7 @@ class AppColor {
   static Color get outlineColor => const Color(0xFFEEEEEE); 
   static Color get textGray => const Color(0xFF94A3B8);
   static Color get secondButtonColor => Colors.lightBlue;
+  static Color get listMenuColor => const Color(0xFFF1F8F4);
+  static Color get faqColor => const Color(0xFFeffaff);
 
 }

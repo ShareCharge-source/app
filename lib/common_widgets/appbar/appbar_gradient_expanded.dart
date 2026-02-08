@@ -9,7 +9,12 @@ import 'package:flutter/material.dart';
 import 'package:mygarage/config/color/app_color.dart';
 import 'package:mygarage/gen/assets.gen.dart';
 
-CommonAppBar AppBarGradientExpanded({bool hideBack = false, AlignmentGeometry? titleAlignment}) {
+CommonAppBar AppBarGradientExpanded({
+  bool hideBack = false,
+  AlignmentGeometry? titleAlignment,
+  Widget? titleWidget,
+  List<Widget>? actions,
+}) {
   return CommonAppBar(
     height: 160,
     disableBack: hideBack,
@@ -23,6 +28,8 @@ CommonAppBar AppBarGradientExpanded({bool hideBack = false, AlignmentGeometry? t
     bottomRightRadius: 25,
     leadingAlignment: Alignment.topLeft,
     titleAlignment: Alignment.bottomCenter,
-    titleWidget: CommonImage(src: Assets.images.appIcon.path, width: 215, height: 86),
+    titleWidget:
+        titleWidget ?? CommonImage(src: Assets.images.appIcon.path, width: 215, height: 86),
+    actions: actions,
   );
 }

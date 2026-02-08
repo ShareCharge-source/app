@@ -5,6 +5,7 @@
  */
 
 import 'package:core_kit/app_bar/common_app_bar.dart';
+import 'package:core_kit/utils/core_screen_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:mygarage/config/color/app_color.dart';
 
@@ -14,12 +15,16 @@ CommonAppBar AppBarSimple({
   Function()? onBackPress,
   bool hideBack = false,
   bool disableBack = false,
+  Widget? titleWidget,
   List<Widget> actions = const [],
 }) {
+  final fAction = [...actions, if (actions.isNotEmpty) 10.width];
   return CommonAppBar(
     disableBack: hideBack,
     title: title,
     hideBack: hideBack,
+    titleWidget: titleWidget,
+    actions: fAction,
     linearGradientBackground: LinearGradient(
       begin: Alignment.topLeft,
       end: Alignment.bottomRight,

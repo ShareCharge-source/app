@@ -1,10 +1,13 @@
+// ignore_for_file: non_constant_identifier_names
+
 /*
  * @Author: Km Muzahid
  * @Date: 2026-02-02 13:59:43
  * @Email: km.muzahid@gmail.com
  */
 
-// ignore_for_file: non_constant_identifier_names
+
+
 final _AppString AppString = _AppString.instance;
 
 class _AppString {
@@ -78,4 +81,59 @@ class _AppString {
   final String booking_info = 'Booking Info';
   final String spot_booked = 'Spot Booked';
   final String payment = 'Payment';
+  final String spending_history = 'Spending history';
+  final String profile = 'Profile';
+  final String notification = 'Notification';
+  final String account = 'Account';
+  final String change_password = 'Change Password';
+  final String personal_information = 'Personal Information';
+  final String faqs = 'FAQs';
+  final String about_us = 'About Us';
+  final String logout = 'Logout';
+  final String delete_account = 'Delete account';
+  final String payment_history = 'Payment History';
+
+  final String are_you_sure_you_want_to_delete_your_account = 'Delete Account?';
+
+  final String please_be_aware_that_deleted_account_cannot_be_undone_all_your_data_will_be_lost =
+      'Please be aware that Deleted account cannot be undone. All your data will be lost.';
+
+  final String enter_your_password_to_confirm = 'Enter your password to confirm.';
+  final String enter_your_password = 'Enter your password';
+  final String cancel = 'Cancel';
+  final String delete = 'Delete';
+  final String faq_help = 'FAQ/Help';
+  final String yes = 'Yes';
+  final String no = 'No';
+  final String are_you_sure_you_want_to_logout_of_your_account =
+      'Are you sure you want to log out of your account?';
+
+  final String spend_amount = 'Spend Amount';
+
+  final String phone_number = "Phone Number";
+  final String ev_brand = "EV Brand";
+  final String select_charging_speed = "Select Charging Speed";
+  final String save_all_changes = "Save All Changes";
+
+  //change password
+  final String set_your_password = "Set Your Password";
+  final String in_order_to_keep_your_account_safe_you_need_to_create_a_strong_password =
+      "In order to keep your account safe you need to create a strong password.";
+
+  // Password Field
+  final String current_password = "Current password";
+  final String enter_current_password_here = "Enter current password here...";
+  final String new_password = "New password";
+  final String enter_new_password_here = "Enter new password here...";
+  final String confirm_new_password = "Confirm new password";
+  final String enter_confirm_new_password_here = "Enter confirm new password here...";
+  final String change_password_button = "Change Password";
+  final String my_spaces = "My Spaces";
+  final String bookings = "Bookings";
+  final String active_sessions = "Active Sessions";
+  final String pending_sessions = "Pending Sessions";
+  final String today_bookings = "Today’s Bookings";
+  final String total_earning = "Total Earning";
+  final String this_month = "This Month";
+            
 }

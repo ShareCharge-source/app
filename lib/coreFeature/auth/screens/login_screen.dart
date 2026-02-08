@@ -110,7 +110,7 @@ class LoginScreen extends StatelessWidget {
                         isLoading: state,
                         onTap: () {
                           entity.role = Role.PARKING_OWNER;
-                          // formKey.currentState?.save();
+                          formKey.currentState?.save();
                           // if ((formKey.currentState?.validate() ?? false)) {
                           cubit.login(entity);
                           // }

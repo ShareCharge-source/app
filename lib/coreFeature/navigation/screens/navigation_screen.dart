@@ -12,16 +12,23 @@ import 'package:auto_route/auto_route.dart';
 import 'package:core_kit/core_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mygarage/common_widgets/appbar/appbar_simple.dart';
 import 'package:mygarage/config/bloc/cubit_scope_value.dart';
 import 'package:mygarage/config/color/app_color.dart';
+import 'package:mygarage/constant/app_string.dart';
 import 'package:mygarage/constant/enums.dart';
 import 'package:mygarage/coreFeature/auth/cubit/auth_cubit.dart';
 import 'package:mygarage/coreFeature/navigation/cubit/navigation_cubit.dart';
 import 'package:mygarage/coreFeature/navigation/cubit/navigation_state.dart';
 import 'package:mygarage/coreFeature/navigation/nav_utils/navigator_item.dart';
+import 'package:mygarage/coreFeature/notification/notification_button.dart';
+import 'package:mygarage/coreFeature/profile/screens/profile_screen.dart';
 import 'package:mygarage/features/ev_owner/booking_info/screens/ev_booking_info_screen.dart';
 import 'package:mygarage/features/ev_owner/ev_home/ev_home_screen.dart';
 import 'package:mygarage/features/ev_owner/payments/screens/payment_screen.dart';
+import 'package:mygarage/features/parking_owner/booking/screens/p_booking_screen.dart';
+import 'package:mygarage/features/parking_owner/p_owner_home/screens/p_owner_home.dart';
+import 'package:mygarage/features/parking_owner/space/screens/space_screen.dart';
 import 'package:mygarage/gen/assets.gen.dart';
 
 final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey();
@@ -35,14 +42,14 @@ class NavigationScreen extends StatelessWidget {
       NavigatorItem(imagePath: Assets.navigators.home, screen: const EvHomeScreen()),
       NavigatorItem(imagePath: Assets.navigators.booking, screen: const EvBookingInfoScreen()),
       NavigatorItem(imagePath: Assets.navigators.payment, screen: const PaymentScreen()),
-      NavigatorItem(imagePath: Assets.navigators.profile, screen: const EvHomeScreen()),
+      NavigatorItem(imagePath: Assets.navigators.profile, screen: const ProfileScreen()),
     ];
 
     final parkItems = <NavigatorItem>[
-      NavigatorItem(imagePath: Assets.navigators.home, screen: const EvHomeScreen()),
-      NavigatorItem(imagePath: Assets.navigators.home, screen: const EvHomeScreen()),
-      NavigatorItem(imagePath: Assets.navigators.home, screen: const EvHomeScreen()),
-      NavigatorItem(imagePath: Assets.navigators.home, screen: const EvHomeScreen()),
+      NavigatorItem(imagePath: Assets.navigators.home, screen: const POwnerHome()),
+      NavigatorItem(imagePath: Assets.navigators.myspace, screen: const SpaceScreen()),
+      NavigatorItem(imagePath: Assets.navigators.booking, screen: const PBookingScreen()),
+      NavigatorItem(imagePath: Assets.navigators.profile, screen: const ProfileScreen()),
     ];
 
     if (role == Role.EV_OWNER) {
@@ -55,12 +62,32 @@ class NavigationScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final role = context.read<AuthCubit>().state.role;
-  
+
     return CubitScopeValue(
       cubit: context.read<NavigationCubit>(),
       builder: (context, cubit, state) {
+        var title = '';
+        Widget? titleWidget;
+        if (role == Role.PARKING_OWNER) {
+          if (state.currentIndex == 1) {
+            title = AppString.my_spaces;
+          } else if (state.currentIndex == 2) {
+            title = AppString.bookings;
+          } else if (state.currentIndex == 0) {
+            titleWidget = CommonImage(src: Assets.images.appIcon.path);
+          }
+        }
         return Scaffold(
           key: scaffoldKey,
+          appBar: role == Role.PARKING_OWNER && (title.isNotEmpty || titleWidget != null)
+              ? AppBarSimple(
+                  title: title,
+                  titleWidget: titleWidget,
+                  hideBack: true,
+                  disableBack: true,
+                  actions: [const NotificationIconWidget()],
+                )
+              : null,
           backgroundColor: AppColor.background,
           body: AnimatedSwitcher(
             duration: const Duration(milliseconds: 350),
@@ -104,8 +131,7 @@ class NavigationScreen extends StatelessWidget {
     required String image,
     required NavigationState state,
   }) {
-
-    final isSelected = index == state.currentIndex; 
+    final isSelected = index == state.currentIndex;
 
     final icon = AnimatedScale(
       scale: isSelected ? 1.05 : 1.0,
@@ -113,8 +139,8 @@ class NavigationScreen extends StatelessWidget {
       curve: Curves.easeOutBack,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 280),
-        padding: isSelected ? const EdgeInsets.all(10) : EdgeInsets.zero,
-        margin: const EdgeInsets.only(top: 10),
+        padding: isSelected ? const EdgeInsets.all(8) : EdgeInsets.zero,
+        margin: const EdgeInsets.only(top: 2),
         decoration: BoxDecoration(
           borderRadius: const BorderRadius.only(
             topLeft: Radius.circular(25),
@@ -143,11 +169,8 @@ class NavigationScreen extends StatelessWidget {
           imageColor: isSelected ? Colors.white : Colors.grey,
         ),
       ),
-);
+    );
 
-return BottomNavigationBarItem(label: '', icon: icon);
- 
+    return BottomNavigationBarItem(label: '', icon: icon);
   }
-
-  
 }
