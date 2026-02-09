@@ -135,5 +135,15 @@ class _AppString {
   final String today_bookings = "Today’s Bookings";
   final String total_earning = "Total Earning";
   final String this_month = "This Month";
-            
+  final String active_spaces = "Active Spaces";
+  final String total_spaces = "Total Spaces";
+  final String search_spaces = "Search Spaces";
+  final String add_new_space = "Add New Space";
+  final String parking_space_name = "Parking Space Name";
+  final String location_details = "Location Details";
+  final String availability_pricing = "Availability & Pricing";
+  final String price_per_hour = "Price per hour";
+  final String space_images = "Space Images";
+  final String max_5_photos = "Max 5 photos";
+  final String add = "Add";
 }

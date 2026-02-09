@@ -15,7 +15,7 @@ class PersonalInfoCubit extends SafeCubit<PersonalInfoState> {
 
   final ImagePicker _imagePicker = ImagePicker();
 
-  void selectEvType(EvType type) {
+  void selectEvType(ChargerType type) {
     emit(state.copyWith(slectedEvType: type));
   }
 

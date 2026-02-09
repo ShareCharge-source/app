@@ -70,6 +70,7 @@ final ThemeData commonThemeData = ThemeData(
   elevatedButtonTheme: ElevatedButtonThemeData(
     style: ElevatedButton.styleFrom(
       minimumSize: const Size(80, 50),
+    
       backgroundColor: AppColor.primary, //button background
       foregroundColor: Colors.orangeAccent, //loader color
       textStyle: const TextStyle(color: Colors.white), //title color

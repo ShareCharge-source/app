@@ -5,11 +5,13 @@
  */
 import 'package:core_kit/core_kit.dart';
 import 'package:flutter/material.dart';
+import 'package:mygarage/config/color/app_color.dart';
 import 'package:mygarage/constant/app_string.dart';
 import 'package:mygarage/constant/constants.dart';
+import 'package:mygarage/constant/enums.dart';
 
-class POwnerHome extends StatelessWidget {
-  const POwnerHome({super.key});
+class ParkOwnerHome extends StatelessWidget {
+  const ParkOwnerHome({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +23,7 @@ class POwnerHome extends StatelessWidget {
           itemCount: 20,
           appbar: _header(),
           itemBuilder: (context, index) {
-            return _buildBookingItem();
+            return _buildBookingItem(index % 2 == 0 ? BookingStatus.ACTIVE : BookingStatus.PENDING);
           },
         ),
       ),
@@ -136,9 +138,10 @@ class POwnerHome extends StatelessWidget {
     );
   }
 
-  Widget _buildBookingItem() {
+  Widget _buildBookingItem(BookingStatus status) {
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
+      color: Colors.white,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: Padding(
         padding: const EdgeInsets.all(12),
@@ -164,43 +167,56 @@ class POwnerHome extends StatelessWidget {
                       ),
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                        margin: const EdgeInsets.only(right: 6),
                         decoration: BoxDecoration(
                           color: Colors.green.withOpacity(0.1),
                           borderRadius: BorderRadius.circular(4),
                         ),
-                        child: const CommonText(
-                          text: 'Active',
-                          fontSize: 10,
+                        child: CommonText(
+                          text: status.name.capitalizeFirst,
+                          fontSize: 12,
                           textColor: Colors.green,
                         ),
                       ),
                     ],
                   ),
-                  CommonText(
-                    text: "${AppString.charger_type}: AC",
-                    fontSize: 12,
-                    textColor: Colors.grey,
-                  ),
-                  const Row(
+                  Row(
                     children: [
-                      Icon(Icons.calendar_today, size: 12, color: Colors.grey),
-                      SizedBox(width: 4),
-                      CommonText(text: "12-12-2024", fontSize: 11, textColor: Colors.grey),
-                      SizedBox(width: 12),
-                      Icon(Icons.access_time, size: 12, color: Colors.grey),
-                      SizedBox(width: 4),
-                      CommonText(text: "10:00 AM - 12:00 PM", fontSize: 11, textColor: Colors.grey),
+                      Icon(Icons.bolt, size: 12, color: AppColor.textGray),
+                      CommonText(
+                        text: "${AppString.charger_type}: AC",
+                        fontSize: 12,
+                        textColor: AppColor.textGray,
+                      ),
+                      const Spacer(),
+                      const CommonText(
+                        text: "€12.00",
+                        left: 10,
+                        right: 10,
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        backgroundColor: Color(0xFFF1F9F6),
+                        textColor: Colors.black,
+                      ),
+                    ],
+                  ),
+                  Row(
+                    children: [
+                      Icon(Icons.calendar_today, size: 12, color: AppColor.textGray),
+                      4.width,
+                      CommonText(text: "12-12-2024", fontSize: 12, textColor: AppColor.textGray),
+                      12.width,
+                      Icon(Icons.access_time, size: 12, color: AppColor.textGray),
+                      4.width,
+                      CommonText(
+                        text: "10:00 AM - 12:00 PM",
+                        fontSize: 11,
+                        textColor: AppColor.textGray,
+                      ),
                     ],
                   ),
                 ],
               ),
-            ),
-            const SizedBox(width: 8),
-            const CommonText(
-              text: "€12.00",
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-              textColor: Colors.grey,
             ),
           ],
         ),

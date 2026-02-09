@@ -17,7 +17,7 @@ class ParkingPointWidgets extends StatelessWidget {
     required this.cost,
   });
   final bool isAvailable;
-  final EvType evType;
+  final ChargerType evType;
   final double cost;
 
   @override

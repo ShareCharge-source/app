@@ -27,7 +27,7 @@ import 'package:mygarage/features/ev_owner/booking_info/screens/ev_booking_info_
 import 'package:mygarage/features/ev_owner/ev_home/ev_home_screen.dart';
 import 'package:mygarage/features/ev_owner/payments/screens/payment_screen.dart';
 import 'package:mygarage/features/parking_owner/booking/screens/p_booking_screen.dart';
-import 'package:mygarage/features/parking_owner/p_owner_home/screens/p_owner_home.dart';
+import 'package:mygarage/features/parking_owner/p_owner_home/screens/park_owner_home.dart';
 import 'package:mygarage/features/parking_owner/space/screens/space_screen.dart';
 import 'package:mygarage/gen/assets.gen.dart';
 
@@ -46,13 +46,13 @@ class NavigationScreen extends StatelessWidget {
     ];
 
     final parkItems = <NavigatorItem>[
-      NavigatorItem(imagePath: Assets.navigators.home, screen: const POwnerHome()),
+      NavigatorItem(imagePath: Assets.navigators.home, screen: const ParkOwnerHome()),
       NavigatorItem(imagePath: Assets.navigators.myspace, screen: const SpaceScreen()),
       NavigatorItem(imagePath: Assets.navigators.booking, screen: const PBookingScreen()),
       NavigatorItem(imagePath: Assets.navigators.profile, screen: const ProfileScreen()),
     ];
 
-    if (role == Role.EV_OWNER) {
+    if (role == Role.EV_OWNER) { 
       return evItems;
     } else {
       return parkItems;
@@ -102,7 +102,7 @@ class NavigationScreen extends StatelessWidget {
             },
             child: KeyedSubtree(
               key: ValueKey(state.currentIndex),
-              child: getpage(role)[state.currentIndex].screen,
+              child: currentPage(role, state.currentIndex),
             ),
           ),
           bottomNavigationBar: BottomNavigationBar(
@@ -124,6 +124,12 @@ class NavigationScreen extends StatelessWidget {
         );
       },
     );
+  }
+
+  Widget currentPage(Role role, int index) {
+    final screen = getpage(role)[index].screen;
+    AppLogger.info('Switched to -> ${screen.runtimeType.toString()}', tag: 'Navigation');
+    return screen;
   }
 
   BottomNavigationBarItem _navBuilder({

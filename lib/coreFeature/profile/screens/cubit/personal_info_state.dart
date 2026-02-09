@@ -8,15 +8,15 @@ import 'package:image_picker/image_picker.dart';
 import 'package:mygarage/constant/enums.dart';
 
 class PersonalInfoState extends Equatable {
-  final EvType slectedEvType;
+  final ChargerType slectedEvType;
   final XFile? profileImage;
 
-  const PersonalInfoState({this.slectedEvType = EvType.AC, this.profileImage});
+  const PersonalInfoState({this.slectedEvType = ChargerType.AC, this.profileImage});
 
   @override
   List<Object?> get props => [slectedEvType, profileImage];
 
-  PersonalInfoState copyWith({EvType? slectedEvType, XFile? profileImage}) {
+  PersonalInfoState copyWith({ChargerType? slectedEvType, XFile? profileImage}) {
     return PersonalInfoState(
       slectedEvType: slectedEvType ?? this.slectedEvType,
       profileImage: profileImage ?? this.profileImage,

@@ -50,6 +50,10 @@ class $AssetsImagesGen {
   /// File path: assets/images/onboarding_3.svg
   String get onboarding3 => 'assets/images/onboarding_3.svg';
 
+  /// File path: assets/images/place_map.png
+  AssetGenImage get placeMap =>
+      const AssetGenImage('assets/images/place_map.png');
+
   /// List of all assets
   List<dynamic> get values => [
     appIcon,
@@ -60,6 +64,7 @@ class $AssetsImagesGen {
     onboarding1,
     onboarding2,
     onboarding3,
+    placeMap,
   ];
 }
 

@@ -52,22 +52,22 @@ class EvHomeScreen extends StatelessWidget {
         const Positioned(
           top: 150,
           left: 20,
-          child: ParkingPointWidgets(isAvailable: false, evType: EvType.AC, cost: 10),
+          child: ParkingPointWidgets(isAvailable: false, evType: ChargerType.AC, cost: 10),
         ),
         const Positioned(
           top: 200,
           left: 100,
-          child: ParkingPointWidgets(isAvailable: true, evType: EvType.AC, cost: 10),
+          child: ParkingPointWidgets(isAvailable: true, evType: ChargerType.AC, cost: 10),
         ),
         const Positioned(
           top: 250,
           left: 20,
-          child: ParkingPointWidgets(isAvailable: false, evType: EvType.DC, cost: 10),
+          child: ParkingPointWidgets(isAvailable: false, evType: ChargerType.DC, cost: 10),
         ),
         const Positioned(
           top: 250,
           left: 20,
-          child: ParkingPointWidgets(isAvailable: true, evType: EvType.DC, cost: 20),
+          child: ParkingPointWidgets(isAvailable: true, evType: ChargerType.DC, cost: 20),
         ),
       ]
     );

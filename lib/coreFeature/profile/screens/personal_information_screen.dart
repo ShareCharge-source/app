@@ -72,11 +72,11 @@ class PersonalInformationScreen extends StatelessWidget {
                         items: ChargingSpeed.values,
                         textStyle: TextStyle(color: Colors.black87, fontSize: 14.sp),
                         onChanged: (value) {},
-                        nameBuilder: (value) => "${value.name.split('_').last} KWh",
+                        nameBuilder: (value) => value.displayName,
                       ),
                     ],
                     40.height,
-                    CommonButton(
+                    CommonButton( 
                       titleText: AppString.save_all_changes,
                       buttonWidth: double.infinity,
                       onTap: () {},
@@ -141,14 +141,14 @@ class PersonalInformationScreen extends StatelessWidget {
   Widget buildRadioGroup(PersonalInfoCubit cubit, PersonalInfoState state) {
     return Row(
       children: [
-        customRadioButton(EvType.AC, cubit, state),
+        customRadioButton(ChargerType.AC, cubit, state),
         SizedBox(width: 30.w),
-        customRadioButton(EvType.DC, cubit, state),
+        customRadioButton(ChargerType.DC, cubit, state),
       ],
     );
   }
 
-  Widget customRadioButton(EvType type, PersonalInfoCubit cubit, PersonalInfoState state) {
+  Widget customRadioButton(ChargerType type, PersonalInfoCubit cubit, PersonalInfoState state) {
     final isSelected = state.slectedEvType == type;
     return GestureDetector(
       onTap: () => cubit.selectEvType(type),
