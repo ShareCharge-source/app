@@ -23,7 +23,9 @@ class ParkOwnerHome extends StatelessWidget {
           itemCount: 20,
           appbar: _header(),
           itemBuilder: (context, index) {
-            return _buildBookingItem(index % 2 == 0 ? BookingStatus.ACTIVE : BookingStatus.PENDING);
+            return _buildBookingItem(
+              index % 2 == 0 ? MyBookingSpaceStatus.ACTIVE : MyBookingSpaceStatus.PENDING,
+            );
           },
         ),
       ),
@@ -138,7 +140,7 @@ class ParkOwnerHome extends StatelessWidget {
     );
   }
 
-  Widget _buildBookingItem(BookingStatus status) {
+  Widget _buildBookingItem(MyBookingSpaceStatus status) {
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
       color: Colors.white,

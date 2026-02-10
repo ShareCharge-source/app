@@ -10,7 +10,7 @@ import 'package:mygarage/features/parking_owner/space/cubit/space_state.dart';
 class SpaceCubit extends SafeCubit<SpaceState> {
   SpaceCubit() : super(const SpaceState());
 
-  void changeTab(BookingStatus tab) {
+  void changeTab(MyBookingSpaceStatus tab) {
     emit(state.copyWith(selectedTab: tab));
   }
 }

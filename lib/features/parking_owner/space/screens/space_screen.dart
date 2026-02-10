@@ -117,7 +117,7 @@ class SpaceScreen extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
-        children: BookingStatus.values.map((tab) {
+        children: MyBookingSpaceStatus.values.map((tab) {
           final isSelected = state.selectedTab == tab;
           return Expanded(
             child: GestureDetector(
@@ -216,7 +216,7 @@ class SpaceScreen extends StatelessWidget {
                   style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.black87),
                 ),
               ),
-              if (state.selectedTab == BookingStatus.PENDING)
+              if (state.selectedTab == MyBookingSpaceStatus.PENDING)
                 CommonText(
                   text: state.selectedTab.displayName,
                   backgroundColor: Colors.amber.shade100,
@@ -229,15 +229,15 @@ class SpaceScreen extends StatelessWidget {
                     fontSize: 14,
                   ),
                 ),
-              if (state.selectedTab != BookingStatus.PENDING)
+              if (state.selectedTab != MyBookingSpaceStatus.PENDING)
                 Row(
                   children: [
                     CommonText(
-                      text: state.selectedTab == BookingStatus.ACTIVE
-                          ? BookingStatus.ACTIVE.displayName
-                          : BookingStatus.DISABLED.displayName,
+                      text: state.selectedTab == MyBookingSpaceStatus.ACTIVE
+                          ? MyBookingSpaceStatus.ACTIVE.displayName
+                          : MyBookingSpaceStatus.DISABLED.displayName,
                       style: TextStyle(
-                        color: state.selectedTab == BookingStatus.ACTIVE
+                        color: state.selectedTab == MyBookingSpaceStatus.ACTIVE
                             ? Colors.green
                             : Colors.grey,
                         fontWeight: FontWeight.w500,
@@ -246,7 +246,7 @@ class SpaceScreen extends StatelessWidget {
                     Transform.scale(
                       scale: 0.7,
                       child: Switch(
-                        value: state.selectedTab == BookingStatus.ACTIVE,
+                        value: state.selectedTab == MyBookingSpaceStatus.ACTIVE,
                         onChanged: (val) {},
                         inactiveThumbColor: AppColor.outlineColor,
                         activeThumbColor: AppColor.secondary,

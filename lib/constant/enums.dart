@@ -20,12 +20,22 @@ enum ChargingSpeed {
   const ChargingSpeed(this.displayName);
 }
 
-enum BookingStatus {
+enum MyBookingSpaceStatus {
   ACTIVE('Active'),
   PENDING('Pending'),
   DISABLED('Disabled');
 
   final String displayName;
 
-  const BookingStatus(this.displayName);
+  const MyBookingSpaceStatus(this.displayName);
+}
+
+enum ParkingBookingTab {
+  NEW('New'),
+  ACTIVE('Active'),
+  HISTORY('History');
+
+  final String displayName;
+
+  const ParkingBookingTab(this.displayName);
 }

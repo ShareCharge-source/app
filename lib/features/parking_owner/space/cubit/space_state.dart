@@ -7,13 +7,13 @@ import 'package:equatable/equatable.dart';
 import 'package:mygarage/constant/enums.dart';
 
 class SpaceState extends Equatable {
-  final BookingStatus selectedTab;
-  const SpaceState({this.selectedTab = BookingStatus.ACTIVE});
+  final MyBookingSpaceStatus selectedTab;
+  const SpaceState({this.selectedTab = MyBookingSpaceStatus.ACTIVE});
 
   @override
   List<Object?> get props => [selectedTab];
 
-  SpaceState copyWith({BookingStatus? selectedTab}) {
+  SpaceState copyWith({MyBookingSpaceStatus? selectedTab}) {
     return SpaceState(selectedTab: selectedTab ?? this.selectedTab);
   }
 }
