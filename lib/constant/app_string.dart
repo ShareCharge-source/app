@@ -146,4 +146,15 @@ class _AppString {
   final String space_images = "Space Images";
   final String max_5_photos = "Max 5 photos";
   final String add = "Add";
+
+  final String accept = "Accept";
+  final String decline = "Decline";
+
+  final String started = "Started";
+  final String time_remaining = "Time Remaining";
+  final String end_session = "End Session";
+  final String ongoing = "Ongoing";
+  final String upcoming_sessions = "Upcoming Sessions";
+
+  final String notifications = "Notifications";
 }

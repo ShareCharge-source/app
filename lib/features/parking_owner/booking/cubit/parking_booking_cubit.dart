@@ -11,11 +11,14 @@ class ParkingBookingCubit extends SafeCubit<ParkingBookingState> {
   ParkingBookingCubit() : super(const ParkingBookingState());
 
   void changeTab(ParkingBookingTab tab) {
-    emit(state.copyWith(selectedTab: tab));
+    emit(state.copyWith(selectedTab: tab, isUpcoming: false));
   }
 
-  void changeDate(DateTime? date) {
+  void changeDate(DateTime? date) { 
     emit(state.copyWith(date: date));
-    print(state.date.toString());
+  }
+
+  void changeUpcoming() {
+    emit(state.copyWith(isUpcoming: !state.isUpcoming));
   }
 }

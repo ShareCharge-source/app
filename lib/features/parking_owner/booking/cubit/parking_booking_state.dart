@@ -8,13 +8,22 @@ import 'package:mygarage/constant/enums.dart';
 
 class ParkingBookingState extends Equatable {
   final ParkingBookingTab selectedTab;
+  final bool isUpcoming;
   final DateTime? date;
-  const ParkingBookingState({this.selectedTab = ParkingBookingTab.NEW, this.date});
+  const ParkingBookingState({
+    this.selectedTab = ParkingBookingTab.NEW,
+    this.isUpcoming = false,
+    this.date,
+  });
 
   @override
-  List<Object?> get props => [selectedTab, date];
+  List<Object?> get props => [selectedTab, date, isUpcoming];
 
-  ParkingBookingState copyWith({ParkingBookingTab? selectedTab, DateTime? date}) {
-    return ParkingBookingState(selectedTab: selectedTab ?? this.selectedTab, date: this.date);
+  ParkingBookingState copyWith({ParkingBookingTab? selectedTab, DateTime? date, bool? isUpcoming}) {
+    return ParkingBookingState(
+      selectedTab: selectedTab ?? this.selectedTab,
+      date: date,
+      isUpcoming: isUpcoming ?? this.isUpcoming,
+    );
   }
 }
