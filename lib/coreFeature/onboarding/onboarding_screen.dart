@@ -10,7 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:mygarage/config/color/app_color.dart';
 import 'package:mygarage/config/route/app_router.dart';
 import 'package:mygarage/config/route/app_router.gr.dart';
-import 'package:mygarage/constant/app_string.dart' show AppString;
+import 'package:mygarage/constant/app_string.dart' show AppString, En;
 import 'package:mygarage/coreFeature/onboarding/widgets/starting_widget.dart';
 import 'package:mygarage/gen/assets.gen.dart';
 
@@ -24,21 +24,22 @@ class OnboardingScreen extends StatefulWidget {
 
 class _OnboardingScreenState extends State<OnboardingScreen> { 
   bool showPages = false;
-  List<Map<String, String>> pages = [
+  List<Map<String, Function>> pages = [
     {
-      'title': AppString.welcome_to_sharecharge,
-      'subtitle': AppString.find_ev_charging_points_and_rental_parking_spaces_easily,
-      'image': Assets.images.onboarding1,
+      'title': () => AppString.welcome_to_sharecharge,
+      'subtitle': () => AppString.find_ev_charging_points_and_rental_parking_spaces_easily,
+      'image': () => Assets.images.onboarding1,
     },
     {
-      'title': AppString.search_book_charging_points,
-      'subtitle': AppString.quickly_find_nearby_charging_stations_and_reserve_your_spot_directly,
-      'image': Assets.images.onboarding2,
+      'title': () => AppString.search_book_charging_points,
+      'subtitle': () =>
+          AppString.quickly_find_nearby_charging_stations_and_reserve_your_spot_directly,
+      'image': () => Assets.images.onboarding2,
     },
     {
-      'title': AppString.rent_your_parking_space,
-      'subtitle': AppString.earn_money_with_your_parking_spaces_by_offering_ev_charging,
-      'image': Assets.images.onboarding3,
+      'title': () => AppString.rent_your_parking_space,
+      'subtitle': () => AppString.earn_money_with_your_parking_spaces_by_offering_ev_charging,
+      'image': () => Assets.images.onboarding3,
     },
   ];
 
@@ -94,9 +95,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     itemCount: pages.length,
                     itemBuilder: (context, index) {
                       return _page(
-                        pages[index]['title']!,
-                        pages[index]['subtitle']!,
-                        pages[index]['image']!,
+                        pages[index]['title']!(),
+                        pages[index]['subtitle']!(),
+                        pages[index]['image']!(),
                       );
                     },
                   ),
@@ -107,6 +108,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
                 CommonButton(
                   onTap: () { 
+                   
                     if (pageController.page == pages.length - 1) {
                       appRouter.replace(const LoginRoute());
                     } else {
@@ -118,7 +120,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   },
                   buttonWidth: 221,
 
-                  titleText: pageIndex == pages.length - 1 ? AppString.continueString : 'Next',
+                  titleText: pageIndex == pages.length - 1
+                      ? AppString.continueString
+                      : AppString.next,
                 ), 
               ],
             )

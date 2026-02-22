@@ -88,13 +88,13 @@ class ParkOwnerHome extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              CommonText(text: title, fontSize: 14, textColor: Colors.grey),
-              Icon(icon, color: color, size: 20),
-            ],
+          CommonText(
+            text: title,
+            fontSize: 14,
+            textColor: Colors.grey,
+            suffix: Icon(icon, color: color, size: 20),
           ),
+ 
           CommonText(text: value, fontSize: 24, textColor: color),
           if (subText != null) CommonText(text: subText, fontSize: 12, textColor: Colors.grey),
         ],

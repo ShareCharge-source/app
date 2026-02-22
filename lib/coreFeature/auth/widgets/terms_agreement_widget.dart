@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:mygarage/config/color/app_color.dart';
 import 'package:mygarage/config/route/app_router.dart';
 import 'package:mygarage/config/route/app_router.gr.dart';
+import 'package:mygarage/constant/app_string.dart';
 
 class TermsAgreementWidget extends StatelessWidget {
   final void Function(bool)? onChanged;
@@ -65,7 +66,7 @@ class TermsAgreementWidget extends StatelessWidget {
                         //   style: TextStyle(color: AppColor.onPrimary),
                         // ),
                         TextSpan(
-                          text: "Privacy Policy",
+                          text: AppString.privacy_policy,
                           style: TextStyle(
                             color: AppColor.textGray,
                             fontWeight: FontWeight.w600,
@@ -82,7 +83,7 @@ class TermsAgreementWidget extends StatelessWidget {
                           style: TextStyle(color: AppColor.textGray),
                         ),
                         TextSpan(
-                          text: "Terms of Conditions",
+                          text: AppString.terms_and_condition,
                           style: TextStyle(
                             color: AppColor.textGray,
                             fontWeight: FontWeight.w600,

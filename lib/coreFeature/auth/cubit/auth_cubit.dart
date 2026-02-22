@@ -7,7 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mygarage/config/bloc/safe_cubit.dart';
 import 'package:mygarage/config/route/app_router.dart';
 import 'package:mygarage/config/route/app_router.gr.dart'
-    show LoginRoute, NavigationRoute, OnboardingRoute;
+    show LoginRoute, NavigationRoute, OnboardingRoute, SplashRoute;
 import 'package:mygarage/config/storage/storage_key.dart';
 import 'package:mygarage/constant/enums.dart';
 import 'package:mygarage/coreFeature/auth/cubit/auth_state.dart';
@@ -65,6 +65,14 @@ class AuthCubit extends SafeCubit<AuthState> {
     // }
 
     clearTokens();
+  }
+
+  Future<void> switchRole() async {
+    final role = state.role == Role.EV_OWNER ? Role.PARKING_OWNER : Role.EV_OWNER;
+    emit(AuthState(role: role));
+    StorageService.instance.role = role.name;
+    appRouter.navigatorKey.currentContext?.read<NavigationCubit>().changeIndex(0);
+    appRouter.replaceAll([const SplashRoute()]);
   }
 
   Future<void> clearTokens() async {

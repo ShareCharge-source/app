@@ -12,8 +12,11 @@ import 'package:core_kit/button/common_button.dart';
 import 'package:core_kit/image/common_image.dart';
 import 'package:core_kit/utils/core_screen_utils.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mygarage/config/color/app_color.dart';
-import 'package:mygarage/constant/app_string.dart';
+import 'package:mygarage/coreFeature/language/cubit/language_cubit.dart';
+import 'package:mygarage/coreFeature/language/data/de.dart';
+import 'package:mygarage/coreFeature/language/data/en.dart';
 import 'package:mygarage/gen/assets.gen.dart';
 
 class StartingWidget extends StatelessWidget {
@@ -45,8 +48,24 @@ class StartingWidget extends StatelessWidget {
             buttonColor: const Color(0xFFB0F3BA),
             borderColor: Colors.transparent,
             titleColor: Colors.black,
-            titleText: AppString.get_started,
-            onTap: onTap,
+            titleText: En.instance.get_started,
+            onTap: () {
+              context.read<LanguageCubit>().changeLanguage(En.instance);
+              onTap();
+            },
+          ),
+          10.height,
+          CommonButton(
+            buttonWidth: double.infinity,
+            buttonRadius: 8,
+            buttonColor: const Color(0xFFB0F3BA),
+            borderColor: Colors.transparent,
+            titleColor: Colors.black,
+            titleText: De.instance.get_started,
+            onTap: () {
+              context.read<LanguageCubit>().changeLanguage(De.instance);
+              onTap();
+            },
           ),
           150.height,
         ],

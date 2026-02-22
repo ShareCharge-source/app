@@ -110,32 +110,15 @@ class SignUpScreen extends StatelessWidget {
                             // }
                           },
                           isLoading: state,
-                          titleText: AppString.sign_up_as_parking_owner,
+                          titleText: AppString.create_account,
                           buttonWidth: double.infinity,
-                        ),
-                        20.height,
-                        CommonButton(
-                          borderColor: AppColor.textGray,
-                          borderWidth: 1.5,
-                          buttonColor: AppColor.background,
-                          titleColor: AppColor.textGray,
-                          onTap: () {
-                            formKey.currentState?.save();
-                            // if ((formKey.currentState?.validate() ?? false) && entity.isAgree) {
-                            entity.role = Role.EV_OWNER;
-                            cubit.signup(entity);
-                            // }
-                          },
-                          isLoading: state,
-                          titleText: AppString.sign_in_as_ev_owner,
-                          buttonWidth: double.infinity,
-                        ),
+                        ), 
                       ],
                     );
                   },
                 ),
         
-                30.height,
+                40.height,
               
                 ActionSpawnWidget(
                   title: AppString.have_you_already_an_account,

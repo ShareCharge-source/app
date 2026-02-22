@@ -17,6 +17,9 @@ class StorageService {
 
   Future<String?> get role => Storage.instance.read('role');
   set role(String value) => Storage.instance.write('role', value);
+
+  Future<String?> get language => Storage.instance.read('language');
+  set language(String value) => Storage.instance.write('language', value);
   
 
   Future<void> clearDb() async {

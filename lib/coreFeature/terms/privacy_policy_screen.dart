@@ -4,9 +4,10 @@
  * @Email: km.muzahid@gmail.com
  */
 import 'package:auto_route/auto_route.dart';
-import 'package:core_kit/app_bar/common_app_bar.dart';
 import 'package:core_kit/text/common_text.dart';
 import 'package:flutter/material.dart';
+import 'package:mygarage/common_widgets/appbar/appbar_simple.dart';
+import 'package:mygarage/constant/app_string.dart';
 
 @RoutePage()
 class PrivacyPolicyScreen extends StatelessWidget {
@@ -14,10 +15,14 @@ class PrivacyPolicyScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      appBar: CommonAppBar(title: "Privacy Policy"),
+    return Scaffold(
+      appBar: AppBarSimple(title: AppString.privacy_policy),
       body: Center(
-        child: CommonText(text: "Privacy Policy", fontSize: 20, fontWeight: FontWeight.bold),
+        child: CommonText(
+          text: AppString.privacy_policy,
+          fontSize: 20,
+          fontWeight: FontWeight.bold,
+        ),
       ),
     );
   }

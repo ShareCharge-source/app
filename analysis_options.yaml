@@ -9,6 +9,7 @@ analyzer:
     # This turns inference failures into hard errors
     todo: ignore 
     argument_type_not_assignable: error
+    non_constant_identifier_names: ignore
 
 linter:
   rules:

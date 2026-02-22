@@ -8,7 +8,6 @@ import 'package:flutter/material.dart';
 import 'package:mygarage/config/bloc/cubit_scope.dart';
 import 'package:mygarage/config/color/app_color.dart';
 import 'package:mygarage/config/route/app_router.dart';
-import 'package:mygarage/config/route/app_router.gr.dart';
 import 'package:mygarage/constant/app_string.dart';
 import 'package:mygarage/constant/constants.dart';
 import 'package:mygarage/constant/enums.dart';
@@ -58,14 +57,14 @@ class PBookingScreen extends StatelessWidget {
         },
       ),
 
-      floatingActionButton: FloatingActionButton(
-        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(50))),
-        onPressed: () {
-          appRouter.push(const AddNewSpaceRoute());
-        },
-        backgroundColor: AppColor.secondary,
-        child: const Icon(Icons.add, size: 35, color: Colors.white),
-      ),
+      // floatingActionButton: FloatingActionButton(
+      //   shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(50))),
+      //   onPressed: () {
+      //     appRouter.push(const AddNewSpaceRoute());
+      //   },
+      //   backgroundColor: AppColor.secondary,
+      //   child: const Icon(Icons.add, size: 35, color: Colors.white),
+      // ),
     );
   }
 
@@ -198,7 +197,7 @@ class PBookingScreen extends StatelessWidget {
                 ),
                 child: Center(
                   child: CommonText(
-                    text: tab.displayName,
+                    text: tab.translate,
                     style: TextStyle(
                       color: isSelected ? Colors.white : Colors.grey,
                       fontWeight: FontWeight.bold,

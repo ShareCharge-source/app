@@ -7,6 +7,7 @@ import 'package:core_kit/core_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mygarage/config/bloc/cubit_scope_value.dart';
+import 'package:mygarage/constant/app_string.dart';
 import 'package:mygarage/coreFeature/auth/cubit/otp_cubit.dart';
 
 class OtpSend extends StatefulWidget {
@@ -42,15 +43,15 @@ class _OtpSendState extends State<OtpSend> {
             // ),
             // 12.height,
             10.height,
-            const Align(
+            Align(
               alignment: Alignment.centerLeft,
-              child: CommonText(text: 'Email Address', textColor: Colors.white, fontSize: 14),
+              child: CommonText(text: AppString.email, fontSize: 14),
             ),
             12.height,
             CommonTextField(
               controller: controller,
               isReadOnly: widget.isSignUp,
-              hintText: 'Enter email address here...',
+              hintText: AppString.email,
               validationType: ValidationType.validateEmail,
               prefixIcon: const Icon(Icons.email_outlined),
               onSaved: (value, controller) {},
@@ -60,7 +61,7 @@ class _OtpSendState extends State<OtpSend> {
               cubit: widget.cubit,
               builder: (context, cubit, state) {
                 return CommonButton(
-                  titleText: 'Send OTP',
+                  titleText: AppString.send_otp,
                   isLoading: state.isLoading, 
                   buttonWidth: double.infinity,
                   titleSize: 12,

@@ -8,6 +8,9 @@ import 'package:mygarage/config/route/app_router.gr.dart';
 import 'package:mygarage/constant/app_string.dart';
 import 'package:mygarage/constant/enums.dart';
 import 'package:mygarage/coreFeature/auth/cubit/auth_cubit.dart';
+import 'package:mygarage/coreFeature/language/cubit/language_cubit.dart';
+import 'package:mygarage/coreFeature/language/data/de.dart';
+import 'package:mygarage/coreFeature/language/data/en.dart';
 import 'package:mygarage/coreFeature/navigation/cubit/navigation_cubit.dart';
 import 'package:mygarage/coreFeature/navigation/widget/account_delete_widget.dart';
 import 'package:mygarage/coreFeature/navigation/widget/logout_dailog.dart';
@@ -25,25 +28,25 @@ class ProfileScreen extends StatelessWidget {
           SliverAppBar(
             surfaceTintColor: Colors.transparent,
             expandedHeight: 230.h,
-            toolbarHeight: 230.h,
             pinned: true,
-            floating: false,
             backgroundColor: Colors.transparent,
             leading: const SizedBox.shrink(),
-            flexibleSpace: LayoutBuilder(
-              builder: (context, constraints) {
-                // final top = constraints.biggest.height;
-                // final isCollapsed = top <= MediaQuery.of(context).padding.top + kToolbarHeight;
-                // return isCollapsed ? appBar() : _buildHeader();
-
-                return FlexibleSpaceBar(
-                  collapseMode: .pin,
-                  title: const SizedBox.shrink(),
-                  background: _buildHeader(),
-                );
-              },
+            flexibleSpace: FlexibleSpaceBar(
+              collapseMode: CollapseMode.pin,
+              titlePadding: EdgeInsets.zero,
+              title: LayoutBuilder(
+                builder: (context, constraints) {
+                  final top = constraints.biggest.height;
+                  final isCollapsed =
+                      top <= (kToolbarHeight + MediaQuery.of(context).padding.top) + 80;
+                  return isCollapsed
+                      ? appBar() // small title widget
+                      : const SizedBox.shrink(); // hide title when expanded
+                },
+              ),
+              background: _buildHeader(), // large header widget
             ),
-          ),
+),
           SliverPadding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             sliver: SliverList(
@@ -67,6 +70,21 @@ class ProfileScreen extends StatelessWidget {
                 _buildMenuTile(AppString.about_us, () {
                   appRouter.push(const AboutUsRoute());
                 }),
+                _buildMenuTile(AppString.change_language, () {
+                  showDialog<Widget>(
+                    context: context,
+                    builder: (context) => _buildLanguageDialog(context),
+                  );
+                }),
+                _buildMenuTile(
+                  authCubit.state.role == Role.EV_OWNER
+                      ? AppString.switch_to_parking_owner
+                      : AppString.switch_to_ev_owner,
+                  () {
+                    authCubit.switchRole();
+                  },
+                ),
+
                 const SizedBox(height: 20),
                 _buildActionButton(AppString.logout, Icons.logout_outlined, AppColor.textGray, () {
                   showDialog<Widget>(
@@ -95,6 +113,68 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
+  Widget _buildLanguageDialog(BuildContext context) {
+    return Dialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      child: Padding(
+        padding: const EdgeInsets.only(left: 16, right: 16, top: 20, bottom: 8),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+
+          children: [
+            Text(
+              AppString.change_language,
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColor.primary),
+            ),
+            const SizedBox(height: 16),
+            SizedBox(
+              width: double.infinity,
+              child: GestureDetector(
+                onTap: () {
+                  context.read<LanguageCubit>().changeLanguage(En.instance);
+                  Navigator.pop(context);
+                },
+                child: CommonText(
+                  top: 10,
+                  right: 10,
+                  left: 10,
+                  bottom: 10,
+                  text: 'English',
+                  textColor: Colors.black,
+
+                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+                  backgroundColor: AppColor.accentColor.withValues(alpha: 0.1),
+                  borderRadious: 12,
+                ),
+              ),
+            ),
+            SizedBox(
+              width: double.infinity,
+              child: GestureDetector(
+                onTap: () {
+                  context.read<LanguageCubit>().changeLanguage(De.instance);
+                  Navigator.pop(context);
+                },
+                child: CommonText(
+                  top: 10,
+                  right: 10,
+                  left: 10,
+                  bottom: 10,
+                  text: 'Nederlands',
+                  textColor: Colors.black,
+
+                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+                  backgroundColor: AppColor.accentColor.withValues(alpha: 0.1),
+                  borderRadious: 12,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget appBar() {
     return AppBarSimple(
       hideBack: true,
@@ -104,18 +184,16 @@ class ProfileScreen extends StatelessWidget {
           const Padding(
             padding: EdgeInsets.only(bottom: 8.0),
             child: CommonImage(
-              src: 'https://picsum.photos/id/1/200/300',
-              size: 100,
-              borderRadius: 100,
+              src: 'https://picsum.photos/id/28/200/300',
+              size: 50,
+              borderRadius: 50,
             ),
           ),
           10.width,
           const Text(
             "Mr's Alex",
             style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, fontFamily: 'Serif'),
-          ),
-          const SizedBox(width: 5),
-          const Icon(Icons.edit, size: 16, color: Colors.white),
+          ), 
         ],
       ),
       actions: [

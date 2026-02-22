@@ -4,9 +4,10 @@
  * @Email: km.muzahid@gmail.com
  */
 import 'package:auto_route/auto_route.dart';
-import 'package:core_kit/app_bar/common_app_bar.dart';
 import 'package:core_kit/text/common_text.dart';
 import 'package:flutter/material.dart';
+import 'package:mygarage/common_widgets/appbar/appbar_simple.dart';
+import 'package:mygarage/constant/app_string.dart';
 
 @RoutePage()
 class TermsOfUseScreen extends StatelessWidget {
@@ -14,10 +15,14 @@ class TermsOfUseScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      appBar: CommonAppBar(title: "Terms of Use"),
+    return Scaffold(
+      appBar: AppBarSimple(title: AppString.terms_and_condition),
       body: Center(
-        child: CommonText(text: "Terms of Use", fontSize: 20, fontWeight: FontWeight.bold),
+        child: CommonText(
+          text: AppString.terms_and_condition,
+          fontSize: 20,
+          fontWeight: FontWeight.bold,
+        ),
       ),
     );
   }

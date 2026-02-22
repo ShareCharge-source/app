@@ -132,7 +132,7 @@ class SpaceScreen extends StatelessWidget {
                 ),
                 child: Center(
                   child: CommonText(
-                    text: tab.displayName,
+                    text: tab.translate,
                     style: TextStyle(
                       color: isSelected ? Colors.white : Colors.grey,
                       fontWeight: FontWeight.bold,
@@ -218,7 +218,7 @@ class SpaceScreen extends StatelessWidget {
               ),
               if (state.selectedTab == MyBookingSpaceStatus.PENDING)
                 CommonText(
-                  text: state.selectedTab.displayName,
+                  text: state.selectedTab.translate,
                   backgroundColor: Colors.amber.shade100,
                   left: 10,
                   right: 10,
@@ -234,8 +234,8 @@ class SpaceScreen extends StatelessWidget {
                   children: [
                     CommonText(
                       text: state.selectedTab == MyBookingSpaceStatus.ACTIVE
-                          ? MyBookingSpaceStatus.ACTIVE.displayName
-                          : MyBookingSpaceStatus.DISABLED.displayName,
+                          ? MyBookingSpaceStatus.ACTIVE.translate
+                          : MyBookingSpaceStatus.DISABLED.translate,
                       style: TextStyle(
                         color: state.selectedTab == MyBookingSpaceStatus.ACTIVE
                             ? Colors.green

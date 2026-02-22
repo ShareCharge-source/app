@@ -4,6 +4,8 @@
  * @Email: km.muzahid@gmail.com
  */
 // ignore_for_file: constant_identifier_names
+import 'package:mygarage/constant/app_string.dart';
+
 enum Role { PARKING_OWNER, EV_OWNER }
 
 enum ChargerType { AC, DC }
@@ -21,13 +23,19 @@ enum ChargingSpeed {
 }
 
 enum MyBookingSpaceStatus {
-  ACTIVE('Active'),
-  PENDING('Pending'),
-  DISABLED('Disabled');
+  ACTIVE,
+  PENDING,
+  DISABLED;
 
-  final String displayName;
+  String get translate {
+    return switch (this) {
+      ACTIVE => AppString.active,
+      PENDING => AppString.pending,
+      DISABLED => AppString.disable,
+    };
+  }
 
-  const MyBookingSpaceStatus(this.displayName);
+  const MyBookingSpaceStatus();
 }
 
 enum ParkingBookingTab {
@@ -36,6 +44,14 @@ enum ParkingBookingTab {
   HISTORY('History');
 
   final String displayName;
+
+  String get translate {
+    return switch (this) {
+      NEW => AppString.newString,
+      ACTIVE => AppString.active,
+      HISTORY => AppString.history,
+    };
+  }
 
   const ParkingBookingTab(this.displayName);
 }
