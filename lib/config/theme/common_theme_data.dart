@@ -17,6 +17,15 @@ final ThemeData commonThemeData = ThemeData(
   scaffoldBackgroundColor: AppColor.background,
   textTheme: baseTextTheme,
   brightness: Brightness.light,
+  snackBarTheme: SnackBarThemeData(
+    backgroundColor: AppColor.surfaceColor,
+    contentTextStyle: const TextStyle(
+      color: Colors.black,
+      fontSize: 12,
+      fontWeight: FontWeight.w400,
+      fontStyle: FontStyle.normal,
+    ),
+  ),
   colorScheme: ColorScheme.fromSeed(
     seedColor: AppColor.primary,
     primary: AppColor.primary, // button, Snackbar Info

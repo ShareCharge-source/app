@@ -17,10 +17,10 @@ class AuthRepository {
         endpoint: ApiEndPoint.instance.createUser,
         method: .POST,
         jsonBody: {
-          "name": entity.fullName,
+          "fullName": entity.fullName,
           "email": entity.email,
           "password": entity.password,
-          "role": "USER", //USER, ADMIN
+          "role": 'user',
         },
       ),
       responseBuilder: (data) {
@@ -58,13 +58,27 @@ class AuthRepository {
     );
   }
 
-  Future<ResponseState<dynamic>> sendOtp(String email) {
+  Future<ResponseState<dynamic>> sendForgetOtp(String email) {
+    return DioService.instance.request(
+      showMessage: true,
+      input: RequestInput(
+        endpoint: ApiEndPoint.instance.forgotPasswordOtp,
+        method: .POST,
+        jsonBody: {"email": email},
+      ),
+      responseBuilder: (data) {
+        return data;
+      },
+    );
+  }
+
+  Future<ResponseState<dynamic>> sendOtp(String token) {
     return DioService.instance.request(
       showMessage: true,
       input: RequestInput(
         endpoint: ApiEndPoint.instance.resendOtp,
         method: .POST,
-        jsonBody: {"email": email},
+        headers: {"token": token},
       ),
       responseBuilder: (data) {
         return data;
@@ -77,8 +91,9 @@ class AuthRepository {
       showMessage: true,
       input: RequestInput(
         endpoint: ApiEndPoint.instance.verifyOtp,
+        headers: {'token': email},
         method: .POST,
-        jsonBody: {"email": email, "otp": int.parse(otp)},
+        jsonBody: {"otp": int.parse(otp)},
       ),
       responseBuilder: (data) {
         return data;
@@ -86,16 +101,15 @@ class AuthRepository {
     );
   }
 
-  Future<ResponseState<dynamic>> resetPassword(ForgetPassEntity entity) {
+  Future<ResponseState<dynamic>> resetPassword(ForgetPassEntity entity, String token) {
     return DioService.instance.request(
       input: RequestInput(
         endpoint: ApiEndPoint.instance.resetPassword,
-        method: .POST,
+        method: .PATCH,
+        headers: {'token': token},
         jsonBody: {
-          "email": entity.email ?? '',
           "newPassword": entity.password,
           "confirmPassword": entity.confirmPassword,
-          "token": entity.verificationToken,
         },
       ),
       responseBuilder: (data) {

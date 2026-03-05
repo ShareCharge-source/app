@@ -22,10 +22,12 @@ class SendOtpScreen extends StatelessWidget {
     required this.onSuccess,
     required this.username,
     this.showSendToField = false,
+    this.token,
   });
   final Function({required String token, required String email}) onSuccess;
   final String username;
   final bool showSendToField;
+  final String? token;
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -36,7 +38,7 @@ class SendOtpScreen extends StatelessWidget {
         create: () {
           final cubit = OtpCubit();
           if (showSendToField) {
-            cubit.alreadyOtpSent(username);
+            cubit.alreadyOtpSent(username, token: token);
           }
           return cubit;
         },
@@ -44,8 +46,7 @@ class SendOtpScreen extends StatelessWidget {
           return Column(
             children: [
               50.height,
-              if (!showSendToField && !state.isOtpSent && !state.isResend)
-               ...[
+              if (!showSendToField && !state.isOtpSent && !state.isResend) ...[
                 CommonText(
                   text: AppString.forget_password.toUpperCase(),
                   fontSize: 18,
@@ -80,8 +81,7 @@ class SendOtpScreen extends StatelessWidget {
                   ],
                 ),
               ],
-              if (state.isOtpSent)
-                ...[
+              if (state.isOtpSent) ...[
                 CommonText(
                   text:
                       '${AppString.verification_code_has_been_sent_to} ${username.isNotEmpty ? username : state.username}',
@@ -90,7 +90,7 @@ class SendOtpScreen extends StatelessWidget {
                   isDescription: true,
                   alignment: MainAxisAlignment.center,
                 ),
-              20.height,
+                20.height,
                 CommonText(
                   text: AppString.enter_verification_code,
                   textColor: AppColor.textGray,

@@ -7,13 +7,13 @@ import 'package:auto_route/auto_route.dart';
 import 'package:core_kit/core_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mygarage/common_widgets/appbar/appbar_gradient_expanded.dart';
 import 'package:mygarage/common_widgets/common_widget.dart';
 import 'package:mygarage/config/bloc/cubit_scope.dart';
 import 'package:mygarage/constant/constants.dart';
 import 'package:mygarage/coreFeature/auth/cubit/auth_cubit.dart';
 import 'package:mygarage/coreFeature/auth/cubit/auth_flow_cubit.dart';
 import 'package:mygarage/coreFeature/auth/entity/forget_pass_entity.dart';
-import 'package:mygarage/gen/assets.gen.dart';
 
 @RoutePage()
 class ResetPasswordScreen extends StatelessWidget {
@@ -25,7 +25,7 @@ class ResetPasswordScreen extends StatelessWidget {
   Widget build(BuildContext context) {
   
     return Scaffold(
-      appBar: const CommonAppBar(),
+      appBar: AppBarGradientExpanded(),
       body: FormBuilder(
         entity: ForgetPassEntity()
           ..verificationToken = verificationToken
@@ -35,12 +35,10 @@ class ResetPasswordScreen extends StatelessWidget {
             padding: Constants.bodyPadding,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Center(child: CommonImage(size: 80, src: Assets.images.appIcon.path)),
-                40.height,
+              children: [ 
                 const CommonText(
                   text: "Enter your new password below.",
-                  textColor: Colors.white70,
+                  textColor: Colors.black,
                   fontSize: 16,
                 ).center,
 

@@ -79,7 +79,7 @@ class _OtpVerifyWidgetState extends State<OtpInputWidget> {
       TextSpan(
         children: [
           TextSpan(
-            text: '${AppString.didnt_recive_code}?',
+            text: '${AppString.didnt_recive_code}? ',
             style: TextStyle(
               color: getTheme.textTheme.bodySmall?.color,
               fontSize: 12,
@@ -94,7 +94,7 @@ class _OtpVerifyWidgetState extends State<OtpInputWidget> {
               ..onTap = () { 
                 context.read<OtpCubit>().sendOtp(widget.username, isResend: true);
               },
-            style: TextStyle(color: AppColor.primary, fontSize: 16, fontWeight: FontWeight.bold),
+            style: TextStyle(color: AppColor.primary, fontSize: 14, fontWeight: FontWeight.bold),
           ),
         ],
       ),

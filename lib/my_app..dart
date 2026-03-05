@@ -99,7 +99,7 @@ class MyApp extends StatelessWidget {
                         AppLogger.debug('Update Tokens', tag: 'updateTokens');
                         await context.read<AuthCubit>().updateTokens(
                           data['accessToken'],
-                          data['refreshToken'],
+                          (await StorageService.instance.refreshToken).toString(),
                         );
                       },
                     ),

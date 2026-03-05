@@ -5,7 +5,6 @@
  */
 import 'package:core_kit/core_kit.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mygarage/config/bloc/cubit_scope_value.dart';
 import 'package:mygarage/constant/app_string.dart';
 import 'package:mygarage/coreFeature/auth/cubit/otp_cubit.dart';
@@ -68,7 +67,8 @@ class _OtpSendState extends State<OtpSend> {
                   titleWeight: FontWeight.w500,
                   onTap: () {
                     if (formKey.currentState?.validate() == true) {
-                      context.read<OtpCubit>().sendOtp(controller.text);
+                      //forget password
+                      cubit.sendOtp(controller.text);
                     }
                   },
                 );

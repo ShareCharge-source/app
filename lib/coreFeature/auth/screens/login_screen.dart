@@ -83,6 +83,7 @@ class LoginScreen extends StatelessWidget {
                         appRouter.push(ResetPasswordRoute(verificationToken: token, email: email));
                       },
                       username: email,
+                      
                     ),
                   );
                 },
@@ -107,13 +108,13 @@ class LoginScreen extends StatelessWidget {
                   return Column(
                     children: [
                       CommonButton(
-                        isLoading: state,
+                        isLoading: state && entity.role == Role.PARKING_OWNER,
                         onTap: () {
                           entity.role = Role.PARKING_OWNER;
                           formKey.currentState?.save();
-                          // if ((formKey.currentState?.validate() ?? false)) {
+                          if ((formKey.currentState?.validate() ?? false)) {
                           cubit.login(entity);
-                          // }
+                          }
                         },
                         titleText: AppString.sign_in_as_parking_owner,
                         buttonWidth: double.infinity,
@@ -121,13 +122,13 @@ class LoginScreen extends StatelessWidget {
                       20.height,
 
                       CommonButton(
-                        isLoading: state,
+                        isLoading: state && entity.role == Role.EV_OWNER,
                         onTap: () {
                           entity.role = Role.EV_OWNER;
                           formKey.currentState?.save();
-                          // if ((formKey.currentState?.validate() ?? false)) {
+                          if ((formKey.currentState?.validate() ?? false)) {
                           cubit.login(entity);
-                          // }
+                          }
                         },
                         titleText: AppString.sign_in_as_ev_owner,
                         buttonColor: AppColor.background,

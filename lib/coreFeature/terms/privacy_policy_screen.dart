@@ -7,7 +7,9 @@ import 'package:auto_route/auto_route.dart';
 import 'package:core_kit/text/common_text.dart';
 import 'package:flutter/material.dart';
 import 'package:mygarage/common_widgets/appbar/appbar_simple.dart';
+import 'package:mygarage/config/bloc/cubit_scope.dart';
 import 'package:mygarage/constant/app_string.dart';
+import 'package:mygarage/coreFeature/terms/cubit/policy_cubit.dart';
 
 @RoutePage()
 class PrivacyPolicyScreen extends StatelessWidget {
@@ -17,11 +19,12 @@ class PrivacyPolicyScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBarSimple(title: AppString.privacy_policy),
-      body: Center(
-        child: CommonText(
-          text: AppString.privacy_policy,
-          fontSize: 20,
-          fontWeight: FontWeight.bold,
+      body: SingleChildScrollView(
+        child: CubitScope(
+          create: () => PolicyCubit()..getPrivacyPolicy(),
+          builder: (_, _, state) {
+            return CommonText(text: state.privacyPolicy ?? '');
+          }
         ),
       ),
     );

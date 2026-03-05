@@ -5,25 +5,30 @@
  */
 
 
-String _domain = 'http://10.10.7.102:4003';
+String _domain = 'http://10.10.7.65:2000';
+String _baseUrl = '$_domain/api/v1';
 class ApiEndPoint {
   ApiEndPoint._();
   static final ApiEndPoint instance = ApiEndPoint._();
-  final String domain = _domain;
-  final String baseUrl = '$_domain/api/v1';
-  final String refreshTokenEndpoint = '/auth/refresh-token';
-  final String createUser = '/user/create';
-  final String verifyOtp = '/auth/verify-email';
-  final String login = '/auth/login';
-  final String resetPassword = '/auth/reset-password';
-  final String getProfile = '/user/profile';
-  final String privacyPolicy = '/setting/privacyPolicy';
-  final String termsAndConditions = '/setting/termsAndCondition';
-  final String resendOtp = '/auth/resend-otp';
-  final String changePassword = '/auth/change-password';
+  String get domain => _domain;
+  String get baseUrl => _baseUrl;
+  final String refreshTokenEndpoint = '$_baseUrl/auth/refresh-token';
+  final String login = '$_baseUrl/auth/login';
+  final String changePassword = '$_baseUrl/auth/change-password';
+  final String resendOtp = '$_baseUrl/auth/resend-otp';
+  final String createUser = '$_baseUrl/users/create';
+  final String verifyOtp = '$_baseUrl/users/verify-otp';
+  final String forgotPasswordOtp = '$_baseUrl/auth/forgot-password-otp';
+  final String resetPassword = '$_baseUrl/auth/forgot-password-reset';
 
-  final String updateProfile = '/user/profile'; //patch
-  final String logout = '/auth/logout';
+  final String getProfile = '$_baseUrl/user/profile';
+  final String privacyPolicy = '$_baseUrl/setting';
+  final String termsAndConditions = '$_baseUrl/setting';
 
-  final String deleteAccount = '/user/delete-account';
+  final String updateProfile = '$_baseUrl/user/profile'; //patch
+  final String logout = '$_baseUrl/auth/logout';
+
+  final String deleteAccount = '$_baseUrl/user/delete-account';
+
+  //share charge
 }

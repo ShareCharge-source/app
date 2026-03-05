@@ -1,3 +1,8 @@
+/*
+ * @Author: Km Muzahid
+ * @Date: 2026-02-01 09:37:24
+ * @Email: km.muzahid@gmail.com
+ */
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 
 class OtpState {
@@ -10,6 +15,7 @@ class OtpState {
     this.username = '',
     this.isOtpSent = false,
     this.isResend = false,
+    this.token,
   });
   final String otp;
   final String verificationId;
@@ -20,6 +26,7 @@ class OtpState {
   final int count;
   final bool isOtpSent;
   final bool isResend;
+  final String? token;
 
   OtpState copyWith({
     String? otp,
@@ -30,6 +37,7 @@ class OtpState {
     int? count,
     bool? isOtpSent,
     bool? isResend,
+    String? token,
   }) {
     return OtpState(
       otp: otp ?? this.otp,
@@ -40,6 +48,7 @@ class OtpState {
       count: count ?? this.count,
       isOtpSent: isOtpSent ?? this.isOtpSent,
       isResend: isResend ?? this.isResend,
+      token: token ?? this.token,
     );
   }
 
@@ -55,7 +64,8 @@ class OtpState {
         other.isLoading == isLoading &&
         other.count == count &&
         other.isOtpSent == isOtpSent &&
-        other.isResend == isResend;
+        other.isResend == isResend &&
+        other.token == token;
   }
 
   @override
@@ -67,6 +77,7 @@ class OtpState {
         isLoading.hashCode ^
         count.hashCode ^
         isOtpSent.hashCode ^
-        isResend.hashCode;
+        isResend.hashCode ^
+        token.hashCode;
   }
 }

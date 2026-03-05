@@ -104,10 +104,10 @@ class SignUpScreen extends StatelessWidget {
                         CommonButton(
                           onTap: () {
                             formKey.currentState?.save();
-                            // if ((formKey.currentState?.validate() ?? false) && entity.isAgree) {
+                            if ((formKey.currentState?.validate() ?? false) && entity.isAgree) {
                             entity.role = Role.PARKING_OWNER;
                             cubit.signup(entity);
-                            // }
+                            }
                           },
                           isLoading: state,
                           titleText: AppString.create_account,
