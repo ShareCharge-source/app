@@ -5,13 +5,16 @@
  */
 import 'package:core_kit/core_kit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mygarage/config/bloc/cubit_scope.dart';
+import 'package:mygarage/config/bloc/cubit_scope_value.dart';
 import 'package:mygarage/config/color/app_color.dart';
 import 'package:mygarage/config/route/app_router.dart';
 import 'package:mygarage/config/route/app_router.gr.dart';
 import 'package:mygarage/constant/app_string.dart';
 import 'package:mygarage/constant/constants.dart';
 import 'package:mygarage/constant/enums.dart';
+import 'package:mygarage/coreFeature/navigation/common_cubit/parking_overview_cubit.dart';
 import 'package:mygarage/features/parking_owner/space/cubit/space_cubit.dart';
 import 'package:mygarage/features/parking_owner/space/cubit/space_state.dart';
 
@@ -32,7 +35,7 @@ class SpaceScreen extends StatelessWidget {
               padding: Constants.bodyPadding,
               child: Column(
                 children: [
-                  _summery(),
+                  _summery(context),
                   6.height,
                   _buildSegmentedTab(cubit, state),
                   4.height,
@@ -74,13 +77,30 @@ class SpaceScreen extends StatelessWidget {
     );
   }
 
-  Row _summery() {
-    return Row(
-      children: [
-        Expanded(child: _buildSummaryCard(AppString.active_spaces, "12", const Color(0xFF2E7D32))),
-        const SizedBox(width: 16),
-        Expanded(child: _buildSummaryCard(AppString.total_spaces, "45", const Color(0xFFF9A825))),
-      ],
+  Widget _summery(BuildContext context) {
+    return CubitScopeValue(
+      cubit: context.read<ParkingOverviewCubit>()..getParkingOverview(),
+      builder: (context, cubit, state) {
+        return Row(
+          children: [
+            Expanded(
+              child: _buildSummaryCard(
+                AppString.active_spaces,
+                state.value.activeSpaces.toString(),
+                const Color(0xFF2E7D32),
+              ),
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: _buildSummaryCard(
+                AppString.total_spaces,
+                state.value.totalSpaces.toString(),
+                const Color(0xFFF9A825),
+              ),
+            ),
+          ],
+        );
+      }
     );
   }
 

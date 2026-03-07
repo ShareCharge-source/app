@@ -5,10 +5,14 @@
  */
 import 'package:core_kit/core_kit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mygarage/config/bloc/cubit_scope_value.dart';
 import 'package:mygarage/config/color/app_color.dart';
 import 'package:mygarage/constant/app_string.dart';
 import 'package:mygarage/constant/constants.dart';
 import 'package:mygarage/constant/enums.dart';
+import 'package:mygarage/coreFeature/navigation/common_cubit/parking_overview_cubit.dart';
+import 'package:mygarage/coreFeature/navigation/common_model/parking_overview.dart';
 
 class ParkOwnerHome extends StatelessWidget {
   const ParkOwnerHome({super.key});
@@ -21,7 +25,7 @@ class ParkOwnerHome extends StatelessWidget {
         padding: Constants.bodyPadding,
         child: SmartListLoader(
           itemCount: 20,
-          appbar: _header(),
+          appbar: _header(context),
           itemBuilder: (context, index) {
             return _buildBookingItem(
               index % 2 == 0 ? MyBookingSpaceStatus.ACTIVE : MyBookingSpaceStatus.PENDING,
@@ -32,36 +36,41 @@ class ParkOwnerHome extends StatelessWidget {
     );
   }
 
-  Column _header() {
-    return Column(
-      children: [
-        Row(
+  Widget _header(BuildContext context) {
+    return CubitScopeValue(
+      cubit: context.read<ParkingOverviewCubit>()..getParkingOverview(),
+      builder: (context, _, state) {
+        return Column(
           children: [
-            Expanded(
-              child: _buildStatCard(
-                AppString.active_sessions,
-                "12",
-                Icons.directions_car,
-                Colors.blue,
-              ),
+            Row(
+              children: [
+                Expanded(
+                  child: _buildStatCard(
+                    AppString.active_sessions,
+                    state.value.allActiveSession.toString(),
+                    Icons.directions_car,
+                    Colors.blue,
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: _buildStatCard(
+                    AppString.pending_sessions,
+                    state.value.allPendingSession.toString(),
+                    Icons.assignment_late,
+                    Colors.orange,
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: _buildStatCard(
-                AppString.pending_sessions,
-                "2",
-                Icons.assignment_late,
-                Colors.orange,
-              ),
-            ),
+            const SizedBox(height: 16),
+            // Total Earning Card
+            _buildEarningCard(state.value),
+            15.height,
+            _onColapse(),
           ],
-        ),
-        const SizedBox(height: 16),
-        // Total Earning Card
-        _buildEarningCard(),
-        15.height,
-        _onColapse(),
-      ],
+        );
+      }
     );
   }
 
@@ -102,7 +111,7 @@ class ParkOwnerHome extends StatelessWidget {
     );
   }
 
-  Widget _buildEarningCard() {
+  Widget _buildEarningCard(ParkingOverviewModel state) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(20),
@@ -131,9 +140,9 @@ class ParkOwnerHome extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 8),
-          const Text(
-            "€1550.90",
-            style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Colors.black),
+          Text(
+            state.totalEarningForthisMonths.toString(),
+            style: const TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Colors.black),
           ),
         ],
       ),

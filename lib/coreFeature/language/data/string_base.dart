@@ -76,6 +76,7 @@ abstract class AppStringBase {
   final String logout = 'Logout';
   final String delete_account = 'Delete account';
   final String payment_history = 'Payment History';
+  final String connect_stripe = 'Connect Stripe';
 
   final String are_you_sure_you_want_to_delete_your_account = 'Delete Account?';
 
@@ -155,4 +156,10 @@ abstract class AppStringBase {
   final String change_language = 'Change Language';
   final String switch_to_ev_owner = 'Switch to EV Owner';
   final String switch_to_parking_owner = 'Switch to Parking Owner';
+  final pay_now = 'Pay Now';
+  final String activate_stripe = 'Activate Stripe';
+  final String select_location = 'Select Location';
+  final String done = 'Done';
+  final String searchHere = 'Search Here';
+
 }

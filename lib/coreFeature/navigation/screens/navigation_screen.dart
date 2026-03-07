@@ -18,6 +18,7 @@ import 'package:mygarage/config/color/app_color.dart';
 import 'package:mygarage/constant/app_string.dart';
 import 'package:mygarage/constant/enums.dart';
 import 'package:mygarage/coreFeature/auth/cubit/auth_cubit.dart';
+import 'package:mygarage/coreFeature/navigation/common_cubit/parking_overview_cubit.dart';
 import 'package:mygarage/coreFeature/navigation/cubit/navigation_cubit.dart';
 import 'package:mygarage/coreFeature/navigation/cubit/navigation_state.dart';
 import 'package:mygarage/coreFeature/navigation/nav_utils/navigator_item.dart';
@@ -63,66 +64,69 @@ class NavigationScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final role = context.read<AuthCubit>().state.role;
 
-    return CubitScopeValue(
-      cubit: context.read<NavigationCubit>(),
-      builder: (context, cubit, state) {
-        var title = '';
-        Widget? titleWidget;
-        if (role == Role.PARKING_OWNER) {
-          if (state.currentIndex == 1) {
-            title = AppString.my_spaces;
-          } else if (state.currentIndex == 2) {
-            title = AppString.bookings;
-          } else if (state.currentIndex == 0) {
-            titleWidget = CommonImage(src: Assets.images.appIcon.path);
+    return MultiBlocProvider(
+      providers: [BlocProvider(create: (context) => ParkingOverviewCubit())],
+      child: CubitScopeValue(
+        cubit: context.read<NavigationCubit>(),
+        builder: (context, cubit, state) {
+          var title = '';
+          Widget? titleWidget;
+          if (role == Role.PARKING_OWNER) {
+            if (state.currentIndex == 1) {
+              title = AppString.my_spaces;
+            } else if (state.currentIndex == 2) {
+              title = AppString.bookings;
+            } else if (state.currentIndex == 0) {
+              titleWidget = CommonImage(src: Assets.images.appIcon.path);
+            }
           }
-        }
-        return Scaffold(
-          key: scaffoldKey,
-          appBar: role == Role.PARKING_OWNER && (title.isNotEmpty || titleWidget != null)
-              ? AppBarSimple(
-                  title: title,
-                  titleWidget: titleWidget,
-                  hideBack: true,
-                  disableBack: true,
-                  actions: [const NotificationIconWidget()],
-                )
-              : null,
-          backgroundColor: AppColor.background,
-          body: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 350),
-            transitionBuilder: (child, animation) {
-              return SlideTransition(
-                position: Tween(
-                  begin: const Offset(0.2, 0),
-                  end: Offset.zero,
-                ).animate(CurvedAnimation(parent: animation, curve: Curves.easeOutCubic)),
-                child: FadeTransition(opacity: animation, child: child),
-              );
-            },
-            child: KeyedSubtree(
-              key: ValueKey(state.currentIndex),
-              child: currentPage(role, state.currentIndex),
-            ),
-          ),
-          bottomNavigationBar: BottomNavigationBar(
-            currentIndex: state.currentIndex,
+          return Scaffold(
+            key: scaffoldKey,
+            appBar: role == Role.PARKING_OWNER && (title.isNotEmpty || titleWidget != null)
+                ? AppBarSimple(
+                    title: title,
+                    titleWidget: titleWidget,
+                    hideBack: true,
+                    disableBack: true,
+                    actions: [const NotificationIconWidget()],
+                  )
+                : null,
             backgroundColor: AppColor.background,
-            onTap: (index) => cubit.changeIndex(index),
-            items: getpage(role)
-                .asMap()
-                .map(
-                  (index, value) => MapEntry(
-                    index,
-                    _navBuilder(index: index, image: value.imagePath, state: state),
-                  ),
-                )
-                .values
-                .toList(),
-          ),
-          // drawer: const DrawerWidget(),
-        );
-      },
+            body: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 350),
+              transitionBuilder: (child, animation) {
+                return SlideTransition(
+                  position: Tween(
+                    begin: const Offset(0.2, 0),
+                    end: Offset.zero,
+                  ).animate(CurvedAnimation(parent: animation, curve: Curves.easeOutCubic)),
+                  child: FadeTransition(opacity: animation, child: child),
+                );
+              },
+              child: KeyedSubtree(
+                key: ValueKey(state.currentIndex),
+                child: currentPage(role, state.currentIndex),
+              ),
+            ),
+            bottomNavigationBar: BottomNavigationBar(
+              currentIndex: state.currentIndex,
+              backgroundColor: AppColor.background,
+              onTap: (index) => cubit.changeIndex(index),
+              items: getpage(role)
+                  .asMap()
+                  .map(
+                    (index, value) => MapEntry(
+                      index,
+                      _navBuilder(index: index, image: value.imagePath, state: state),
+                    ),
+                  )
+                  .values
+                  .toList(),
+            ),
+            // drawer: const DrawerWidget(),
+          );
+        },
+      )
     );
   }
 

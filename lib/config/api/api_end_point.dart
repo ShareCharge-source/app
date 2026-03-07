@@ -30,5 +30,13 @@ class ApiEndPoint {
 
   final String deleteAccount = '$_baseUrl/user/delete-account';
 
-  //share charge
+  //share charge 
+  //parking owner
+  final String createSpace = '$_baseUrl/parking-place/create';
+  final String myProfile = '$_baseUrl/users/my-profile';
+
+  final String createStripeAccount = '$_baseUrl/payment/create-stripe-account';
+  final String parkingOverview = '$_baseUrl/booking-parking-place/owner-overview';
+
+
 }

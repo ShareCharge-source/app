@@ -33,6 +33,7 @@ class AuthCubit extends SafeCubit<AuthState> {
       }
       if (role != null) {
         emit(AuthState(role: role));
+        getProfile();
         appRouter.replaceAll([const NavigationRoute()]);
         return;
       }
@@ -47,6 +48,13 @@ class AuthCubit extends SafeCubit<AuthState> {
     // } else {
     //   appRouter.replace(const OnboardingRoute());
     // }
+  }
+
+  Future<void> getProfile() async {
+    final result = await _authRepository.getProfile();
+    if (result.isSuccess) {
+      emit(state.copyWith(profileModel: result.data));
+    }
   }
 
   Future<void> updateTokens(String accessToken, String refreshToken) async {

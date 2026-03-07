@@ -55,3 +55,6 @@ enum ParkingBookingTab {
 
   const ParkingBookingTab(this.displayName);
 }
+
+
+enum PaymentUrlType { CHECKOUT, CONNECT_STRIPE }

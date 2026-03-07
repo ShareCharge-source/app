@@ -282,4 +282,20 @@ class De extends AppStringBase {
   final String switch_to_ev_owner = 'Overschakelen naar EV-eigenaar';
   @override
   final String switch_to_parking_owner = 'Overschakelen naar parkeereigenaar';
+
+  @override
+  final String connect_stripe = 'Stripe verbinden';
+
+  @override
+  final pay_now = 'Betalen';
+
+  @override
+  final String activate_stripe = 'Stripe activeren';
+
+  @override
+  final String select_location = 'Locatie selecteren';
+  @override
+  final String done = 'Klaar';
+  @override
+  final String searchHere = 'Zoek hier';
 }

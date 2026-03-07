@@ -25,6 +25,11 @@ dependencies:
   equatable: 
   table_calendar:
   image_picker:
+  webview_flutter:
+  google_maps_flutter: ^2.15.0
+  flutter_polyline_points: ^3.1.0
+  geolocator: ^14.0.2
+  widget_to_marker:
 
 
 dev_dependencies:

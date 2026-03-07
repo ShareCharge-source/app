@@ -9,6 +9,7 @@ import 'package:mygarage/config/api/api_end_point.dart';
 import 'package:mygarage/coreFeature/auth/entity/forget_pass_entity.dart';
 import 'package:mygarage/coreFeature/auth/entity/login_entity.dart';
 import 'package:mygarage/coreFeature/auth/entity/signup_entity.dart';
+import 'package:mygarage/coreFeature/auth/model/profile_model.dart';
 
 class AuthRepository {
   Future<ResponseState<dynamic>> signup(SignUpEntity entity) async {
@@ -114,6 +115,15 @@ class AuthRepository {
       ),
       responseBuilder: (data) {
         return data;
+      },
+    );
+  }
+
+  Future<ResponseState<ProfileModel?>> getProfile() {
+    return DioService.instance.request(
+      input: RequestInput(endpoint: ApiEndPoint.instance.myProfile, method: .GET),
+      responseBuilder: (data) {
+        return ProfileModel.fromJson(data);
       },
     );
   }
