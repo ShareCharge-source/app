@@ -15,7 +15,8 @@ dependencies:
   core_kit:
     git:
       url: https://github.com/kmmuzahid/flutter_core_kit.git
-      ref: 1.0.23
+      ref: 1.0.34 
+      # ref: 1.0.23 
 
   cupertino_icons: 
   auto_route: 
@@ -30,12 +31,14 @@ dependencies:
   flutter_polyline_points: ^3.1.0
   geolocator: ^14.0.2
   widget_to_marker:
+  json_annotation:
 
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: 
+  json_serializable:
   build_runner: 
   auto_route_generator: 
   flutter_launcher_icons: 

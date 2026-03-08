@@ -298,4 +298,10 @@ class De extends AppStringBase {
   final String done = 'Klaar';
   @override
   final String searchHere = 'Zoek hier';
+  @override
+  final String available = 'Beschikbaar';
+  @override
+  final String please_select_a_location = 'Selecteer een locatie';
+  @override
+  final String please_select_at_least_one_image = 'Selecteer ten mindest één foto';
 }

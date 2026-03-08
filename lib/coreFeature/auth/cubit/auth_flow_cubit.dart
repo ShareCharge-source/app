@@ -9,6 +9,7 @@ import 'package:mygarage/config/route/app_router.dart';
 import 'package:mygarage/config/route/app_router.gr.dart';
 import 'package:mygarage/config/storage/storage_key.dart';
 import 'package:mygarage/coreFeature/auth/cubit/auth_cubit.dart';
+import 'package:mygarage/coreFeature/auth/entity/change_password_entity.dart';
 import 'package:mygarage/coreFeature/auth/entity/forget_pass_entity.dart';
 import 'package:mygarage/coreFeature/auth/entity/login_entity.dart';
 import 'package:mygarage/coreFeature/auth/entity/signup_entity.dart';
@@ -81,6 +82,17 @@ class AuthFlowCubit extends SafeCubit<bool> {
     }
     emit(true);
     final result = await _authRepository.resetPassword(entity, entity.verificationToken!);
+    emit(false);
+    if (result.isSuccess) {
+      appRouter.replaceAll([const LoginRoute()]);
+    } else {
+      showSnackBar(result.message ?? '', type: SnackBarType.error);
+    }
+  }
+
+  Future<void> changePassword(ChangePasswordEntity entity) async {
+    emit(true);
+    final result = await _authRepository.changePassword(entity);
     emit(false);
     if (result.isSuccess) {
       appRouter.replaceAll([const LoginRoute()]);

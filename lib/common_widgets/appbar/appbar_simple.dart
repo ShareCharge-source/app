@@ -24,12 +24,16 @@ CommonAppBar AppBarSimple({
     title: title,
     hideBack: hideBack,
     titleWidget: titleWidget,
-    actions: fAction,
-    linearGradientBackground: LinearGradient(
+    appbarConfig: AppbarConfig(
+      actions: fAction,
+      decoration: () => BoxDecoration(
+        gradient: LinearGradient(
       begin: Alignment.topLeft,
       end: Alignment.bottomRight,
       colors: [AppColor.secondary, AppColor.primary],
-    ),
+        ),
+      ),
+    ), 
     // leadingAlignment: Alignment.topLeft,
     // titleAlignment: Alignment.bottomCenter,
     // titleWidget: CommonImage(src: Assets.images.appIcon.path, width: 215, height: 86),

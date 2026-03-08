@@ -68,21 +68,30 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Widget build(BuildContext context) {
  
     return Scaffold(
+      
       appBar: !showPages
           ? null
-          : CommonAppBar(
-              height: 160,
+          : CommonAppBar( 
               disableBack: true,
               hideBack: true,
-              linearGradientBackground: LinearGradient(
+              appbarConfig: AppbarConfig(
+                height: 160,
+                leadingAlignment: .topCenter,
+                titleAlignment: .bottomCenter,
+                decoration: () => BoxDecoration(
+                  gradient: LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [AppColor.secondary, AppColor.primary],
+                
               ),
-              bottomLeftRadius: 25,
-              bottomRightRadius: 25,
-              leadingAlignment: Alignment.topLeft,
-              titleAlignment: Alignment.bottomCenter,
+                  borderRadius: const BorderRadius.only(
+                    bottomLeft: Radius.circular(25),
+                    bottomRight: Radius.circular(25),
+                  ),
+                ),
+              ),
+            
               titleWidget: CommonImage(src: Assets.images.appIcon.path, width: 215, height: 86),
             ),
       body: showPages

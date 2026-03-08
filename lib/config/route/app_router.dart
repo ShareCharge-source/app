@@ -65,5 +65,6 @@ class AppRouter extends RootStackRouter {
     AutoRoute(page: AddNewSpaceRoute.page), 
     AutoRoute(page: PaymentWebView.page),
     AutoRoute(page: ActivePaymentRoute.page),
+    AutoRoute(page: CustomMapRoute.page)
   ];
 }

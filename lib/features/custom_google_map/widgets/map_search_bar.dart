@@ -61,7 +61,9 @@ class _MapSearchBarState extends State<MapSearchBar> {
           final cubit = context.read<MapSearchCubit>();
           return SearchAnchor(
             searchController: controller,
-            viewLeading: widget.icon,
+            viewLeading: widget.icon, 
+            headerTextStyle: const TextStyle(color: Colors.black),
+            headerHintStyle: const TextStyle(color: Colors.grey),            
             viewShape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(widget.radious.w),
             ),
@@ -78,6 +80,7 @@ class _MapSearchBarState extends State<MapSearchBar> {
             builder: (_, c) => SearchBar(
               controller: controller,
               hintText: widget.hints,
+              textStyle: const WidgetStatePropertyAll<TextStyle>(TextStyle(color: Colors.black)),
               padding: const WidgetStatePropertyAll<EdgeInsets>(
                 EdgeInsets.symmetric(horizontal: 16.0),
               ),
@@ -121,7 +124,8 @@ class _MapSearchBarState extends State<MapSearchBar> {
         ),
       ...suggestions.entries.map((item) {
         return ListTile(
-          title: Text(item.value),
+          style: ListTileStyle.list,
+          title: Text(item.value, style: const TextStyle(color: Colors.black)),
           onTap: () {
             controller.text = item.value;
             controller.closeView(item.value);

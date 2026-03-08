@@ -6,6 +6,7 @@
 import 'package:core_kit/core_kit.dart';
 import 'package:core_kit/network/request_input.dart';
 import 'package:mygarage/config/api/api_end_point.dart';
+import 'package:mygarage/coreFeature/auth/entity/change_password_entity.dart';
 import 'package:mygarage/coreFeature/auth/entity/forget_pass_entity.dart';
 import 'package:mygarage/coreFeature/auth/entity/login_entity.dart';
 import 'package:mygarage/coreFeature/auth/entity/signup_entity.dart';
@@ -108,10 +109,7 @@ class AuthRepository {
         endpoint: ApiEndPoint.instance.resetPassword,
         method: .PATCH,
         headers: {'token': token},
-        jsonBody: {
-          "newPassword": entity.password,
-          "confirmPassword": entity.confirmPassword,
-        },
+        jsonBody: {"newPassword": entity.password, "confirmPassword": entity.confirmPassword},
       ),
       responseBuilder: (data) {
         return data;
@@ -125,6 +123,17 @@ class AuthRepository {
       responseBuilder: (data) {
         return ProfileModel.fromJson(data);
       },
+    );
+  }
+
+  Future<ResponseState> changePassword(ChangePasswordEntity entity) async {
+    return DioService.instance.request(
+      input: RequestInput(
+        endpoint: ApiEndPoint.instance.changePassword,
+        method: .POST,
+        jsonBody: {"oldPassword": entity.currentPassword, "newPassword": entity.newPassword},
+      ),
+      responseBuilder: (value) => value,
     );
   }
 }

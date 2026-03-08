@@ -9,44 +9,46 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'package:auto_route/auto_route.dart' as _i19;
-import 'package:flutter/foundation.dart' as _i20;
-import 'package:flutter/material.dart' as _i21;
+import 'package:auto_route/auto_route.dart' as _i20;
+import 'package:flutter/foundation.dart' as _i21;
+import 'package:flutter/material.dart' as _i22;
 import 'package:mygarage/coreFeature/about_us/about_us_screen.dart' as _i1;
 import 'package:mygarage/coreFeature/auth/screens/change_password_screen.dart'
     as _i4;
-import 'package:mygarage/coreFeature/auth/screens/login_screen.dart' as _i6;
+import 'package:mygarage/coreFeature/auth/screens/login_screen.dart' as _i7;
 import 'package:mygarage/coreFeature/auth/screens/reset_password_screen.dart'
-    as _i13;
-import 'package:mygarage/coreFeature/auth/screens/send_otp_screen.dart' as _i15;
-import 'package:mygarage/coreFeature/auth/screens/sign_up_screen.dart' as _i16;
-import 'package:mygarage/coreFeature/faq/screens/faq_screen.dart' as _i5;
-import 'package:mygarage/coreFeature/navigation/screens/navigation_screen.dart'
-    as _i7;
-import 'package:mygarage/coreFeature/notification/notification_screen.dart'
-    as _i8;
-import 'package:mygarage/coreFeature/onboarding/onboarding_screen.dart' as _i9;
-import 'package:mygarage/coreFeature/profile/screens/personal_information_screen.dart'
-    as _i11;
-import 'package:mygarage/coreFeature/splash/splash_screen.dart' as _i17;
-import 'package:mygarage/coreFeature/terms/privacy_policy_screen.dart' as _i12;
-import 'package:mygarage/coreFeature/terms/terms_of_use_screen.dart' as _i18;
-import 'package:mygarage/features/ev_owner/booking/screens/schedule_booking_screen.dart'
     as _i14;
+import 'package:mygarage/coreFeature/auth/screens/send_otp_screen.dart' as _i16;
+import 'package:mygarage/coreFeature/auth/screens/sign_up_screen.dart' as _i17;
+import 'package:mygarage/coreFeature/faq/screens/faq_screen.dart' as _i6;
+import 'package:mygarage/coreFeature/navigation/screens/navigation_screen.dart'
+    as _i8;
+import 'package:mygarage/coreFeature/notification/notification_screen.dart'
+    as _i9;
+import 'package:mygarage/coreFeature/onboarding/onboarding_screen.dart' as _i10;
+import 'package:mygarage/coreFeature/profile/screens/personal_information_screen.dart'
+    as _i12;
+import 'package:mygarage/coreFeature/splash/splash_screen.dart' as _i18;
+import 'package:mygarage/coreFeature/terms/privacy_policy_screen.dart' as _i13;
+import 'package:mygarage/coreFeature/terms/terms_of_use_screen.dart' as _i19;
+import 'package:mygarage/features/custom_google_map/screen/custom_map_screen.dart'
+    as _i5;
+import 'package:mygarage/features/ev_owner/booking/screens/schedule_booking_screen.dart'
+    as _i15;
 import 'package:mygarage/features/parking_owner/space/screens/add_new_space_screen.dart'
     as _i3;
 import 'package:mygarage/features/payment/screen/payment_screen.dart' as _i2;
-import 'package:mygarage/features/payment/screen/payment_webview.dart' as _i10;
+import 'package:mygarage/features/payment/screen/payment_webview.dart' as _i11;
 
 /// generated route for
 /// [_i1.AboutUsScreen]
-class AboutUsRoute extends _i19.PageRouteInfo<void> {
-  const AboutUsRoute({List<_i19.PageRouteInfo>? children})
+class AboutUsRoute extends _i20.PageRouteInfo<void> {
+  const AboutUsRoute({List<_i20.PageRouteInfo>? children})
     : super(AboutUsRoute.name, initialChildren: children);
 
   static const String name = 'AboutUsRoute';
 
-  static _i19.PageInfo page = _i19.PageInfo(
+  static _i20.PageInfo page = _i20.PageInfo(
     name,
     builder: (data) {
       return const _i1.AboutUsScreen();
@@ -56,13 +58,13 @@ class AboutUsRoute extends _i19.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i2.ActivePaymentScreen]
-class ActivePaymentRoute extends _i19.PageRouteInfo<void> {
-  const ActivePaymentRoute({List<_i19.PageRouteInfo>? children})
+class ActivePaymentRoute extends _i20.PageRouteInfo<void> {
+  const ActivePaymentRoute({List<_i20.PageRouteInfo>? children})
     : super(ActivePaymentRoute.name, initialChildren: children);
 
   static const String name = 'ActivePaymentRoute';
 
-  static _i19.PageInfo page = _i19.PageInfo(
+  static _i20.PageInfo page = _i20.PageInfo(
     name,
     builder: (data) {
       return const _i2.ActivePaymentScreen();
@@ -72,13 +74,13 @@ class ActivePaymentRoute extends _i19.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i3.AddNewSpaceScreen]
-class AddNewSpaceRoute extends _i19.PageRouteInfo<void> {
-  const AddNewSpaceRoute({List<_i19.PageRouteInfo>? children})
+class AddNewSpaceRoute extends _i20.PageRouteInfo<void> {
+  const AddNewSpaceRoute({List<_i20.PageRouteInfo>? children})
     : super(AddNewSpaceRoute.name, initialChildren: children);
 
   static const String name = 'AddNewSpaceRoute';
 
-  static _i19.PageInfo page = _i19.PageInfo(
+  static _i20.PageInfo page = _i20.PageInfo(
     name,
     builder: (data) {
       return const _i3.AddNewSpaceScreen();
@@ -88,13 +90,13 @@ class AddNewSpaceRoute extends _i19.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i4.ChangePasswordScreen]
-class ChangePasswordRoute extends _i19.PageRouteInfo<void> {
-  const ChangePasswordRoute({List<_i19.PageRouteInfo>? children})
+class ChangePasswordRoute extends _i20.PageRouteInfo<void> {
+  const ChangePasswordRoute({List<_i20.PageRouteInfo>? children})
     : super(ChangePasswordRoute.name, initialChildren: children);
 
   static const String name = 'ChangePasswordRoute';
 
-  static _i19.PageInfo page = _i19.PageInfo(
+  static _i20.PageInfo page = _i20.PageInfo(
     name,
     builder: (data) {
       return const _i4.ChangePasswordScreen();
@@ -103,96 +105,112 @@ class ChangePasswordRoute extends _i19.PageRouteInfo<void> {
 }
 
 /// generated route for
-/// [_i5.FaqScreen]
-class FaqRoute extends _i19.PageRouteInfo<void> {
-  const FaqRoute({List<_i19.PageRouteInfo>? children})
+/// [_i5.CustomMapScreen]
+class CustomMapRoute extends _i20.PageRouteInfo<void> {
+  const CustomMapRoute({List<_i20.PageRouteInfo>? children})
+    : super(CustomMapRoute.name, initialChildren: children);
+
+  static const String name = 'CustomMapRoute';
+
+  static _i20.PageInfo page = _i20.PageInfo(
+    name,
+    builder: (data) {
+      return const _i5.CustomMapScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [_i6.FaqScreen]
+class FaqRoute extends _i20.PageRouteInfo<void> {
+  const FaqRoute({List<_i20.PageRouteInfo>? children})
     : super(FaqRoute.name, initialChildren: children);
 
   static const String name = 'FaqRoute';
 
-  static _i19.PageInfo page = _i19.PageInfo(
+  static _i20.PageInfo page = _i20.PageInfo(
     name,
     builder: (data) {
-      return const _i5.FaqScreen();
+      return const _i6.FaqScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i6.LoginScreen]
-class LoginRoute extends _i19.PageRouteInfo<void> {
-  const LoginRoute({List<_i19.PageRouteInfo>? children})
+/// [_i7.LoginScreen]
+class LoginRoute extends _i20.PageRouteInfo<void> {
+  const LoginRoute({List<_i20.PageRouteInfo>? children})
     : super(LoginRoute.name, initialChildren: children);
 
   static const String name = 'LoginRoute';
 
-  static _i19.PageInfo page = _i19.PageInfo(
+  static _i20.PageInfo page = _i20.PageInfo(
     name,
     builder: (data) {
-      return const _i6.LoginScreen();
+      return const _i7.LoginScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i7.NavigationScreen]
-class NavigationRoute extends _i19.PageRouteInfo<void> {
-  const NavigationRoute({List<_i19.PageRouteInfo>? children})
+/// [_i8.NavigationScreen]
+class NavigationRoute extends _i20.PageRouteInfo<void> {
+  const NavigationRoute({List<_i20.PageRouteInfo>? children})
     : super(NavigationRoute.name, initialChildren: children);
 
   static const String name = 'NavigationRoute';
 
-  static _i19.PageInfo page = _i19.PageInfo(
+  static _i20.PageInfo page = _i20.PageInfo(
     name,
     builder: (data) {
-      return const _i7.NavigationScreen();
+      return const _i8.NavigationScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i8.NotificationScreen]
-class NotificationRoute extends _i19.PageRouteInfo<void> {
-  const NotificationRoute({List<_i19.PageRouteInfo>? children})
+/// [_i9.NotificationScreen]
+class NotificationRoute extends _i20.PageRouteInfo<void> {
+  const NotificationRoute({List<_i20.PageRouteInfo>? children})
     : super(NotificationRoute.name, initialChildren: children);
 
   static const String name = 'NotificationRoute';
 
-  static _i19.PageInfo page = _i19.PageInfo(
+  static _i20.PageInfo page = _i20.PageInfo(
     name,
     builder: (data) {
-      return const _i8.NotificationScreen();
+      return const _i9.NotificationScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i9.OnboardingScreen]
-class OnboardingRoute extends _i19.PageRouteInfo<void> {
-  const OnboardingRoute({List<_i19.PageRouteInfo>? children})
+/// [_i10.OnboardingScreen]
+class OnboardingRoute extends _i20.PageRouteInfo<void> {
+  const OnboardingRoute({List<_i20.PageRouteInfo>? children})
     : super(OnboardingRoute.name, initialChildren: children);
 
   static const String name = 'OnboardingRoute';
 
-  static _i19.PageInfo page = _i19.PageInfo(
+  static _i20.PageInfo page = _i20.PageInfo(
     name,
     builder: (data) {
-      return const _i9.OnboardingScreen();
+      return const _i10.OnboardingScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i10.PaymentWebView]
-class PaymentWebView extends _i19.PageRouteInfo<PaymentWebViewArgs> {
+/// [_i11.PaymentWebView]
+class PaymentWebView extends _i20.PageRouteInfo<PaymentWebViewArgs> {
   PaymentWebView({
     required String checkoutUrl,
     required Function onCancel,
     required Function onSuccess,
     String? title,
-    _i20.Key? key,
+    _i21.Key? key,
     void Function(String)? onFailed,
-    List<_i19.PageRouteInfo>? children,
+    List<_i20.PageRouteInfo>? children,
   }) : super(
          PaymentWebView.name,
          args: PaymentWebViewArgs(
@@ -208,11 +226,11 @@ class PaymentWebView extends _i19.PageRouteInfo<PaymentWebViewArgs> {
 
   static const String name = 'PaymentWebView';
 
-  static _i19.PageInfo page = _i19.PageInfo(
+  static _i20.PageInfo page = _i20.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<PaymentWebViewArgs>();
-      return _i10.PaymentWebView(
+      return _i11.PaymentWebView(
         checkoutUrl: args.checkoutUrl,
         onCancel: args.onCancel,
         onSuccess: args.onSuccess,
@@ -242,7 +260,7 @@ class PaymentWebViewArgs {
 
   final String? title;
 
-  final _i20.Key? key;
+  final _i21.Key? key;
 
   final void Function(String)? onFailed;
 
@@ -272,45 +290,45 @@ class PaymentWebViewArgs {
 }
 
 /// generated route for
-/// [_i11.PersonalInformationScreen]
-class PersonalInformationRoute extends _i19.PageRouteInfo<void> {
-  const PersonalInformationRoute({List<_i19.PageRouteInfo>? children})
+/// [_i12.PersonalInformationScreen]
+class PersonalInformationRoute extends _i20.PageRouteInfo<void> {
+  const PersonalInformationRoute({List<_i20.PageRouteInfo>? children})
     : super(PersonalInformationRoute.name, initialChildren: children);
 
   static const String name = 'PersonalInformationRoute';
 
-  static _i19.PageInfo page = _i19.PageInfo(
+  static _i20.PageInfo page = _i20.PageInfo(
     name,
     builder: (data) {
-      return const _i11.PersonalInformationScreen();
+      return const _i12.PersonalInformationScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i12.PrivacyPolicyScreen]
-class PrivacyPolicyRoute extends _i19.PageRouteInfo<void> {
-  const PrivacyPolicyRoute({List<_i19.PageRouteInfo>? children})
+/// [_i13.PrivacyPolicyScreen]
+class PrivacyPolicyRoute extends _i20.PageRouteInfo<void> {
+  const PrivacyPolicyRoute({List<_i20.PageRouteInfo>? children})
     : super(PrivacyPolicyRoute.name, initialChildren: children);
 
   static const String name = 'PrivacyPolicyRoute';
 
-  static _i19.PageInfo page = _i19.PageInfo(
+  static _i20.PageInfo page = _i20.PageInfo(
     name,
     builder: (data) {
-      return const _i12.PrivacyPolicyScreen();
+      return const _i13.PrivacyPolicyScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i13.ResetPasswordScreen]
-class ResetPasswordRoute extends _i19.PageRouteInfo<ResetPasswordRouteArgs> {
+/// [_i14.ResetPasswordScreen]
+class ResetPasswordRoute extends _i20.PageRouteInfo<ResetPasswordRouteArgs> {
   ResetPasswordRoute({
-    _i21.Key? key,
+    _i22.Key? key,
     required String verificationToken,
     required String email,
-    List<_i19.PageRouteInfo>? children,
+    List<_i20.PageRouteInfo>? children,
   }) : super(
          ResetPasswordRoute.name,
          args: ResetPasswordRouteArgs(
@@ -323,11 +341,11 @@ class ResetPasswordRoute extends _i19.PageRouteInfo<ResetPasswordRouteArgs> {
 
   static const String name = 'ResetPasswordRoute';
 
-  static _i19.PageInfo page = _i19.PageInfo(
+  static _i20.PageInfo page = _i20.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<ResetPasswordRouteArgs>();
-      return _i13.ResetPasswordScreen(
+      return _i14.ResetPasswordScreen(
         key: args.key,
         verificationToken: args.verificationToken,
         email: args.email,
@@ -343,7 +361,7 @@ class ResetPasswordRouteArgs {
     required this.email,
   });
 
-  final _i21.Key? key;
+  final _i22.Key? key;
 
   final String verificationToken;
 
@@ -369,32 +387,32 @@ class ResetPasswordRouteArgs {
 }
 
 /// generated route for
-/// [_i14.ScheduleBookingScreen]
-class ScheduleBookingRoute extends _i19.PageRouteInfo<void> {
-  const ScheduleBookingRoute({List<_i19.PageRouteInfo>? children})
+/// [_i15.ScheduleBookingScreen]
+class ScheduleBookingRoute extends _i20.PageRouteInfo<void> {
+  const ScheduleBookingRoute({List<_i20.PageRouteInfo>? children})
     : super(ScheduleBookingRoute.name, initialChildren: children);
 
   static const String name = 'ScheduleBookingRoute';
 
-  static _i19.PageInfo page = _i19.PageInfo(
+  static _i20.PageInfo page = _i20.PageInfo(
     name,
     builder: (data) {
-      return const _i14.ScheduleBookingScreen();
+      return const _i15.ScheduleBookingScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i15.SendOtpScreen]
-class SendOtpRoute extends _i19.PageRouteInfo<SendOtpRouteArgs> {
+/// [_i16.SendOtpScreen]
+class SendOtpRoute extends _i20.PageRouteInfo<SendOtpRouteArgs> {
   SendOtpRoute({
-    _i21.Key? key,
+    _i22.Key? key,
     required dynamic Function({required String email, required String token})
     onSuccess,
     required String username,
     bool showSendToField = false,
     String? token,
-    List<_i19.PageRouteInfo>? children,
+    List<_i20.PageRouteInfo>? children,
   }) : super(
          SendOtpRoute.name,
          args: SendOtpRouteArgs(
@@ -409,11 +427,11 @@ class SendOtpRoute extends _i19.PageRouteInfo<SendOtpRouteArgs> {
 
   static const String name = 'SendOtpRoute';
 
-  static _i19.PageInfo page = _i19.PageInfo(
+  static _i20.PageInfo page = _i20.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<SendOtpRouteArgs>();
-      return _i15.SendOtpScreen(
+      return _i16.SendOtpScreen(
         key: args.key,
         onSuccess: args.onSuccess,
         username: args.username,
@@ -433,7 +451,7 @@ class SendOtpRouteArgs {
     this.token,
   });
 
-  final _i21.Key? key;
+  final _i22.Key? key;
 
   final dynamic Function({required String email, required String token})
   onSuccess;
@@ -468,49 +486,49 @@ class SendOtpRouteArgs {
 }
 
 /// generated route for
-/// [_i16.SignUpScreen]
-class SignUpRoute extends _i19.PageRouteInfo<void> {
-  const SignUpRoute({List<_i19.PageRouteInfo>? children})
+/// [_i17.SignUpScreen]
+class SignUpRoute extends _i20.PageRouteInfo<void> {
+  const SignUpRoute({List<_i20.PageRouteInfo>? children})
     : super(SignUpRoute.name, initialChildren: children);
 
   static const String name = 'SignUpRoute';
 
-  static _i19.PageInfo page = _i19.PageInfo(
+  static _i20.PageInfo page = _i20.PageInfo(
     name,
     builder: (data) {
-      return const _i16.SignUpScreen();
+      return const _i17.SignUpScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i17.SplashScreen]
-class SplashRoute extends _i19.PageRouteInfo<void> {
-  const SplashRoute({List<_i19.PageRouteInfo>? children})
+/// [_i18.SplashScreen]
+class SplashRoute extends _i20.PageRouteInfo<void> {
+  const SplashRoute({List<_i20.PageRouteInfo>? children})
     : super(SplashRoute.name, initialChildren: children);
 
   static const String name = 'SplashRoute';
 
-  static _i19.PageInfo page = _i19.PageInfo(
+  static _i20.PageInfo page = _i20.PageInfo(
     name,
     builder: (data) {
-      return const _i17.SplashScreen();
+      return const _i18.SplashScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i18.TermsOfUseScreen]
-class TermsOfUseRoute extends _i19.PageRouteInfo<void> {
-  const TermsOfUseRoute({List<_i19.PageRouteInfo>? children})
+/// [_i19.TermsOfUseScreen]
+class TermsOfUseRoute extends _i20.PageRouteInfo<void> {
+  const TermsOfUseRoute({List<_i20.PageRouteInfo>? children})
     : super(TermsOfUseRoute.name, initialChildren: children);
 
   static const String name = 'TermsOfUseRoute';
 
-  static _i19.PageInfo page = _i19.PageInfo(
+  static _i20.PageInfo page = _i20.PageInfo(
     name,
     builder: (data) {
-      return const _i18.TermsOfUseScreen();
+      return const _i19.TermsOfUseScreen();
     },
   );
 }

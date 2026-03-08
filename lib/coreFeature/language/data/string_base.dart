@@ -161,5 +161,8 @@ abstract class AppStringBase {
   final String select_location = 'Select Location';
   final String done = 'Done';
   final String searchHere = 'Search Here';
+  final String available = 'Available';
+  final String please_select_a_location = 'Please select a location';
+  final String please_select_at_least_one_image = 'Please select at least one image';
 
 }

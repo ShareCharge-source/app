@@ -70,14 +70,17 @@ class MyApp extends StatelessWidget {
               return BlocBuilder<AuthCubit, AuthState>(
                 builder: (context, state) {
                   return CoreKit.init(
-                    back: () {
+
+                    appbarConfig: AppbarConfig(
+                      onBack: () {
                       appRouter.pop();
                     },
+                      backIcon: const Icon(Icons.arrow_back),
+                    ),
 
                     designSize: const Size(393, 690),
                     imageBaseUrl: ApiEndPoint.instance.baseUrl,
                     navigatorKey: appRouter.navigatorKey,
-                    backIcon: const Icon(Icons.arrow_back),
                     dioServiceConfig: DioServiceConfig(
                       baseUrl: ApiEndPoint.instance.baseUrl,
                       refreshTokenEndpoint: ApiEndPoint.instance.refreshTokenEndpoint,
