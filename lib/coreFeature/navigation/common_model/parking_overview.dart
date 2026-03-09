@@ -6,7 +6,7 @@
 class ParkingOverviewModel {
   final int allActiveSession;
   final int allPendingSession;
-  final int totalEarningForthisMonths;
+  final double totalEarningForthisMonths;
   final int activeSpaces;
   final int totalSpaces;
 
@@ -22,7 +22,7 @@ class ParkingOverviewModel {
     return ParkingOverviewModel(
       allActiveSession: json['allActiveSession'] ?? 0,
       allPendingSession: json['allPendingSession'] ?? 0,
-      totalEarningForthisMonths: json['totalEarningForthisMonths'] ?? 0,
+      totalEarningForthisMonths: json['totalEarningForthisMonths']?.toDouble() ?? 0,
       activeSpaces: json['activeSpaces'] ?? 0,
       totalSpaces: json['totalSpaces'] ?? 0,
     );
@@ -41,7 +41,7 @@ class ParkingOverviewModel {
   ParkingOverviewModel copyWith({
     int? allActiveSession,
     int? allPendingSession,
-    int? totalEarningForthisMonths,
+    double? totalEarningForthisMonths,
     int? activeSpaces,
     int? totalSpaces,
   }) {

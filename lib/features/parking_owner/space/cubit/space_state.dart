@@ -5,15 +5,34 @@
  */
 import 'package:equatable/equatable.dart';
 import 'package:mygarage/constant/enums.dart';
+import 'package:mygarage/features/parking_owner/space/model/parking_place_model.dart';
 
 class SpaceState extends Equatable {
   final MyBookingSpaceStatus selectedTab;
-  const SpaceState({this.selectedTab = MyBookingSpaceStatus.ACTIVE});
+  final List<ParkingPlaceModel> parkingPlace;
+  final bool isLoading;
+  final String? searchTerm;
+  const SpaceState({
+    this.selectedTab = MyBookingSpaceStatus.ACTIVE,
+    this.parkingPlace = const [],
+    this.isLoading = false,
+    this.searchTerm,
+  });
 
   @override
-  List<Object?> get props => [selectedTab];
+  List<Object?> get props => [selectedTab, parkingPlace, isLoading, searchTerm];
 
-  SpaceState copyWith({MyBookingSpaceStatus? selectedTab}) {
-    return SpaceState(selectedTab: selectedTab ?? this.selectedTab);
+  SpaceState copyWith({
+    MyBookingSpaceStatus? selectedTab,
+    List<ParkingPlaceModel>? parkingPlace,
+    bool? isLoading,
+    String? searchTerm,
+  }) {
+    return SpaceState(
+      selectedTab: selectedTab ?? this.selectedTab,
+      parkingPlace: parkingPlace ?? this.parkingPlace,
+      isLoading: isLoading ?? this.isLoading,
+      searchTerm: searchTerm ?? this.searchTerm,
+    );
   }
 }

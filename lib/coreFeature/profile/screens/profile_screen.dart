@@ -8,7 +8,6 @@ import 'package:mygarage/config/route/app_router.dart';
 import 'package:mygarage/config/route/app_router.gr.dart';
 import 'package:mygarage/constant/app_string.dart';
 import 'package:mygarage/constant/enums.dart';
-import 'package:mygarage/constant/extensions.dart';
 import 'package:mygarage/coreFeature/auth/cubit/auth_cubit.dart';
 import 'package:mygarage/coreFeature/auth/cubit/auth_state.dart';
 import 'package:mygarage/coreFeature/language/cubit/language_cubit.dart';
@@ -43,7 +42,7 @@ class ProfileScreen extends StatelessWidget {
                     builder: (context, constraints) {
                       final top = constraints.biggest.height;
                       final isCollapsed =
-                          top <= (kToolbarHeight + MediaQuery.of(context).padding.top) + 80;
+                          top <= (kToolbarHeight + MediaQuery.of(context).padding.top) + 40;
                       return isCollapsed
                           ? appBar(state) // small title widget
                           : const SizedBox.shrink(); // hide title when expanded
@@ -66,6 +65,17 @@ class ProfileScreen extends StatelessWidget {
                         state.role == Role.PARKING_OWNER)
                       _buildMenuTile(AppString.connect_stripe, () {
                         appRouter.push(const ActivePaymentRoute());
+                      }),
+                    if (state.profileModel?.isStripeConnectedAccount == true &&
+                        state.profileModel?.stripeConnectedDashboardUrl != null)
+                      _buildMenuTile(AppString.stripe_dashboard, () {
+                        appRouter.push(
+                          PaymentWebView(
+                            checkoutUrl: state.profileModel!.stripeConnectedDashboardUrl!,
+                            onCancel: () {},
+                            onSuccess: () {},
+                          ),
+                        );
                       }),
                     _buildSectionTitle(AppString.account),
                     _buildMenuTile(AppString.change_password, () {
@@ -201,7 +211,7 @@ class ProfileScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(bottom: 8.0),
             child: CommonImage(
-              src: state.profileModel?.profile.toHttp ?? '',
+              src: state.profileModel?.profile ?? '',
               size: 50,
               borderRadius: 50,
             ),
@@ -275,7 +285,7 @@ class ProfileScreen extends StatelessWidget {
               ),
               10.height,
               CommonImage(
-                src: state.profileModel?.profile.toHttp ?? '',
+                src: state.profileModel?.profile ?? '',
                 borderRadius: 100,
                 size: 100,
               ),

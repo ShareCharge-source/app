@@ -37,6 +37,8 @@ class ApiEndPoint {
 
   final String createStripeAccount = '$_baseUrl/payment/create-stripe-account';
   final String parkingOverview = '$_baseUrl/booking-parking-place/owner-overview';
-
+  final String parkingPlaceUser = '$_baseUrl/parking-place/user';
+  final String parkingPlaceActiveDeactive = '$_baseUrl/parking-place/active/deactive';
+  final String ownerBookingList = '$_baseUrl/booking-parking-place/owner';
 
 }

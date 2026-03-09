@@ -15,8 +15,10 @@ dependencies:
   core_kit:
     git:
       url: https://github.com/kmmuzahid/flutter_core_kit.git
-      ref: 1.0.34 
+      ref: 1.0.39 
       # ref: 1.0.23 
+  # core_kit:
+  #   path: C:\Users\KmMuzahid\Documents\others\core_kit
 
   cupertino_icons: 
   auto_route: 
@@ -32,6 +34,7 @@ dependencies:
   geolocator: ^14.0.2
   widget_to_marker:
   json_annotation:
+  intl: ^0.19.0
 
 
 dev_dependencies:

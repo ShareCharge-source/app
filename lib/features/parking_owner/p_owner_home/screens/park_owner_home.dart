@@ -6,13 +6,15 @@
 import 'package:core_kit/core_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mygarage/config/bloc/cubit_scope.dart';
 import 'package:mygarage/config/bloc/cubit_scope_value.dart';
 import 'package:mygarage/config/color/app_color.dart';
 import 'package:mygarage/constant/app_string.dart';
 import 'package:mygarage/constant/constants.dart';
-import 'package:mygarage/constant/enums.dart';
 import 'package:mygarage/coreFeature/navigation/common_cubit/parking_overview_cubit.dart';
 import 'package:mygarage/coreFeature/navigation/common_model/parking_overview.dart';
+import 'package:mygarage/features/parking_owner/p_owner_home/cubit/parking_owner_home_cubit.dart';
+import 'package:mygarage/features/parking_owner/p_owner_home/model/p_owner_booking_model.dart';
 
 class ParkOwnerHome extends StatelessWidget {
   const ParkOwnerHome({super.key});
@@ -21,33 +23,42 @@ class ParkOwnerHome extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFB),
-      body: Padding(
-        padding: Constants.bodyPadding,
-        child: SmartListLoader(
-          itemCount: 20,
-          appbar: _header(context),
-          itemBuilder: (context, index) {
-            return _buildBookingItem(
-              index % 2 == 0 ? MyBookingSpaceStatus.ACTIVE : MyBookingSpaceStatus.PENDING,
-            );
-          },
-        ),
+      body: CubitScopeValue(
+        cubit: context.read<ParkingOverviewCubit>()..getParkingOverview(),
+        builder: (context, _, overviewState) {
+          return CubitScope(
+            create: () => ParkingOwnerHomeCubit()..getBookingList(),
+            builder: (context, homeCubit, homeState) {
+              return Padding(
+                padding: Constants.bodyPadding,
+                child: SmartListLoader(
+                  itemCount: homeState.bookingList.length,
+                  isLoading: homeState.isLoading,
+                  onRefresh: () => homeCubit.getBookingList(isRefresh: true),
+                  onLoadMore: (page) => homeCubit.getBookingList(page: page),
+                  appbar: _header(context, overviewState.value),
+                  itemBuilder: (context, index) {
+                    return _buildBookingItem(
+                      homeState.bookingList[index]);
+                  },
+                ),
+              );
+            },
+          );
+        }
       ),
     );
   }
 
-  Widget _header(BuildContext context) {
-    return CubitScopeValue(
-      cubit: context.read<ParkingOverviewCubit>()..getParkingOverview(),
-      builder: (context, _, state) {
-        return Column(
+  Widget _header(BuildContext context, ParkingOverviewModel model) {
+    return Column(
           children: [
             Row(
               children: [
                 Expanded(
                   child: _buildStatCard(
                     AppString.active_sessions,
-                    state.value.allActiveSession.toString(),
+                model.allActiveSession.toString(),
                     Icons.directions_car,
                     Colors.blue,
                   ),
@@ -56,7 +67,7 @@ class ParkOwnerHome extends StatelessWidget {
                 Expanded(
                   child: _buildStatCard(
                     AppString.pending_sessions,
-                    state.value.allPendingSession.toString(),
+                model.allPendingSession.toString(),
                     Icons.assignment_late,
                     Colors.orange,
                   ),
@@ -65,12 +76,10 @@ class ParkOwnerHome extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             // Total Earning Card
-            _buildEarningCard(state.value),
+        _buildEarningCard(model),
             15.height,
             _onColapse(),
-          ],
-        );
-      }
+      ],
     );
   }
 
@@ -132,16 +141,16 @@ class ParkOwnerHome extends StatelessWidget {
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
                 ),
-                child: Text(
-                  AppString.this_month,
+                child: CommonText(
+                  text: AppString.this_month,
                   style: const TextStyle(fontSize: 12, color: Colors.grey),
                 ),
               ),
             ],
           ),
           const SizedBox(height: 8),
-          Text(
-            state.totalEarningForthisMonths.toString(),
+          CommonText(
+            text: state.totalEarningForthisMonths.toString(),
             style: const TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Colors.black),
           ),
         ],
@@ -149,7 +158,7 @@ class ParkOwnerHome extends StatelessWidget {
     );
   }
 
-  Widget _buildBookingItem(MyBookingSpaceStatus status) {
+  Widget _buildBookingItem(POwnerBookingModel model) {
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
       color: Colors.white,
@@ -158,8 +167,7 @@ class ParkOwnerHome extends StatelessWidget {
         padding: const EdgeInsets.all(12),
         child: Row(
           children: [
-            const CommonImage(
-              src: 'https://picsum.photos/id/1/200/300',
+            CommonImage(src: model.userId?.profile ?? '',
               size: 50,
               borderRadius: 50,
             ),
@@ -171,8 +179,8 @@ class ParkOwnerHome extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const CommonText(
-                        text: 'Marcus Chen',
+                      CommonText(
+                        text: model.userId?.fullName ?? '',
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),
@@ -184,7 +192,7 @@ class ParkOwnerHome extends StatelessWidget {
                           borderRadius: BorderRadius.circular(4),
                         ),
                         child: CommonText(
-                          text: status.name.capitalizeFirst,
+                          text: model.status?.capitalizeFirst ?? '',
                           fontSize: 12,
                           textColor: Colors.green,
                         ),
@@ -195,18 +203,19 @@ class ParkOwnerHome extends StatelessWidget {
                     children: [
                       Icon(Icons.bolt, size: 12, color: AppColor.textGray),
                       CommonText(
-                        text: "${AppString.charger_type}: AC",
+                        text:
+                            "${AppString.charger_type}: ${model.parkingPlaceId?.chargerType?.toUpperCase() ?? ''}",
                         fontSize: 12,
                         textColor: AppColor.textGray,
                       ),
                       const Spacer(),
-                      const CommonText(
-                        text: "€12.00",
+                      CommonText(
+                        text: "€${model.amount}",
                         left: 10,
                         right: 10,
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
-                        backgroundColor: Color(0xFFF1F9F6),
+                        backgroundColor: const Color(0xFFF1F9F6),
                         textColor: Colors.black,
                       ),
                     ],
@@ -215,12 +224,16 @@ class ParkOwnerHome extends StatelessWidget {
                     children: [
                       Icon(Icons.calendar_today, size: 12, color: AppColor.textGray),
                       4.width,
-                      CommonText(text: "12-12-2024", fontSize: 12, textColor: AppColor.textGray),
+                      CommonText(
+                        text: model.bookingDate?.date ?? '',
+                        fontSize: 12,
+                        textColor: AppColor.textGray,
+                      ),
                       12.width,
                       Icon(Icons.access_time, size: 12, color: AppColor.textGray),
                       4.width,
                       CommonText(
-                        text: "10:00 AM - 12:00 PM",
+                        text: "${model.startTime?.time} - ${model.endTime?.time}",
                         fontSize: 11,
                         textColor: AppColor.textGray,
                       ),

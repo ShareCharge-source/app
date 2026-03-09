@@ -79,7 +79,7 @@ class MyApp extends StatelessWidget {
                     ),
 
                     designSize: const Size(393, 690),
-                    imageBaseUrl: ApiEndPoint.instance.baseUrl,
+                    imageBaseUrl: ApiEndPoint.instance.domain,
                     navigatorKey: appRouter.navigatorKey,
                     dioServiceConfig: DioServiceConfig(
                       baseUrl: ApiEndPoint.instance.baseUrl,

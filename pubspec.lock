@@ -237,8 +237,8 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: "1.0.34"
-      resolved-ref: c2b86954099deb8a3b29be9c38411929340e67a0
+      ref: "1.0.39"
+      resolved-ref: "35d3b77735e79f3afcb2b434400066f91db96aad"
       url: "https://github.com/kmmuzahid/flutter_core_kit.git"
     source: git
     version: "0.0.1"

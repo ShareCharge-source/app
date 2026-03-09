@@ -304,4 +304,7 @@ class De extends AppStringBase {
   final String please_select_a_location = 'Selecteer een locatie';
   @override
   final String please_select_at_least_one_image = 'Selecteer ten mindest één foto';
+
+  @override
+  final String stripe_dashboard = 'Stripe-dashboard';
 }

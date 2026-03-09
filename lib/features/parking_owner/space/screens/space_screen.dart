@@ -17,8 +17,7 @@ import 'package:mygarage/constant/enums.dart';
 import 'package:mygarage/coreFeature/navigation/common_cubit/parking_overview_cubit.dart';
 import 'package:mygarage/features/parking_owner/space/cubit/space_cubit.dart';
 import 'package:mygarage/features/parking_owner/space/cubit/space_state.dart';
-
- 
+import 'package:mygarage/features/parking_owner/space/model/parking_place_model.dart';
 
 class SpaceScreen extends StatelessWidget {
   const SpaceScreen({super.key});
@@ -27,9 +26,17 @@ class SpaceScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: CubitScope(
-        create: () => SpaceCubit(),
+        create: () => SpaceCubit()..getParkingPlace(),
         builder: (context, cubit, state) {
           return SmartListLoader(
+            isLoading: state.isLoading,
+            limit: 10,
+            onRefresh: () {
+              cubit.getParkingPlace(isRefresh: true);
+            },
+            onLoadMore: (page) {
+              cubit.getParkingPlace(page: page);
+            },
             padding: Constants.bodyPadding,
             appbar: Padding(
               padding: Constants.bodyPadding,
@@ -39,18 +46,27 @@ class SpaceScreen extends StatelessWidget {
                   6.height,
                   _buildSegmentedTab(cubit, state),
                   4.height,
-                  _search(),
+                  _search(cubit),
                 ],
               ),
             ),
             onColapsAppbar: Container(
               color: Colors.white,
               padding: const EdgeInsets.symmetric(horizontal: 8),
-              child: Column(children: [_buildSegmentedTab(cubit, state), 4.height, _search()]),
+              child: Column(children: [_buildSegmentedTab(cubit, state), 4.height, _search(cubit)]),
             ),
-            itemCount: 20,
-            itemBuilder: (context, index) =>
-                _buildGarageCard("Downtown Garage A", "€12.00/hr", state),
+            itemCount: state.parkingPlace.length,
+            itemBuilder: (context, index) {
+              final parkingPlace = state.parkingPlace[index];
+              return _buildGarageCard(
+                parkingPlace.name ?? '',
+                "€${parkingPlace.price}/hr",
+                state,
+                index,
+                parkingPlace,
+                cubit,
+              );
+            },
           );
         },
       ),
@@ -66,7 +82,7 @@ class SpaceScreen extends StatelessWidget {
     );
   }
 
-  Widget _search() {
+  Widget _search(SpaceCubit cubit) {
     return CommonTextField(
       validationType: ValidationType.notRequired,
       hintText: AppString.search_spaces,
@@ -74,6 +90,9 @@ class SpaceScreen extends StatelessWidget {
       backgroundColor: const Color(0xFFE8F3F1),
       borderRadius: 12,
       borderColor: AppColor.background,
+      onChanged: (value) {
+        cubit.changeSearchTerm(value);
+      },
     );
   }
 
@@ -100,7 +119,7 @@ class SpaceScreen extends StatelessWidget {
             ),
           ],
         );
-      }
+      },
     );
   }
 
@@ -168,7 +187,14 @@ class SpaceScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildGarageCard(String name, String price, SpaceState state) {
+  Widget _buildGarageCard(
+    String name,
+    String price,
+    SpaceState state,
+    int index,
+    ParkingPlaceModel parkingPlace,
+    SpaceCubit cubit,
+  ) {
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(12),
@@ -182,7 +208,14 @@ class SpaceScreen extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              CommonImage(src: Constants.sampleImage, width: 80, height: 80, borderRadius: 80),
+              CommonImage(
+                src: parkingPlace.images?.isNotEmpty == true
+                    ? parkingPlace.images?.first ?? ''
+                    : Constants.sampleImage,
+                width: 80,
+                height: 80,
+                borderRadius: 80,
+              ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -198,19 +231,24 @@ class SpaceScreen extends StatelessWidget {
                         const Icon(Icons.ev_station, size: 14, color: Colors.grey),
                         const SizedBox(width: 4),
                         CommonText(
-                          text: "${AppString.charger_type}: AC",
+                          text: "${AppString.charger_type}: ${parkingPlace.chargerType}",
                           style: const TextStyle(color: Colors.grey, fontSize: 12),
                         ),
                       ],
                     ),
-                    const Row(
+                    4.height,
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: .start,
                       children: [
-                        Icon(Icons.location_on, size: 14, color: Colors.grey),
-                        SizedBox(width: 4),
+                        const Icon(Icons.location_on, size: 14, color: Colors.grey),
+                        const SizedBox(width: 4),
                         Expanded(
                           child: CommonText(
-                            text: "Street 12, lane 3, Green avenue, LA",
-                            style: TextStyle(color: Colors.grey, fontSize: 12),
+                            text: parkingPlace.locationAddress ?? '',
+                            maxLines: 3,
+                            textAlign: TextAlign.left,
+                            style: const TextStyle(color: Colors.grey, fontSize: 12),
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
@@ -221,6 +259,7 @@ class SpaceScreen extends StatelessWidget {
               ),
             ],
           ),
+
           const SizedBox(height: 12),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -266,8 +305,10 @@ class SpaceScreen extends StatelessWidget {
                     Transform.scale(
                       scale: 0.7,
                       child: Switch(
-                        value: state.selectedTab == MyBookingSpaceStatus.ACTIVE,
-                        onChanged: (val) {},
+                        value: parkingPlace.isActive ?? false,
+                        onChanged: (val) {
+                          cubit.updateSpaceStatus(index, parkingPlace);
+                        },
                         inactiveThumbColor: AppColor.outlineColor,
                         activeThumbColor: AppColor.secondary,
                       ),

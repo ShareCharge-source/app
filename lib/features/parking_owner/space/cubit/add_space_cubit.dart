@@ -7,6 +7,7 @@ import 'package:core_kit/core_kit.dart';
 import 'package:core_kit/network/request_input.dart';
 import 'package:mygarage/config/api/api_end_point.dart';
 import 'package:mygarage/config/bloc/safe_cubit.dart';
+import 'package:mygarage/config/route/app_router.dart';
 import 'package:mygarage/constant/app_string.dart';
 import 'package:mygarage/features/custom_google_map/model/place_details.dart';
 import 'package:mygarage/features/parking_owner/space/cubit/add_space_state.dart';
@@ -55,7 +56,7 @@ class AddSpaceCubit extends SafeCubit<AddSpaceState> {
     emit(state.copyWith(isLoading: false));
 
     if (result.isSuccess) {
-      // appRouter.pop();
+      appRouter.pop();
     }
   }
 }

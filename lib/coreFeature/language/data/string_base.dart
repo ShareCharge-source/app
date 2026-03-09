@@ -77,6 +77,7 @@ abstract class AppStringBase {
   final String delete_account = 'Delete account';
   final String payment_history = 'Payment History';
   final String connect_stripe = 'Connect Stripe';
+  final String stripe_dashboard = 'Stripe-dashboard';
 
   final String are_you_sure_you_want_to_delete_your_account = 'Delete Account?';
 
