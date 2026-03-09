@@ -23,10 +23,13 @@ class PBookingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: CubitScope(
-        create: () => ParkingBookingCubit(),
+        create: () => ParkingBookingCubit()..getBookingList(),
         builder: (context, cubit, state) {
           return SmartListLoader(
             padding: Constants.bodyPadding,
+            onRefresh: () => cubit.getBookingList(isRefresh: true),
+            onLoadMore: (page) => cubit.getBookingList(page: page),
+            isLoading: state.isLoading,
             appbar: Padding(
               padding: Constants.bodyPadding,
               child: Column(
@@ -46,12 +49,12 @@ class PBookingScreen extends StatelessWidget {
                 children: [_buildSegmentedTab(cubit, state), 4.height, _search(cubit, state)],
               ),
             ),
-            itemCount: 20,
+            itemCount: state.bookingList.length,
             itemBuilder: (context, index) {
               if (state.selectedTab == ParkingBookingTab.ACTIVE && state.isUpcoming == false) {
                 return const BookingActiveProgress();
               }
-              return BookingsListItem(state: state);
+              return BookingsListItem(state: state, index: index, cubit: cubit);
             },
           );
         },

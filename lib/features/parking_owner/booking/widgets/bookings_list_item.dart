@@ -1,17 +1,22 @@
-import 'package:core_kit/button/common_button.dart';
-import 'package:core_kit/image/common_image.dart';
-import 'package:core_kit/text/common_text.dart';
-import 'package:core_kit/utils/core_screen_utils.dart';
+import 'package:core_kit/core_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:mygarage/config/color/app_color.dart';
 import 'package:mygarage/constant/app_string.dart';
 import 'package:mygarage/constant/constants.dart';
 import 'package:mygarage/constant/enums.dart';
+import 'package:mygarage/features/parking_owner/booking/cubit/parking_booking_cubit.dart';
 import 'package:mygarage/features/parking_owner/booking/cubit/parking_booking_state.dart';
 
 class BookingsListItem extends StatelessWidget {
-  const BookingsListItem({super.key, required this.state});
+  const BookingsListItem({
+    super.key,
+    required this.state,
+    required this.index,
+    required this.cubit,
+  });
   final ParkingBookingState state;
+  final int index;
+  final ParkingBookingCubit cubit;
 
   @override
   Widget build(BuildContext context) {
@@ -19,6 +24,7 @@ class BookingsListItem extends StatelessWidget {
   }
 
   Widget _buildGarageCard() {
+    final booking = state.bookingList[index];
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(12),
@@ -38,9 +44,9 @@ class BookingsListItem extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const CommonText(
-                      text: 'Marcus Chen',
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                    CommonText(
+                      text: booking.userId?.fullName ?? '',
+                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 4),
                     Row(
@@ -48,7 +54,8 @@ class BookingsListItem extends StatelessWidget {
                         const Icon(Icons.ev_station, size: 14, color: Colors.grey),
                         const SizedBox(width: 4),
                         CommonText(
-                          text: "${AppString.charger_type}: AC",
+                          text:
+                              "${AppString.charger_type}: ${booking.parkingPlaceId?.chargerType?.toUpperCase()}",
                           style: const TextStyle(color: Colors.grey, fontSize: 12),
                         ),
                         const Spacer(),
@@ -58,36 +65,40 @@ class BookingsListItem extends StatelessWidget {
                             color: const Color(0xFFE1F5FE),
                             borderRadius: BorderRadius.circular(8),
                           ),
-                          child: const Text(
-                            "€12.00",
-                            style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black87),
+                          child: Text(
+                            "€${booking.amount}",
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: Colors.black87,
+                            ),
                           ),
                         ),
                       ],
                     ),
-                    const Row(
+                    Row(
                       children: [
-                        Icon(Icons.location_on, size: 14, color: Colors.grey),
-                        SizedBox(width: 4),
+                        const Icon(Icons.location_on, size: 14, color: Colors.grey),
+                        const SizedBox(width: 4),
                         Expanded(
                           child: CommonText(
-                            text: "Street 12, lane 3, Green avenue, LA",
-                            style: TextStyle(color: Colors.grey, fontSize: 12),
+                            text: booking.parkingPlaceId?.locationAddress ?? '',
+                            maxLines: 3,
+                            style: const TextStyle(color: Colors.grey, fontSize: 12),
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
                       ],
                     ),
                     4.height,
-                    const Row(
+                    Row(
                       children: [
-                        Icon(Icons.calendar_today, size: 14, color: Colors.grey),
-                        SizedBox(width: 4),
-                        CommonText(text: '12-12-2024'),
-                        Spacer(),
-                        Icon(Icons.access_time, size: 14, color: Colors.grey),
-                        SizedBox(width: 4),
-                        CommonText(text: '10:00 AM - 12:00 PM'),
+                        const Icon(Icons.calendar_today, size: 14, color: Colors.grey),
+                        const SizedBox(width: 4),
+                        CommonText(text: booking.bookingDate?.date ?? ''),
+                        const Spacer(),
+                        const Icon(Icons.access_time, size: 14, color: Colors.grey),
+                        const SizedBox(width: 4),
+                        CommonText(text: '${booking.startTime?.time} - ${booking.endTime?.time}'),
                       ],
                     ),
                   ],
