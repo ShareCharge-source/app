@@ -47,8 +47,7 @@ class BookingsListItem extends StatelessWidget {
                     CommonText(
                       text: booking.userId?.fullName ?? '',
                       style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                    ),
-                    const SizedBox(height: 4),
+                    ), 
                     Row(
                       children: [
                         const Icon(Icons.ev_station, size: 14, color: Colors.grey),
@@ -74,13 +73,30 @@ class BookingsListItem extends StatelessWidget {
                           ),
                         ),
                       ],
+                    ), 
+                    Row(
+                      children: [
+                        const Icon(Icons.local_parking_outlined, size: 15, color: Colors.grey),
+                        const SizedBox(width: 4),
+                        Expanded(
+                          child: CommonText(
+                            textAlign: .start,
+                            text: booking.parkingPlaceId?.name ?? '',
+                            fontSize: 14,
+                            textColor: Colors.green,
+                          ),
+                        ),
+                      ],
                     ),
+                    4.height,
+
                     Row(
                       children: [
                         const Icon(Icons.location_on, size: 14, color: Colors.grey),
                         const SizedBox(width: 4),
                         Expanded(
                           child: CommonText(
+                            textAlign: .start,
                             text: booking.parkingPlaceId?.locationAddress ?? '',
                             maxLines: 3,
                             style: const TextStyle(color: Colors.grey, fontSize: 12),
@@ -115,7 +131,9 @@ class BookingsListItem extends StatelessWidget {
                   buttonHeight: 40,
                   buttonWidth: 130,
                   titleText: AppString.accept,
-                  onTap: () {},
+                  onTap: () {
+                    cubit.changeStatus(index, true);
+                  },
                 ),
                 const Spacer(),
                 CommonButton(
@@ -125,7 +143,9 @@ class BookingsListItem extends StatelessWidget {
                   titleColor: AppColor.textGray,
                   buttonWidth: 130,
                   titleText: AppString.decline,
-                  onTap: () {},
+                  onTap: () {
+                    cubit.changeStatus(index, false);
+                  },
                 ),
               ],
             ),

@@ -22,6 +22,7 @@ class ParkingOwnerHomeCubit extends SafeCubit<ParkingOwnerHomeState> {
           'isPaid': true,
           'date': DateFormat('yyyy-MM-dd').format(DateTime.now()),
           'page': page,
+          'limit': 10
         },
       ),
       responseBuilder: (data) =>

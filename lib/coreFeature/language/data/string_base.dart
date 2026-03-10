@@ -166,4 +166,6 @@ abstract class AppStringBase {
   final String please_select_a_location = 'Please select a location';
   final String please_select_at_least_one_image = 'Please select at least one image';
 
+  final String booking_request_has_been_accepted = 'Booking request has been accepted';
+  final String booking_request_is_declined = 'Booking request is declined';
 }

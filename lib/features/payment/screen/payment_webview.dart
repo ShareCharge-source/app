@@ -8,7 +8,6 @@ import 'package:core_kit/network/request_input.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:mygarage/common_widgets/appbar/appbar_simple.dart';
-import 'package:mygarage/config/api/api_end_point.dart';
 import 'package:mygarage/constant/app_string.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 // #docregion platform_imports
@@ -92,11 +91,11 @@ class _PaymentWebViewState extends State<PaymentWebView> {
             if (request.url.contains('/payment/payment-success') ||
                 request.url.contains('/payment/success') ||
                 request.url.contains('stripe/success')) {
-              final uri = Uri.parse(request.url);
+                   
               final responce = await DioService.instance.request(
+                showMessage: true,
                 input: RequestInput(
-                  endpoint:
-                      '${ApiEndPoint.instance.baseUrl}${uri.path}${(uri.query.isNotEmpty ? '?${uri.query}' : '')}',
+                  endpoint: request.url,
                   method: RequestMethod.GET,
                 ),
                 responseBuilder: (data) => data,

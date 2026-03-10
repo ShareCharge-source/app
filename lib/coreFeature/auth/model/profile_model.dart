@@ -11,6 +11,7 @@ class ProfileModel {
   final int adminCommission;
   final DateTime createdAt;
   final DateTime updatedAt;
+  final String phone;
   final int v;
   final String? stripeConnectedDashboardUrl;
 
@@ -29,6 +30,7 @@ class ProfileModel {
     required this.updatedAt,
     required this.v,
     this.stripeConnectedDashboardUrl,
+    required this.phone,
   });
 
   factory ProfileModel.fromJson(Map<String, dynamic> json) {
@@ -47,6 +49,7 @@ class ProfileModel {
       updatedAt: DateTime.parse(json['updatedAt']),
       v: json['__v'] ?? 0,
       stripeConnectedDashboardUrl: json['stripeConnectedDashboardUrl']?.toString(),
+      phone: json['phone'] ?? '',
     );
   }
 
@@ -66,6 +69,7 @@ class ProfileModel {
       'updatedAt': updatedAt.toIso8601String(),
       '__v': v,
       'stripeConnectedDashboardUrl': stripeConnectedDashboardUrl,
+      'phone': phone,
     };
   }
 }

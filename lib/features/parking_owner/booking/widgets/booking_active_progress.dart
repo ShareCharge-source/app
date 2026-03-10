@@ -3,15 +3,14 @@
  * @Date: 2026-02-14 09:47:38
  * @Email: km.muzahid@gmail.com
  */
-import 'package:core_kit/image/common_image.dart';
-import 'package:core_kit/text/common_text.dart';
-import 'package:core_kit/utils/core_screen_utils.dart';
+import 'package:core_kit/core_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:mygarage/constant/app_string.dart';
-import 'package:mygarage/constant/constants.dart';
+import 'package:mygarage/features/parking_owner/p_owner_home/model/p_owner_booking_model.dart';
 
 class BookingActiveProgress extends StatelessWidget {
-  const BookingActiveProgress({super.key});
+  const BookingActiveProgress({super.key, required this.model});
+  final POwnerBookingModel model;
 
   @override
   Widget build(BuildContext context) {
@@ -38,24 +37,26 @@ class BookingActiveProgress extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              CommonImage(src: Constants.sampleImage, size: 60, borderRadius: 60),
+              CommonImage(src: model.userId?.profile ?? '', size: 60, borderRadius: 60),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const CommonText(
-                      text: 'Marcus Chen',
+                    CommonText(
+                      text: model.userId?.fullName ?? '',
                       fontWeight: FontWeight.w600,
                       fontSize: 16,
                     ),
                     4.height,
+                    
                     Row(
                       children: [
                         Icon(Icons.power_outlined, size: 18, color: Colors.blueGrey.shade300),
                         4.width,
-                        const CommonText(
-                          text: 'Charger Type: AC',
+                        CommonText(
+                          text:
+                              '${AppString.charger_type}: ${model.parkingPlaceId?.chargerType?.toUpperCase()}',
                           fontSize: 14,
                           textColor: Colors.blueGrey,
                         ),
@@ -87,47 +88,72 @@ class BookingActiveProgress extends StatelessWidget {
             textColor: Colors.black87,
           ),
           8.height,
-          const CommonText(
-            text: '01:11:05',
+          CommonText(
+            text: formatDuration(DateTime.now(), model.endTime),
             fontSize: 24,
             fontWeight: FontWeight.bold,
-            textColor: Color(0xFF42BEF5), // Bright blue from image
+            textColor: const Color(0xFF42BEF5), // Bright blue from image
           ),
 
           // Progress Bar
           ClipRRect(
             borderRadius: BorderRadius.circular(10),
             child: LinearProgressIndicator(
-              value: 0.7, // Set progress here
+              value: calculateTimeProgress(
+                model.startTime,
+                model.endTime,
+                DateTime.now(),
+              ), // Set progress here
               minHeight: 8,
               backgroundColor: Colors.grey.shade100,
               valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF42BEF5)),
             ),
           ),
-          8.height,
+          12.height,
 
           // Bottom Row: Metadata and Action
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               CommonText(
-                text: '${AppString.started}: 10:00 AM',
+                text: '${AppString.started}:  ${model.startTime?.time}',
                 fontSize: 14,
                 textColor: Colors.black.withOpacity(0.7),
               ),
-              TextButton(
-                onPressed: () {},
-                child: CommonText(
-                  text: AppString.end_session,
-                  fontSize: 16,
-                  textColor: Colors.redAccent,
-                  fontWeight: FontWeight.w500,
-                ),
+              CommonText(
+                text: AppString.end_session,
+                fontSize: 16,
+                textColor: Colors.redAccent,
+                fontWeight: FontWeight.w500,
               ),
             ],
           ),
         ],
       ),
     );
+  }
+
+  String formatDuration(DateTime? start, DateTime? end) {
+    if (start == null || end == null) return "00:00:00";
+
+    final duration = end.difference(start);
+
+    final hours = duration.inHours.toString().padLeft(2, '0');
+    final minutes = (duration.inMinutes % 60).toString().padLeft(2, '0');
+    final seconds = (duration.inSeconds % 60).toString().padLeft(2, '0');
+
+    return "$hours:$minutes:$seconds";
+  }
+
+  double calculateTimeProgress(DateTime? start, DateTime? end, DateTime current) {
+    if (start == null || end == null) return 0.0;
+    if (current.isBefore(start)) return 0.0;
+    if (current.isAfter(end)) return 1.0;
+
+    final totalDuration = end.difference(start).inSeconds;
+    if (totalDuration == 0) return 1.0;
+
+    final elapsed = current.difference(start).inSeconds;
+    return elapsed / totalDuration;
   }
 }

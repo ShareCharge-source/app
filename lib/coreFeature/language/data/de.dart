@@ -307,4 +307,10 @@ class De extends AppStringBase {
 
   @override
   final String stripe_dashboard = 'Stripe-dashboard';
+
+  @override
+  final String booking_request_has_been_accepted = 'Boekingaanvraag is geaccepteerd';
+
+  @override
+  final String booking_request_is_declined = 'Boekingaanvraag is afgewezen';
 }

@@ -10,7 +10,7 @@ class AppColor {
   static Color get white => const Color(0xFFFFFFFF);
   static Color get primary => const Color(0xFF146B3E);
   static Color get secondary => const Color(0xFF3BA54B);
-  static Color get onPrimary => const Color(0xFFFFFFFF);
+  static Color get onPrimary => const Color.fromARGB(255, 58, 57, 57);
   static Color get accentColor => const Color(0xFF22C55E);
   static Color get errorColor => const Color(0xFFEF4444);
   static Color get warningColor => const Color(0xFFD97706);

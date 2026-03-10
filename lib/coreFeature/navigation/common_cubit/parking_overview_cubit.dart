@@ -25,9 +25,14 @@ class ParkingOverviewCubit extends SafeCubit<MapEntry<bool, ParkingOverviewModel
       );
 
   Future<void> getParkingOverview() async {
+    if (state.key) return;
     emit(MapEntry(true, state.value.copyWith()));
     final result = await DioService.instance.request(
-      input: RequestInput(endpoint: ApiEndPoint.instance.parkingOverview, method: .GET),
+      input: RequestInput(
+        endpoint: ApiEndPoint.instance.parkingOverview,
+        method: .GET,
+        queryParams: {'dateTime': DateTime.now().toString()},
+      ),
       responseBuilder: (data) => ParkingOverviewModel.fromJson(data),
     );
 

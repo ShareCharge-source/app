@@ -5,26 +5,60 @@
  */
 
 import 'package:core_kit/core_kit.dart';
-import 'package:image_picker/image_picker.dart';
+import 'package:core_kit/network/request_input.dart';
+import 'package:mygarage/config/api/api_end_point.dart';
 import 'package:mygarage/config/bloc/safe_cubit.dart';
+import 'package:mygarage/config/route/app_router.dart';
 import 'package:mygarage/constant/enums.dart';
+import 'package:mygarage/coreFeature/auth/cubit/auth_cubit.dart';
 import 'package:mygarage/coreFeature/profile/screens/cubit/personal_info_state.dart';
 
 class PersonalInfoCubit extends SafeCubit<PersonalInfoState> {
-  PersonalInfoCubit() : super(const PersonalInfoState());
+  PersonalInfoCubit(this.authCubit) : super(const PersonalInfoState());
+  final AuthCubit authCubit;
 
   final ImagePicker _imagePicker = ImagePicker();
+
+  void init() {
+    final user = authCubit.state.profileModel;
+    emit(state.copyWith(phone: user?.phone));
+  }
 
   void selectEvType(ChargerType type) {
     emit(state.copyWith(slectedEvType: type));
   }
 
+  void setPhone(String phone) {
+    emit(state.copyWith(phone: phone));
+  }
+
   Future<void> setProfileImage() async {
-    print('setProfileImage');
     final status = await PermissionHelper.request(Permission.photos);
     if (status) {
       final image = await _imagePicker.pickImage(source: ImageSource.gallery);
       emit(state.copyWith(profileImage: image));
+    }
+  }
+
+  Future<void> updateProfile() async {
+    if (state.phone.isEmpty || state.profileImage == null) {
+      return;
+    }
+    emit(state.copyWith(isLoading: true));
+    final result = await DioService.instance.request(
+      showMessage: true,
+      input: RequestInput(
+        endpoint: ApiEndPoint.instance.updateMyProfile,
+        method: .PATCH,
+        files: {if (state.profileImage != null) 'profile': state.profileImage!},
+        jsonBody: {if (state.phone.isNotEmpty) 'phone': state.phone},
+      ),
+      responseBuilder: (data) => data,
+    );
+    emit(state.copyWith(isLoading: false));
+    if (result.isSuccess) {
+      authCubit.getProfile();
+      appRouter.pop();
     }
   }
 }

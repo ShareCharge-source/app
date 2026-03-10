@@ -33,19 +33,23 @@ class PersonalInformationScreen extends StatelessWidget {
           entity: null,
           builder: (context, formKey, entity) {
             return CubitScope(
-              create: () => PersonalInfoCubit(),
+              create: () => PersonalInfoCubit(authCubit)..init(),
               builder: (context, cubit, state) {
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     20.height,
-                    _imageBuilder(state, cubit).center,
+                    _imageBuilder(state, cubit, authCubit).center,
                     20.height,
                     buildLabel(AppString.phone_number),
 
                     buildTextField(
                       "+0987654355",
+                      initalValue: authCubit.state.profileModel?.phone,
                       isReadonly: false,
+                      onChanged: (value) {
+                        cubit.setPhone(value);
+                      },
                       prefixIcon: SizedBox(
                         width: 30.w,
                         child: CommonImage(src: Assets.images.countryFlag, fill: BoxFit.fill),
@@ -54,7 +58,10 @@ class PersonalInformationScreen extends StatelessWidget {
                     SizedBox(height: 15.h),
 
                     buildLabel(AppString.email),
-                    buildTextField("mrsalex@gmail.com", isReadonly: true),
+                    buildTextField(
+                      authCubit.state.profileModel?.email ?? "mrsalex@gmail.com",
+                      isReadonly: true,
+                    ),
                     if (authCubit.state.role == Role.EV_OWNER) ...[
                       SizedBox(height: 15.h),
 
@@ -79,7 +86,10 @@ class PersonalInformationScreen extends StatelessWidget {
                     CommonButton( 
                       titleText: AppString.save_all_changes,
                       buttonWidth: double.infinity,
-                      onTap: () {},
+                      isLoading: state.isLoading,
+                      onTap: () {
+                        cubit.updateProfile();
+                      },
                     ),
                   ],
                 );
@@ -91,11 +101,11 @@ class PersonalInformationScreen extends StatelessWidget {
     );
   }
 
-  Stack _imageBuilder(PersonalInfoState state, PersonalInfoCubit cubit) {
+  Stack _imageBuilder(PersonalInfoState state, PersonalInfoCubit cubit, AuthCubit authCubit) {
     return Stack(
       children: [
         CommonImage(
-          src: state.profileImage?.path ?? 'https://picsum.photos/id/28/200/300',
+          src: state.profileImage?.path ?? authCubit.state.profileModel?.profile ?? '',
           borderRadius: 100,
           height: 100,
           width: 100,
@@ -126,14 +136,22 @@ class PersonalInformationScreen extends StatelessWidget {
     );
   }
 
-  Widget buildTextField(String hint, {bool isReadonly = false, Widget? prefixIcon}) {
+  Widget buildTextField(
+    String hint, {
+    bool isReadonly = false,
+    String? initalValue,
+    Widget? prefixIcon,
+    void Function(String)? onChanged,
+  }) {
     return Container(
       decoration: inputBoxDecoration(),
       child: CommonTextField(
         hintText: hint,
+        initialText: initalValue,
         validationType: ValidationType.notRequired,
         isReadOnly: isReadonly,
         prefixIcon: prefixIcon,
+        onChanged: onChanged,
       ),
     );
   }

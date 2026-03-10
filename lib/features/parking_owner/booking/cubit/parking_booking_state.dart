@@ -22,21 +22,24 @@ class ParkingBookingState extends Equatable {
   });
 
   @override
-  List<Object?> get props => [selectedTab, date, isUpcoming, isLoading, bookingList];
+  List<Object?> get props => [selectedTab, date.hashCode, isUpcoming, isLoading, bookingList];
 
   ParkingBookingState copyWith({
     ParkingBookingTab? selectedTab,
     DateTime? date,
     bool? isUpcoming,
     bool? isLoading,
+    bool cleaneDate = false,
     List<POwnerBookingModel>? bookingList,
   }) {
     return ParkingBookingState(
       selectedTab: selectedTab ?? this.selectedTab,
-      date: date,
+      date: cleaneDate ? date : (date ?? this.date),
       isUpcoming: isUpcoming ?? this.isUpcoming,
-      isLoading: isUpcoming ?? this.isLoading,
+      isLoading: isLoading ?? this.isLoading,
       bookingList: bookingList ?? this.bookingList
     );
   }
+
+
 }

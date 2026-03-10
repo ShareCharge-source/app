@@ -15,24 +15,18 @@ final TextTheme baseTextTheme = ThemeData.light().textTheme.apply(
 final ThemeData commonThemeData = ThemeData(
   useMaterial3: true,
   scaffoldBackgroundColor: AppColor.background,
+  
+  
   textTheme: baseTextTheme,
   brightness: Brightness.light,
-  snackBarTheme: SnackBarThemeData(
-    backgroundColor: AppColor.surfaceColor,
-    contentTextStyle: const TextStyle(
-      color: Colors.black,
-      fontSize: 12,
-      fontWeight: FontWeight.w400,
-      fontStyle: FontStyle.normal,
-    ),
-  ),
-  colorScheme: ColorScheme.fromSeed(
+  colorScheme: ColorScheme.fromSeed( 
+    
     seedColor: AppColor.primary,
     primary: AppColor.primary, // button, Snackbar Info
     onPrimary: AppColor.onPrimary, // text on button
     secondary: AppColor.textSecondary, // unselected radio
-    onSurface: AppColor.onPrimary, //text on card
-    surface: AppColor.surfaceColor, //card color, SnackBar Background
+    onSurface: AppColor.onPrimary, //text on card, copy/paste
+    surface: AppColor.surfaceColor, //card color, SnackBar Background, copy/paste
     outline: AppColor.outlineColor, // border color
     tertiary: const Color(0xFFF59E0B), // SnackBar Warning
     error: const Color(0xFFEF4444), // SnackBar Error

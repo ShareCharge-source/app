@@ -52,7 +52,7 @@ class PBookingScreen extends StatelessWidget {
             itemCount: state.bookingList.length,
             itemBuilder: (context, index) {
               if (state.selectedTab == ParkingBookingTab.ACTIVE && state.isUpcoming == false) {
-                return const BookingActiveProgress();
+                return BookingActiveProgress(model: state.bookingList[index]);
               }
               return BookingsListItem(state: state, index: index, cubit: cubit);
             },
@@ -99,10 +99,10 @@ class PBookingScreen extends StatelessWidget {
   }
 
   Widget _search(ParkingBookingCubit cubit, ParkingBookingState state) {
-
     if (state.selectedTab == ParkingBookingTab.ACTIVE) {
       return _buildSubTab(cubit, state);
     }
+ 
     final selected = state.date == null ? "All" : "Date";
 
     return Row(
@@ -116,6 +116,9 @@ class PBookingScreen extends StatelessWidget {
               prefixIcon: const Icon(Icons.search, color: Colors.grey),
               backgroundColor: const Color(0xFFE8F3F1),
               borderRadius: 8,
+              onChanged: (value) {
+                cubit.changeSearchTerm(value);
+              },
               borderColor: AppColor.background,
             ),
           ),
@@ -175,7 +178,6 @@ class PBookingScreen extends StatelessWidget {
 
     return date;
   }
- 
 
   Widget _buildSegmentedTab(ParkingBookingCubit cubit, ParkingBookingState state) {
     return Container(
@@ -220,8 +222,7 @@ class PBookingScreen extends StatelessWidget {
     return Row(
       children: [
         Expanded(child: _tabBuilder(state.isUpcoming == false, AppString.active_sessions, cubit)),
-        Expanded(
-          child: _tabBuilder(state.isUpcoming == true, AppString.upcoming_sessions, cubit)),
+        Expanded(child: _tabBuilder(state.isUpcoming == true, AppString.upcoming_sessions, cubit)),
       ],
     );
   }
@@ -252,9 +253,7 @@ class PBookingScreen extends StatelessWidget {
             ),
           ),
         ),
-      ),  
+      ),
     );
   }
-
- 
 }

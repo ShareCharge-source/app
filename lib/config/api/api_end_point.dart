@@ -24,8 +24,7 @@ class ApiEndPoint {
   final String getProfile = '$_baseUrl/user/profile';
   final String privacyPolicy = '$_baseUrl/setting';
   final String termsAndConditions = '$_baseUrl/setting';
-
-  final String updateProfile = '$_baseUrl/user/profile'; //patch
+ 
   final String logout = '$_baseUrl/auth/logout';
 
   final String deleteAccount = '$_baseUrl/user/delete-account';
@@ -40,5 +39,7 @@ class ApiEndPoint {
   final String parkingPlaceUser = '$_baseUrl/parking-place/user';
   final String parkingPlaceActiveDeactive = '$_baseUrl/parking-place/active/deactive';
   final String ownerBookingList = '$_baseUrl/booking-parking-place/owner';
+  final String updateMyProfile = '$_baseUrl/users/update-my-profile';
+  final String bookingAcceptCancel = '$_baseUrl/booking-parking-place/accept/cancel';
 
 }
