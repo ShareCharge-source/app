@@ -4,9 +4,9 @@
  * @Email: km.muzahid@gmail.com
  */
 
-
 String _domain = 'http://10.10.7.65:2000';
 String _baseUrl = '$_domain/api/v1';
+
 class ApiEndPoint {
   ApiEndPoint._();
   static final ApiEndPoint instance = ApiEndPoint._();
@@ -24,12 +24,12 @@ class ApiEndPoint {
   final String getProfile = '$_baseUrl/user/profile';
   final String privacyPolicy = '$_baseUrl/setting';
   final String termsAndConditions = '$_baseUrl/setting';
- 
+
   final String logout = '$_baseUrl/auth/logout';
 
   final String deleteAccount = '$_baseUrl/user/delete-account';
 
-  //share charge 
+  //share charge
   //parking owner
   final String createSpace = '$_baseUrl/parking-place/create';
   final String myProfile = '$_baseUrl/users/my-profile';
@@ -42,4 +42,7 @@ class ApiEndPoint {
   final String updateMyProfile = '$_baseUrl/users/update-my-profile';
   final String bookingAcceptCancel = '$_baseUrl/booking-parking-place/accept/cancel';
 
+  //faq
+  final String faq = '$_baseUrl/faq';
+  final String allParkingPlaces = '$_baseUrl/parking-place';
 }

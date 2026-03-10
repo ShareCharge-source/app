@@ -12,7 +12,11 @@ import 'package:mygarage/config/route/app_router.gr.dart';
 import 'package:mygarage/coreFeature/notification/cubit/notification_cubit.dart';
 
 class NotificationIconWidget extends StatelessWidget {
-  const NotificationIconWidget({super.key});
+  const NotificationIconWidget({super.key, this.size, this.margin, this.boxShadow});
+  final double? size;
+  final EdgeInsets? margin;
+  final BoxShadow? boxShadow;
+
 
   @override
   Widget build(BuildContext context) {
@@ -24,8 +28,15 @@ class NotificationIconWidget extends StatelessWidget {
             appRouter.push(const NotificationRoute());
           },
           child: Container(
+            margin: margin,
+            height: size,
+            width: size,
             padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12)),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(12),
+              boxShadow: [?boxShadow],
+            ),
             child: state.unreadCount > 0
                 ? Badge(
                     label: Text(state.unreadCount.toString()),

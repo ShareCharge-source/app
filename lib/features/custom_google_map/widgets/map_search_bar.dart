@@ -15,8 +15,9 @@ class MapSearchBar extends StatefulWidget {
     required this.onTap,
     this.onCurrentPosition,
     this.initalAddress,
-    this.radious = 0,
+    this.radious = 8,
     super.key,
+    this.action,
   });
 
   final String hints;
@@ -26,6 +27,7 @@ class MapSearchBar extends StatefulWidget {
   final Widget icon;
   final String? initalAddress;
   final double radious;
+  final Widget? action;
 
   @override
   State<MapSearchBar> createState() => _MapSearchBarState();
@@ -54,45 +56,66 @@ class _MapSearchBarState extends State<MapSearchBar> {
 
   @override
   Widget build(BuildContext context) {
+    if (widget.action != null)
+      return Row(
+        children: [
+          Expanded(child: _search()),
+          widget.action!,
+        ],
+      );
+    return _search();
+  }
+
+  BlocProvider<MapSearchCubit> _search() {
     return BlocProvider(
       create: (_) => MapSearchCubit(), //hints as unique id here
       child: LayoutBuilder(
         builder: (context, contstrain) {
           final cubit = context.read<MapSearchCubit>();
-          return SearchAnchor(
-            searchController: controller,
-            viewLeading: widget.icon, 
-            headerTextStyle: const TextStyle(color: Colors.black),
-            headerHintStyle: const TextStyle(color: Colors.grey),            
-            viewShape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(widget.radious.w),
-            ),
-            viewBackgroundColor: Colors.white,
-            isFullScreen: false,
-            viewOnChanged: cubit.getPlaceSuggestions,
-            viewOnSubmitted: (value) {
-              _performSearch(
-                context,
-                controller,
-                cubit.state.searchResults.isEmpty ? null : cubit.state.searchResults.entries.first,
-              );
-            },
-            builder: (_, c) => SearchBar(
-              controller: controller,
-              hintText: widget.hints,
-              textStyle: const WidgetStatePropertyAll<TextStyle>(TextStyle(color: Colors.black)),
-              padding: const WidgetStatePropertyAll<EdgeInsets>(
-                EdgeInsets.symmetric(horizontal: 16.0),
+          return SizedBox(
+            height: 45.h,
+            child: SearchAnchor(
+              searchController: controller,
+              viewLeading: widget.icon,
+              headerTextStyle: const TextStyle(color: Colors.black),
+              headerHintStyle: const TextStyle(color: Colors.grey),
+              viewShape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(widget.radious.w),
               ),
-              onTap: () {
-                c.openView();
-                widget.onTap();
+            
+              viewBackgroundColor: Colors.white,
+              isFullScreen: false,
+              viewOnChanged: cubit.getPlaceSuggestions,
+              viewOnSubmitted: (value) {
+                _performSearch(
+                  context,
+                  controller,
+                  cubit.state.searchResults.isEmpty
+                      ? null
+                      : cubit.state.searchResults.entries.first,
+                );
               },
-              leading: widget.icon,
+              builder: (_, c) => SearchBar(
+                shape: WidgetStatePropertyAll<RoundedRectangleBorder>(
+                  RoundedRectangleBorder(borderRadius: BorderRadius.circular(widget.radious.w)),
+                ),
+                backgroundColor: const WidgetStatePropertyAll<Color>(Colors.white),
+                controller: controller,
+                hintText: widget.hints,
+                textStyle: const WidgetStatePropertyAll<TextStyle>(TextStyle(color: Colors.black)),
+                padding: const WidgetStatePropertyAll<EdgeInsets>(
+                  EdgeInsets.symmetric(horizontal: 16.0),
+                ),
+                onTap: () {
+                  c.openView();
+                  widget.onTap();
+                },
+                leading: widget.icon,
+              ),
+              suggestionsBuilder: (_, searchController) {
+                return _suggenstionsBuilder(cubit, controller);
+              },
             ),
-            suggestionsBuilder: (_, searchController) {
-              return _suggenstionsBuilder(cubit, controller);
-            },
           );
         },
       ),

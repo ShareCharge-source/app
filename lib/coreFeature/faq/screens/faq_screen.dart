@@ -8,8 +8,10 @@ import 'package:core_kit/list_loader/smart_list_loader.dart';
 import 'package:core_kit/text/common_text.dart';
 import 'package:flutter/material.dart';
 import 'package:mygarage/common_widgets/appbar/appbar_simple.dart';
+import 'package:mygarage/config/bloc/cubit_scope.dart';
 import 'package:mygarage/config/color/app_color.dart';
 import 'package:mygarage/constant/app_string.dart';
+import 'package:mygarage/coreFeature/faq/cubit/faq_cubit.dart';
 import 'package:mygarage/coreFeature/faq/model/faq_model.dart';
 
 @RoutePage()
@@ -19,19 +21,20 @@ class FaqScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBarSimple(title: AppString.faq_help),
-      body: SmartListLoader(
-        onRefresh: () {},
-        itemCount: 10,
-        itemBuilder: (context, index) {
-          return _faqBuilder(
-            context,
-            const FaqModel(
-              question: 'What is ShareCharge?',
-              answer:
-                  'ShareCharge is a platform that allows you to share your electric vehicle charging station with other EV owners.',
-            ),
+      body: CubitScope(
+        create: () => FaqCubit()..getFaqs(),
+        builder: (context, cubit, state) {
+          return SmartListLoader(
+            onRefresh: () => cubit.getFaqs(isRefresh: true),
+            isLoading: state.isLoading,
+            onLoadMore: (page) => cubit.getFaqs(page: page),
+            itemCount: state.faqList.length,
+            itemBuilder: (context, index) {
+              final faq = state.faqList[index];
+              return _faqBuilder(context, FaqModel(question: faq.question, answer: faq.answer));
+            },
           );
-        },
+        }
       ),
     );
   }

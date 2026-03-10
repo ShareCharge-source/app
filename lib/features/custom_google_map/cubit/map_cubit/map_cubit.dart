@@ -1,6 +1,8 @@
 import 'package:core_kit/core_kit.dart';
+import 'package:core_kit/network/request_input.dart';
 import 'package:flutter_polyline_points/flutter_polyline_points.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:mygarage/config/api/api_end_point.dart';
 import 'package:mygarage/config/bloc/safe_cubit.dart';
 import 'package:mygarage/features/custom_google_map/cubit/map_cubit/map_state.dart';
 import 'package:mygarage/features/custom_google_map/cubit/use_case/location_initialize_use_case.dart';
@@ -182,5 +184,37 @@ class MapCubit extends SafeCubit<MapState> {
     }
 
     await setPoint(coordinate: placeDetails.coordinate);
+  }
+
+  //app based
+  bool _isLoading = false;
+  Future<void> onCameraIdle() async {
+    if (_isLoading) return;
+    _isLoading = true;
+    final bounds = await mapController.getVisibleRegion();
+
+    final topLat = bounds.northeast.latitude;
+    final rightLng = bounds.northeast.longitude;
+    final bottomLat = bounds.southwest.latitude;
+    final leftLng = bounds.southwest.longitude;
+
+    final payload = {
+      "topLat": topLat,
+      "bottomLat": bottomLat,
+      "leftLng": leftLng,
+      "rightLng": rightLng,
+    };
+    final result = await DioService.instance.request(
+      input: RequestInput(
+        endpoint: ApiEndPoint.instance.allParkingPlaces,
+        method: .GET,
+        queryParams: payload,
+      ),
+      responseBuilder: (data) {
+        return data;
+      },
+    );
+
+    _isLoading = false;
   }
 }

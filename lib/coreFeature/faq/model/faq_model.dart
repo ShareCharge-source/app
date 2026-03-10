@@ -23,7 +23,7 @@ class FaqModel {
   }
 
   /// Create from a JSON string
-  factory FaqModel.fromJson(String source) => FaqModel.fromMap(json.decode(source));
+  factory FaqModel.fromJson(Map<String, dynamic> source) => FaqModel.fromMap(source);
 
   /// Convert to JSON string
   String toJson() => json.encode(toMap());

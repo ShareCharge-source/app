@@ -9,8 +9,17 @@ import 'package:mygarage/features/custom_google_map/cubit/map_cubit/map_state.da
 import 'package:mygarage/features/custom_google_map/widgets/map_search_bar.dart';
 
 class CustomGoogleMap extends StatelessWidget {
-  const CustomGoogleMap({required this.widgets, super.key});
+  const CustomGoogleMap({
+    required this.widgets,
+    super.key,
+    this.headerAction,
+    this.liteMode = true,
+    this.enableReagionObserver = false,
+  });
   final List<Widget> Function(BuildContext context, MapState state) widgets;
+  final Widget? headerAction;
+  final bool liteMode;
+  final bool enableReagionObserver;
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<MapCubit, MapState>(
@@ -19,10 +28,11 @@ class CustomGoogleMap extends StatelessWidget {
         return Stack(
           children: [
             GoogleMap(
-              liteModeEnabled: true,
+              liteModeEnabled: liteMode,
               onTap: (coordinate) {
                 cubit.setPoint(coordinate: coordinate);
               },
+              onCameraIdle: enableReagionObserver ? cubit.onCameraIdle : null,
               initialCameraPosition: CameraPosition(target: state.starting.coordinate, zoom: 20.0),
               markers: state.markers,
               polylines: state.mapRoute,
@@ -53,6 +63,7 @@ class CustomGoogleMap extends StatelessWidget {
   Widget _header(MapCubit cubit, MapState state) => Padding(
     padding: const EdgeInsets.all(8.0),
     child: MapSearchBar(
+      action: headerAction,
       icon: GestureDetector(
         onTap: () {
           cubit.setPointType(PointType.starting).then((_) {
@@ -60,8 +71,8 @@ class CustomGoogleMap extends StatelessWidget {
           });
         },
         child: Icon(
-          Icons.gps_fixed_outlined,
-          color: state.lastPikedPointType == PointType.starting ? AppColor.primary : Colors.black45,
+          Icons.place,
+          color: state.lastPikedPointType == PointType.starting ? Colors.cyan : Colors.black45,
         ),
       ),
       initalAddress: state.starting.address,
