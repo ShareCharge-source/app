@@ -3,75 +3,64 @@
  * @Date: 2026-02-07 16:29:21
  * @Email: km.muzahid@gmail.com
  */
+import 'package:core_kit/core_kit.dart';
 import 'package:flutter/material.dart';
-import 'package:mygarage/constant/app_string.dart';
+import 'package:mygarage/config/color/app_color.dart';
+import 'package:mygarage/features/ev_owner/booking_info/model/user_booking_model.dart';
 
 class BookingInfoCard extends StatelessWidget {
-  final String location;
-  final String timeRange;
-  final String feature; // e.g., "AC"
-  final double price;
-  final String userName;
+  const BookingInfoCard({super.key, required this.booking, required this.index});
 
-  const BookingInfoCard({
-    super.key,
-    required this.location,
-    required this.timeRange,
-    required this.feature,
-    required this.price,
-    required this.userName,
-  });
+  final UserBookingModel booking;
+  final int index;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: const Color(0xFFF2F9F6), // Light mint background
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
+    return Theme(
+      data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+        child: Card(
+          color: AppColor.faqColor,
+          elevation: .5,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+          child: ExpansionTile(
+            initiallyExpanded: index == 0,
+            title: CommonText(
+              text: booking.parkingPlace?.name ?? '',
+              textAlign: TextAlign.left,
+              maxLines: 4,
+              style: const TextStyle(fontSize: 16, color: Colors.black),
+            ),
+            childrenPadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
+            expandedCrossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                AppString.spot_booked,
-                style: const TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.black87,
-                ),
+              Divider(height: 1, color: Colors.grey[300]),
+              const SizedBox(height: 12),
+              _buildInfoRow(Icons.person, booking.parkingPlaceOwner?.fullName ?? ''),
+              _buildInfoRow(
+                Icons.location_on_outlined,
+                booking.parkingPlace?.locationAddress ?? '',
               ),
-              const Spacer(),
-              const Icon(Icons.bolt, color: Color(0xFF4FC3F7), size: 24),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  feature,
-                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w400),
-                ),
+              _buildInfoRow(
+                Icons.access_time,
+                '${booking.startTime?.time} - ${booking.endTime?.time}',
               ),
+ 
+
+              _buildInfoRow(Icons.payments_outlined, '€ ${booking.amount?.toStringAsFixed(2)}'),
+              // _buildInfoRow(Icons.person_outline, booking.parkingPlace?.ownerName ??''),
+              const SizedBox(height: 4),
             ],
           ),
-
-          const Divider(height: 30, color: Colors.black12),
-
-          // Data Rows
-          _buildInfoRow(Icons.location_on_outlined, location),
-          _buildInfoRow(Icons.access_time, timeRange),
-
-          _buildInfoRow(Icons.payments_outlined, '€ ${price.toStringAsFixed(2)}'),
-          _buildInfoRow(Icons.person_outline, userName),
-        ],
+        ),
       ),
     );
   }
 
   Widget _buildInfoRow(IconData icon, String text) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 10),
+      padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
         children: [
           Icon(icon, color: const Color(0xFF4FC3F7), size: 24),

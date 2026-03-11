@@ -48,11 +48,10 @@ class EvBookingInfoScreen extends StatelessWidget {
                     firstDay: DateTime(2025, 1, 1),
                     lastDay: DateTime(2100, 12, 31),
 
-                    selectedDayPredicate: (day) {
-                      if (day.isBefore(DateTime.now())) return false;
+                    selectedDayPredicate: (day) { 
                       return isSameDay(state.selectedDate, day);
                     },
-                    onDaySelected: (selectedDay, focusedDay) {
+                    onDaySelected: (selectedDay, focusedDay) { 
                       cubit.selectDate(selectedDay);
                     },
 
@@ -86,7 +85,7 @@ class EvBookingInfoScreen extends StatelessWidget {
                       ),
                       holidayTextStyle: const TextStyle(color: Colors.white),
                       todayDecoration: BoxDecoration(
-                        color: Colors.green,
+                        color: Colors.cyan,
                         shape: BoxShape.rectangle,
                         border: Border.all(color: Colors.blue),
                         borderRadius: const BorderRadius.all(Radius.circular(8)),
@@ -111,14 +110,14 @@ class EvBookingInfoScreen extends StatelessWidget {
                     ),
                   ),
                   20.height,
-
-                  const BookingInfoCard(
-                    location: 'Xyz, USA',
-                    timeRange: '10 AM - 12 PM',
-                    feature: 'AC',
-                    price: 100,
-                    userName: 'Dr. Vencent',
-                  ),
+                  
+                  ListView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: state.bookings.length,
+                    itemBuilder: (_, index) =>
+                        BookingInfoCard(booking: state.bookings[index], index: index),
+                  )
                 ],
               ),
             ),

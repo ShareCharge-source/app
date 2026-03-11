@@ -46,4 +46,6 @@ class ApiEndPoint {
   final String faq = '$_baseUrl/faq';
   final String allParkingPlaces = '$_baseUrl/parking-place';
   final String booking = '$_baseUrl/booking-parking-place/create';
+  final String userByBookingDate = '$_baseUrl/booking-parking-place/user-by-booking-date';
+  final String userBookings = '$_baseUrl/booking-parking-place/user';
 }
