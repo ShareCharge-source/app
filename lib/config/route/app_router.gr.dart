@@ -31,6 +31,8 @@ import 'package:mygarage/coreFeature/profile/screens/personal_information_screen
 import 'package:mygarage/coreFeature/splash/splash_screen.dart' as _i18;
 import 'package:mygarage/coreFeature/terms/privacy_policy_screen.dart' as _i13;
 import 'package:mygarage/coreFeature/terms/terms_of_use_screen.dart' as _i19;
+import 'package:mygarage/features/custom_google_map/model/map_saved_points_model.dart'
+    as _i23;
 import 'package:mygarage/features/custom_google_map/screen/custom_map_screen.dart'
     as _i5;
 import 'package:mygarage/features/ev_owner/booking/screens/schedule_booking_screen.dart'
@@ -388,18 +390,65 @@ class ResetPasswordRouteArgs {
 
 /// generated route for
 /// [_i15.ScheduleBookingScreen]
-class ScheduleBookingRoute extends _i20.PageRouteInfo<void> {
-  const ScheduleBookingRoute({List<_i20.PageRouteInfo>? children})
-    : super(ScheduleBookingRoute.name, initialChildren: children);
+class ScheduleBookingRoute
+    extends _i20.PageRouteInfo<ScheduleBookingRouteArgs> {
+  ScheduleBookingRoute({
+    _i22.Key? key,
+    required _i23.MapSavedPointModel data,
+    required num distance,
+    List<_i20.PageRouteInfo>? children,
+  }) : super(
+         ScheduleBookingRoute.name,
+         args: ScheduleBookingRouteArgs(
+           key: key,
+           data: data,
+           distance: distance,
+         ),
+         initialChildren: children,
+       );
 
   static const String name = 'ScheduleBookingRoute';
 
   static _i20.PageInfo page = _i20.PageInfo(
     name,
     builder: (data) {
-      return const _i15.ScheduleBookingScreen();
+      final args = data.argsAs<ScheduleBookingRouteArgs>();
+      return _i15.ScheduleBookingScreen(
+        key: args.key,
+        data: args.data,
+        distance: args.distance,
+      );
     },
   );
+}
+
+class ScheduleBookingRouteArgs {
+  const ScheduleBookingRouteArgs({
+    this.key,
+    required this.data,
+    required this.distance,
+  });
+
+  final _i22.Key? key;
+
+  final _i23.MapSavedPointModel data;
+
+  final num distance;
+
+  @override
+  String toString() {
+    return 'ScheduleBookingRouteArgs{key: $key, data: $data, distance: $distance}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! ScheduleBookingRouteArgs) return false;
+    return key == other.key && data == other.data && distance == other.distance;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ data.hashCode ^ distance.hashCode;
 }
 
 /// generated route for

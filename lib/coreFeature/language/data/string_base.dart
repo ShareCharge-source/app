@@ -168,4 +168,6 @@ abstract class AppStringBase {
 
   final String booking_request_has_been_accepted = 'Booking request has been accepted';
   final String booking_request_is_declined = 'Booking request is declined';
+
+  final String makesure_gps_is_enabled = 'Please enable GPS to continue.';
 }

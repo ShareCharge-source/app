@@ -1,10 +1,26 @@
 import 'package:core_kit/core_kit.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:mygarage/constant/app_string.dart';
+import 'package:mygarage/features/custom_google_map/model/map_saved_points_model.dart';
+import 'package:mygarage/features/ev_owner/booking/cubit/ev_booking_cubit.dart';
+import 'package:mygarage/features/ev_owner/booking/cubit/ev_booking_state.dart';
+import 'package:mygarage/features/ev_owner/booking/model/time_item.dart';
 
 class ParkingBookingForm extends StatelessWidget {
-  const ParkingBookingForm({super.key, this.isScheduleBooking = false});
+  const ParkingBookingForm({
+    super.key,
+    this.isScheduleBooking = false,
+    required this.data,
+    required this.distance,
+    required this.evBookingCubit,
+    required this.evBookingState,
+  });
   final bool isScheduleBooking;
+  final MapSavedPointModel data;
+  final num distance;
+  final EvBookingState evBookingState;
+  final EvBookingCubit evBookingCubit;
 
   @override
   Widget build(BuildContext context) {
@@ -37,20 +53,18 @@ class ParkingBookingForm extends StatelessWidget {
 
         const SizedBox(height: 20),
 
-        SizedBox(
-          width: double.infinity,
-          height: 50,
-          child: ElevatedButton(
-            onPressed: () {},
-            style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF166534),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-            ),
-            child: Text(
-              AppString.book_now,
-              style: const TextStyle(color: Colors.white, fontSize: 16),
-            ),
-          ),
+        CommonButton(
+          buttonWidth: double.infinity,
+          onTap: () {
+            evBookingCubit.bookNow(
+              model: data,
+              onSuccess: () {
+                Navigator.of(context).maybePop();
+              },
+            );
+          },
+
+          titleText: AppString.book_now,
         ),
       ],
     );
@@ -75,45 +89,11 @@ class ParkingBookingForm extends StatelessWidget {
   }
 
   Widget _buildDateCard() {
-    return _cardWrapper(
-      AppString.date,
-      Row(
-        children: [
-          Expanded(
-            child: _InputBox(
-              hint: AppString.date,
-              items: List.generate(30, (index) => "${index + 1}"),
-              onChanged: (value) {},
-            ),
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: _InputBox(
-              hint: AppString.month,
-              items: const [
-                'Jan',
-                'Feb',
-                'Mar',
-                'Apr',
-                'May',
-                'Jun',
-                'Jul',
-                'Aug',
-                'Sep',
-                'Oct',
-                'Nov',
-                'Dec',
-              ],
-              onChanged: (value) {},
-            ),
-          ),
-        ],
-      ),
-    );
+    return _cardWrapper(AppString.date, _buildText(DateTime.now().date));
   }
 
   Widget _buildPriceCard() {
-    return _cardWrapper(AppString.price, _buildText("€20"));
+    return _cardWrapper(AppString.price, _buildText("€${data.price}"));
   }
 
   Container _buildText(String text) {
@@ -126,11 +106,20 @@ class ParkingBookingForm extends StatelessWidget {
   }
 
   Widget _buildChargerType() {
-    return _cardWrapper(AppString.charger_type, _buildText("AC"));
+    return _cardWrapper(AppString.charger_type, _buildText(data.chargerType?.toUpperCase() ?? ''));
   }
 
   Widget _buildDistance() {
-    return _cardWrapper(AppString.distance, _buildText("12 km"));
+    return _cardWrapper(AppString.distance, _buildText(formatDistance()));
+  }
+
+  String formatDistance() {
+    if (distance < 1000) {
+      return '${distance.toInt()} m';
+    } else {
+      final km = distance / 1000;
+      return '${km.toStringAsFixed(1)} km';
+    }
   }
 
   Widget _buildTimeSection() {
@@ -138,6 +127,7 @@ class ParkingBookingForm extends StatelessWidget {
       "Time",
       Row(
         children: [
+          //start time
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -146,38 +136,16 @@ class ParkingBookingForm extends StatelessWidget {
                 const SizedBox(height: 6),
                 _InputBox(
                   hint: AppString.from,
-                  items: const [
-                    'Now',
-                    '02 AM',
-                    '03 AM',
-                    '04 AM',
-                    '05 AM',
-                    '06 AM',
-                    '07 AM',
-                    '08 AM',
-                    '09 AM',
-                    '10 AM',
-                    '11 AM',
-                    '12 PM',
-                    '01 PM',
-                    '02 PM',
-                    '03 PM',
-                    '04 PM',
-                    '05 PM',
-                    '06 PM',
-                    '07 PM',
-                    '08 PM',
-                    '09 PM',
-                    '10 PM',
-                    '11 PM',
-                    '12 AM',
-                  ],
-                  onChanged: (value) {},
+                  items: generateFutureHours(),
+                  onChanged: (value) {
+                    evBookingCubit.onStartTimeChange(value);
+                  },
                 ),
               ],
             ),
           ),
           const SizedBox(width: 12),
+          //end time
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -186,33 +154,13 @@ class ParkingBookingForm extends StatelessWidget {
                 const SizedBox(height: 6),
                 _InputBox(
                   hint: AppString.to,
-                  items: const [
-                    '01 AM',
-                    '02 AM',
-                    '03 AM',
-                    '04 AM',
-                    '05 AM',
-                    '06 AM',
-                    '07 AM',
-                    '08 AM',
-                    '09 AM',
-                    '10 AM',
-                    '11 AM',
-                    '12 PM',
-                    '01 PM',
-                    '02 PM',
-                    '03 PM',
-                    '04 PM',
-                    '05 PM',
-                    '06 PM',
-                    '07 PM',
-                    '08 PM',
-                    '09 PM',
-                    '10 PM',
-                    '11 PM',
-                    '12 AM',
-                  ],
-                  onChanged: (value) {},
+                  items: getNextAvailableHours(
+                    DateTime.now(),
+                    fromTime: DateTime.now().add(const Duration(hours: 5)),
+                  ),
+                  onChanged: (value) {
+                    evBookingCubit.onEndTimeChange(value);
+                  },
                 ),
               ],
             ),
@@ -221,28 +169,53 @@ class ParkingBookingForm extends StatelessWidget {
       ),
     );
   }
+
+  List<TimeItem> generateFutureHours({DateTime? fromTime}) {
+    final now = fromTime ?? DateTime.now();
+    final hours = <TimeItem>[];
+
+    hours.add(TimeItem('Now', now));
+
+    for (var hour = now.hour + 1; hour <= 24; hour++) {
+      final nextHour = DateTime(now.year, now.month, now.day, hour);
+      final formatted = DateFormat('hh a').format(nextHour);
+      hours.add(TimeItem(formatted, nextHour));
+    }
+
+    return hours;
+  }
+
+  List<TimeItem> getNextAvailableHours(DateTime selectedTime, {DateTime? fromTime}) {
+    final startTime = fromTime ?? DateTime.now();
+    final allHours = generateFutureHours(fromTime: startTime);
+    allHours.removeAt(0);
+
+    final nextHours = allHours.where((entry) => entry.dateTime.isAfter(selectedTime));
+
+    return nextHours.toList();
+  }
 }
 
 class _InputBox extends StatelessWidget {
   final String hint;
-  final List<String> items;
-  final void Function(String) onChanged;
+  final List<TimeItem> items;
+  final void Function(DateTime) onChanged;
 
   const _InputBox({required this.hint, required this.items, required this.onChanged});
 
   @override
   Widget build(BuildContext context) {
-    return CommonDropDown(
+    return CommonDropDown<TimeItem>(
       hint: hint,
       items: items,
       onChanged: (value) {
         if (value != null) {
-          onChanged(value);
+          onChanged(value.dateTime);
         }
       },
       backgroundColor: Colors.white,
       textStyle: const TextStyle(color: Colors.black),
-      nameBuilder: (value) => value,
+      nameBuilder: (value) => value.label,
     );
   }
 }

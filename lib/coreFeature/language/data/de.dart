@@ -313,4 +313,7 @@ class De extends AppStringBase {
 
   @override
   final String booking_request_is_declined = 'Boekingaanvraag is afgewezen';
+ 
+  @override
+  final String makesure_gps_is_enabled = 'Bitte aktivieren Sie das GPS, um fortzufahren.';
 }

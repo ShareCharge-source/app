@@ -5,7 +5,7 @@ import 'package:widget_to_marker/widget_to_marker.dart';
 
 class MarkerCreationUseCase {
   Future<Marker> createStartMarker(LatLng coordinate) async {
-    print(coordinate.toJson());
+    
     return Marker(
       markerId: const MarkerId('starting'),
       position: coordinate,

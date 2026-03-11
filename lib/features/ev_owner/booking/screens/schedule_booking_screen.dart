@@ -11,13 +11,17 @@ import 'package:mygarage/config/bloc/cubit_scope.dart';
 import 'package:mygarage/config/color/app_color.dart';
 import 'package:mygarage/constant/app_string.dart';
 import 'package:mygarage/constant/constants.dart';
+import 'package:mygarage/features/custom_google_map/model/map_saved_points_model.dart';
 import 'package:mygarage/features/ev_owner/booking/cubit/ev_booking_cubit.dart';
 import 'package:mygarage/features/ev_owner/booking/widgets/parking_booking_form.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 @RoutePage()
 class ScheduleBookingScreen extends StatelessWidget {
-  const ScheduleBookingScreen({super.key});
+  const ScheduleBookingScreen({super.key, required this.data, required this.distance});
+  final MapSavedPointModel data;
+  final num distance;
+
 
   @override
   Widget build(BuildContext context) {
@@ -46,7 +50,7 @@ class ScheduleBookingScreen extends StatelessWidget {
                       return isSameDay(state.selectedDate, day);
                     },
                     onDaySelected: (selectedDay, focusedDay) {
-                      cubit.selectDate(selectedDay);
+                      cubit.onBookingDateChanged(selectedDay);
                     },
                     headerStyle: const HeaderStyle(formatButtonVisible: false, titleCentered: true),
                     calendarStyle: CalendarStyle(
@@ -74,7 +78,13 @@ class ScheduleBookingScreen extends StatelessWidget {
                     ),
                   ),
                   20.height,
-                  const ParkingBookingForm(isScheduleBooking: true),
+                  ParkingBookingForm(
+                    isScheduleBooking: true,
+                    data: data,
+                    distance: distance,
+                    evBookingCubit: cubit,
+                    evBookingState: state,
+                  ),
                 ],
               ),
             ),

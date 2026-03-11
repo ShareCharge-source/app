@@ -68,4 +68,17 @@ class MapRenderingUseCase {
 
     emitMarkers({startMarker, endMarker, middleMarker});
   }
+
+  Future<Marker> addWidgetMarkers(
+    LatLng postition,
+    Future<BitmapDescriptor> createCustomMarker,
+  ) async {
+    final middleMarker = Marker(
+      markerId: const MarkerId('middle'),
+      position: postition,
+      icon: await createCustomMarker,
+    );
+
+    return middleMarker;
+  }
 }

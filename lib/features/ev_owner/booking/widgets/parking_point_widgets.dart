@@ -3,77 +3,53 @@
  * @Date: 2026-02-05 15:43:06
  * @Email: km.muzahid@gmail.com
  */
-import 'package:core_kit/core_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:mygarage/config/color/app_color.dart';
 import 'package:mygarage/constant/enums.dart';
-import 'package:mygarage/features/ev_owner/booking/widgets/parking_booking_widget.dart';
 
 class ParkingPointWidgets extends StatelessWidget {
-  const ParkingPointWidgets({
+const ParkingPointWidgets({
     super.key,
     required this.isAvailable,
     required this.evType,
     required this.cost,
   });
-  final bool isAvailable;
+
+final bool isAvailable;
   final ChargerType evType;
   final double cost;
 
-  @override
+@override
   Widget build(BuildContext context) {
-    if (!isAvailable) {
-      return _buildIcon();
-    }
-    return GestureDetector(
-      onTap: () {
-        showModalBottomSheet(
-          context: context,
-          isScrollControlled: true,
-          useRootNavigator: true,
-          isDismissible: true,
-          useSafeArea: true,
-          enableDrag: true,
-          shape: const RoundedRectangleBorder(
-            borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(20),
-              topRight: Radius.circular(20),
-            ),
-          ),
-          builder: (_) => const ParkingBookingBottomSheet(),
-        );
-      },
-      child: Column(
-        children: [
-          Container(
+return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+if (isAvailable)
+Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(25)),
-            child: CommonText(
-              text: '${evType.name} \$$cost',
-              fontSize: 14,
-              fontWeight: FontWeight.bold,
-              textColor: AppColor.primary,
+decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(25)),
+            child: Text(
+              '${evType.name} \$$cost',
+
+              style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: AppColor.primary),
             ),
           ),
-          _buildIcon(),
-        ],
-      ),
-    );
+        _buildIcon(),
+      ],
+);
   }
 
-  Widget _buildIcon() {
+Widget _buildIcon() {
     return Container(
       decoration: BoxDecoration(
-        color: isAvailable ? AppColor.primary : Colors.red,
+color: isAvailable ? AppColor.primary : Colors.red,
         shape: BoxShape.circle,
-        border: Border.all(color: Colors.white, width: 4),
+        border: Border.all(color: Colors.white, width: 2),
       ),
-      padding: const EdgeInsets.all(4),
-      child: const CommonText(
-        text: 'P',
-        fontSize: 18,
-        fontWeight: FontWeight.bold,
-        textColor: Colors.white,
+padding: const EdgeInsets.all(6),
+      child: const Text(
+        'P',
+        style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
       ),
     );
   }

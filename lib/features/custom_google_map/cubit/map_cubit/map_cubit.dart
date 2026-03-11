@@ -1,16 +1,25 @@
 import 'package:core_kit/core_kit.dart';
 import 'package:core_kit/network/request_input.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_polyline_points/flutter_polyline_points.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:mygarage/config/api/api_end_point.dart';
 import 'package:mygarage/config/bloc/safe_cubit.dart';
+import 'package:mygarage/config/route/app_router.dart';
+import 'package:mygarage/constant/app_string.dart';
+import 'package:mygarage/constant/enums.dart';
 import 'package:mygarage/features/custom_google_map/cubit/map_cubit/map_state.dart';
 import 'package:mygarage/features/custom_google_map/cubit/use_case/location_initialize_use_case.dart';
 import 'package:mygarage/features/custom_google_map/cubit/use_case/map_rendering_use_case.dart';
 import 'package:mygarage/features/custom_google_map/cubit/use_case/marker_creation_use_case.dart';
 import 'package:mygarage/features/custom_google_map/cubit/use_case/place_details_use_case.dart';
 import 'package:mygarage/features/custom_google_map/cubit/use_case/polyline_use_case.dart';
+import 'package:mygarage/features/custom_google_map/model/map_saved_points_model.dart';
 import 'package:mygarage/features/custom_google_map/model/place_details.dart';
+import 'package:mygarage/features/ev_owner/booking/widgets/parking_booking_widget.dart';
+import 'package:mygarage/features/ev_owner/booking/widgets/parking_point_widgets.dart';
+import 'package:widget_to_marker/widget_to_marker.dart';
 
 class MapCubit extends SafeCubit<MapState> {
   MapCubit()
@@ -54,6 +63,8 @@ class MapCubit extends SafeCubit<MapState> {
 
     await setCurrentPosition();
     emit(state.copyWith(initializing: false, isLoading: false));
+    //app logic
+    onCameraIdle();
   }
 
   Future<void> setCurrentPosition() async {
@@ -188,33 +199,121 @@ class MapCubit extends SafeCubit<MapState> {
 
   //app based
   bool _isLoading = false;
-  Future<void> onCameraIdle() async {
-    if (_isLoading) return;
+  bool _ignoreCameraIdle = false;
+Future<void> onCameraIdle() async {
+    if (_isLoading || state.initializing || _ignoreCameraIdle) return;
     _isLoading = true;
-    final bounds = await mapController.getVisibleRegion();
 
-    final topLat = bounds.northeast.latitude;
-    final rightLng = bounds.northeast.longitude;
-    final bottomLat = bounds.southwest.latitude;
-    final leftLng = bounds.southwest.longitude;
-
+    try {
+      final bounds = await mapController.getVisibleRegion();
     final payload = {
-      "topLat": topLat,
-      "bottomLat": bottomLat,
-      "leftLng": leftLng,
-      "rightLng": rightLng,
+        "topLat": bounds.northeast.latitude,
+        "bottomLat": bounds.southwest.latitude,
+        "leftLng": bounds.southwest.longitude,
+        "rightLng": bounds.northeast.longitude,
     };
+
     final result = await DioService.instance.request(
       input: RequestInput(
         endpoint: ApiEndPoint.instance.allParkingPlaces,
         method: .GET,
         queryParams: payload,
       ),
-      responseBuilder: (data) {
-        return data;
-      },
-    );
+        responseBuilder: (data) =>
+            List<MapSavedPointModel>.from(data.map((x) => MapSavedPointModel.fromJson(x))),
+      );
 
+      if (result.isSuccess && result.data != null) {
+        final dataList = result.data as List<MapSavedPointModel>;
+
+        // Function to build marker for a parking point
+        Future<Marker> buildMarker(MapSavedPointModel data) async {
+          final bitmap = await ParkingPointWidgets(
+            cost: data.price ?? 0,
+            isAvailable: true,
+            evType: ChargerType.values.firstWhere(
+              (d) => d.name.toLowerCase() == data.chargerType?.toString().toLowerCase(),
+              orElse: () => ChargerType.AC,
+            ),
+          ).toBitmapDescriptor();
+
+          final position = LatLng(data.latitude!, data.longitude!);
+
+          return Marker(
+            markerId: MarkerId(data.id.toString()),
+            position: position,
+            icon: bitmap,
+            onTap: () async {
+              _ignoreCameraIdle = true;
+              emit(state.copyWith(isLoading: true));
+
+              final currentLocation = await locationInitUseCase.getCurrentPositionFast();
+              if (currentLocation == null) {
+                showSnackBar(AppString.makesure_gps_is_enabled, type: SnackBarType.warning);
+                emit(state.copyWith(isLoading: false));
+                _ignoreCameraIdle = false;
+                return;
+              }
+
+              final route = await polylineUseCase.getRouteBetweenPoints(
+                LatLng(currentLocation.latitude, position.longitude),
+                position,
+                TravelMode.driving,
+              );
+
+              if (route.routes.isEmpty) {
+                emit(state.copyWith(isLoading: false));
+                _ignoreCameraIdle = false;
+                return;
+              }
+
+              final distance = polylineUseCase.calculateDistance(route.routes.first);
+
+              emit(state.copyWith(isLoading: false));
+              showModalBottomSheet(
+                context: appRouter.navigatorKey.currentState!.context,
+                isScrollControlled: true,
+                shape: const RoundedRectangleBorder(
+                  borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+                ),
+                builder: (_) => ParkingBookingBottomSheet(data: data, distance: distance),
+              ).whenComplete(() {
+                Future.delayed(const Duration(milliseconds: 1000), () {
+                  _ignoreCameraIdle = false;
+                });
+              });
+            },
+          );
+        }
+
+        // Build all parking markers in parallel
+        final markerFutures = dataList.map(buildMarker).toList();
+
+        // Also fetch current location in parallel
+        final results = await Future.wait([
+          Future.wait(markerFutures),
+          locationInitUseCase.getCurrentPositionFast(),
+        ]);
+
+        final markers = results[0] as List<Marker>;
+        final location = results[1] as Position?;
+
+        // Add GPS marker if available
+        if (location != null) {
+          final gpsMarker = Marker(
+            markerId: const MarkerId('gps'),
+            position: LatLng(location.latitude, location.longitude),
+            icon: await const Icon(Icons.my_location, color: Colors.blue).toBitmapDescriptor(),
+          );
+          markers.add(gpsMarker);
+        }
+
+        emit(state.copyWith(markers: markers.toSet()));
+      }
+    } catch (e, st) {
+      debugPrint('Error in onCameraIdle: $e\n$st');
+    } finally {
     _isLoading = false;
   }
+}
 }
