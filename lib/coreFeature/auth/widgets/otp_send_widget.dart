@@ -31,51 +31,49 @@ class _OtpSendState extends State<OtpSend> {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Form(
-        key: formKey,
-        child: Column(
-          children: [
-            // Padding(
-            //   padding: const EdgeInsets.symmetric(horizontal: 10),
-            //   child: CommonPhoneNumberTextFiled(controller: controller, countryChange: (value) {}),
-            // ),
-            // 12.height,
-            10.height,
-            Align(
-              alignment: Alignment.centerLeft,
-              child: CommonText(text: AppString.email, fontSize: 14),
-            ),
-            12.height,
-            CommonTextField(
-              controller: controller,
-              isReadOnly: widget.isSignUp,
-              hintText: AppString.email,
-              validationType: ValidationType.validateEmail,
-              prefixIcon: const Icon(Icons.email_outlined),
-              onSaved: (value, controller) {},
-            ),
-            40.height,
-            CubitScopeValue(
-              cubit: widget.cubit,
-              builder: (context, cubit, state) {
-                return CommonButton(
-                  titleText: AppString.send_otp,
-                  isLoading: state.isLoading, 
-                  buttonWidth: double.infinity,
-                  titleSize: 12,
-                  titleWeight: FontWeight.w500,
-                  onTap: () {
-                    if (formKey.currentState?.validate() == true) {
-                      //forget password
-                      cubit.sendOtp(controller.text);
-                    }
-                  },
-                );
-              }
-            ),
-          ],
-        ),
+    return Form(
+      key: formKey,
+      child: Column(
+        children: [
+          // Padding(
+          //   padding: const EdgeInsets.symmetric(horizontal: 10),
+          //   child: CommonPhoneNumberTextFiled(controller: controller, countryChange: (value) {}),
+          // ),
+          // 12.height,
+          10.height,
+          Align(
+            alignment: Alignment.centerLeft,
+            child: CommonText(text: AppString.email, fontSize: 14),
+          ),
+          12.height,
+          CommonTextField(
+            controller: controller,
+            isReadOnly: widget.isSignUp,
+            hintText: AppString.email,
+            validationType: ValidationType.validateEmail,
+            prefixIcon: const Icon(Icons.email_outlined),
+            onSaved: (value, controller) {},
+          ),
+          40.height,
+          CubitScopeValue(
+            cubit: widget.cubit,
+            builder: (context, cubit, state) {
+              return CommonButton(
+                titleText: AppString.send_otp,
+                isLoading: state.isLoading,
+                buttonWidth: double.infinity,
+                titleSize: 12,
+                titleWeight: FontWeight.w500,
+                onTap: () {
+                  if (formKey.currentState?.validate() == true) {
+                    //forget password
+                    cubit.sendOtp(controller.text);
+                  }
+                },
+              );
+            },
+          ),
+        ],
       ),
     );
   }

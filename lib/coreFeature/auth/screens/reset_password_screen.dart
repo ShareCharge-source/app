@@ -25,6 +25,7 @@ class ResetPasswordScreen extends StatelessWidget {
   Widget build(BuildContext context) {
   
     return Scaffold(
+      
       appBar: AppBarGradientExpanded(),
       body: FormBuilder(
         entity: ForgetPassEntity()

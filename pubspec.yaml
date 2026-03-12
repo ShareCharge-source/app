@@ -12,13 +12,13 @@ dependencies:
   flutter_localizations:
     sdk: flutter
 
-  # core_kit:
-  #   git:
-  #     url: https://github.com/kmmuzahid/flutter_core_kit.git
-  #     ref: 1.0.39 
-      # ref: 1.0.23 
   core_kit:
-    path: C:\Users\KmMuzahid\Documents\others\core_kit
+    git:
+      url: https://github.com/kmmuzahid/flutter_core_kit.git
+      ref: 1.0.46
+      # ref: 1.0.23 
+  # core_kit:
+  #   path: C:\Users\KmMuzahid\Documents\others\core_kit
 
   cupertino_icons: 
   auto_route: 

@@ -236,9 +236,11 @@ packages:
   core_kit:
     dependency: "direct main"
     description:
-      path: "C:\\Users\\KmMuzahid\\Documents\\others\\core_kit"
-      relative: false
-    source: path
+      path: "."
+      ref: "1.0.46"
+      resolved-ref: "6eeb7443f4fc3541e929859f4d7bda1ff32c5691"
+      url: "https://github.com/kmmuzahid/flutter_core_kit.git"
+    source: git
     version: "0.0.1"
   cross_file:
     dependency: transitive
