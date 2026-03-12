@@ -270,8 +270,8 @@ class SpaceScreen extends StatelessWidget {
                   color: const Color(0xFFE1F5FE),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: Text(
-                  price,
+                child: CommonText(
+                  text: price,
                   style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.black87),
                 ),
               ),

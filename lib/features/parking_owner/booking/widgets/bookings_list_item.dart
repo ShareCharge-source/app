@@ -52,24 +52,25 @@ class BookingsListItem extends StatelessWidget {
                       children: [
                         const Icon(Icons.ev_station, size: 14, color: Colors.grey),
                         const SizedBox(width: 4),
-                        CommonText(
-                          text:
-                              "${AppString.charger_type}: ${booking.parkingPlaceId?.chargerType?.toUpperCase()}",
-                          style: const TextStyle(color: Colors.grey, fontSize: 12),
-                        ),
-                        const Spacer(),
+                        Expanded(
+                          child: CommonText(
+                            text:
+                                "${AppString.charger_type}: ${booking.parkingPlaceId?.chargerType?.toUpperCase()}",
+                            style: const TextStyle(color: Colors.grey, fontSize: 12),
+                          ),
+                        ), 
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                           decoration: BoxDecoration(
                             color: const Color(0xFFE1F5FE),
                             borderRadius: BorderRadius.circular(8),
                           ),
-                          child: Text(
-                            "€${booking.amount}",
-                            style: const TextStyle(
+                          child: CommonText(
+                            text: "€${booking.amount}",
+                            fontSize: 14,
                               fontWeight: FontWeight.bold,
-                              color: Colors.black87,
-                            ),
+                            textColor: Colors.black87,
+                             
                           ),
                         ),
                       ],

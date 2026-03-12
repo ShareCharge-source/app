@@ -12,12 +12,14 @@ class EvBookingInfoState extends Equatable {
   final bool isAvailableDateLoading;
   final bool isBookingsLoading;
   final List<UserBookingModel> bookings;
+  final bool isPaymentLoading;
   const EvBookingInfoState({
     required this.bookedSlots,
     required this.selectedDate,
     this.isAvailableDateLoading = false,
     this.isBookingsLoading = false,
     this.bookings = const [],
+    this.isPaymentLoading = false,
   });
 
   EvBookingInfoState copyWith({
@@ -26,6 +28,7 @@ class EvBookingInfoState extends Equatable {
     bool? isAvailableDateLoading,
     bool? isBookingsLoading,
     List<UserBookingModel>? bookings,
+    bool? isPaymentLoading,
   }) {
     return EvBookingInfoState(
       bookedSlots: bookedSlots ?? this.bookedSlots,
@@ -33,6 +36,7 @@ class EvBookingInfoState extends Equatable {
       isAvailableDateLoading: isAvailableDateLoading ?? this.isAvailableDateLoading,
       isBookingsLoading: isBookingsLoading ?? this.isBookingsLoading,
       bookings: bookings ?? this.bookings,
+      isPaymentLoading: isPaymentLoading ?? this.isPaymentLoading,
     );
   }
 
@@ -43,5 +47,6 @@ class EvBookingInfoState extends Equatable {
     isAvailableDateLoading,
     isBookingsLoading,
     bookings,
+    isPaymentLoading,
   ];
 }

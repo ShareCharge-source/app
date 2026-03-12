@@ -67,7 +67,7 @@ class NavigationScreen extends StatelessWidget {
     return MultiBlocProvider(
       providers: [BlocProvider(create: (context) => ParkingOverviewCubit())],
       child: CubitScopeValue(
-        cubit: context.read<NavigationCubit>(),
+        cubit: context.read<NavigationCubit>()..onInt(),
         builder: (context, cubit, state) {
           var title = '';
           Widget? titleWidget;

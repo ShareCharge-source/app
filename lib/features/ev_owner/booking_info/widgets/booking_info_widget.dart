@@ -6,12 +6,24 @@
 import 'package:core_kit/core_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:mygarage/config/color/app_color.dart';
+import 'package:mygarage/constant/app_string.dart';
+import 'package:mygarage/constant/enums.dart';
+import 'package:mygarage/features/ev_owner/booking_info/cubit/ev_booking_info_cubit.dart';
+import 'package:mygarage/features/ev_owner/booking_info/cubit/ev_booking_info_state.dart';
 import 'package:mygarage/features/ev_owner/booking_info/model/user_booking_model.dart';
 
 class BookingInfoCard extends StatelessWidget {
-  const BookingInfoCard({super.key, required this.booking, required this.index});
+  const BookingInfoCard({
+    super.key,
+    required this.booking,
+    required this.index,
+    required this.cubit,
+    required this.state,
+  });
 
   final UserBookingModel booking;
+  final EvBookingInfoCubit cubit;
+  final EvBookingInfoState state;
   final int index;
 
   @override
@@ -25,13 +37,27 @@ class BookingInfoCard extends StatelessWidget {
           elevation: .5,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
           child: ExpansionTile(
-            initiallyExpanded: index == 0,
-            title: CommonText(
-              text: booking.parkingPlace?.name ?? '',
-              textAlign: TextAlign.left,
-              maxLines: 4,
-              style: const TextStyle(fontSize: 16, color: Colors.black),
+            initiallyExpanded: true,
+            title: Row(
+              children: [
+                Expanded(
+                  child: CommonText(
+                    text: booking.parkingPlace?.name ?? '',
+                    textAlign: TextAlign.left,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    preventScaling: true,
+                    style: const TextStyle(fontSize: 16, color: Colors.black),
+                  ),
+                ),
+                const Icon(Icons.bolt, color: Colors.cyan, size: 18),
+                CommonText(
+                  text: booking.parkingPlace?.chargerType?.toUpperCase() ?? '',
+                  fontSize: 14,
+                ),
+              ],
             ),
+
             childrenPadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
             expandedCrossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -46,9 +72,14 @@ class BookingInfoCard extends StatelessWidget {
                 Icons.access_time,
                 '${booking.startTime?.time} - ${booking.endTime?.time}',
               ),
- 
 
-              _buildInfoRow(Icons.payments_outlined, '€ ${booking.amount?.toStringAsFixed(2)}'),
+              _buildInfoRow(
+                Icons.payments_outlined,
+                '€ ${booking.amount?.toStringAsFixed(2)}',
+                isLast: true,
+                bookingId: booking.id,
+              ),
+
               // _buildInfoRow(Icons.person_outline, booking.parkingPlace?.ownerName ??''),
               const SizedBox(height: 4),
             ],
@@ -58,7 +89,7 @@ class BookingInfoCard extends StatelessWidget {
     );
   }
 
-  Widget _buildInfoRow(IconData icon, String text) {
+  Widget _buildInfoRow(IconData icon, String text, {bool isLast = false, String? bookingId}) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
@@ -66,8 +97,32 @@ class BookingInfoCard extends StatelessWidget {
           Icon(icon, color: const Color(0xFF4FC3F7), size: 24),
           const SizedBox(width: 16),
           Expanded(
-            child: Text(text, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w400)),
+            child: Text(text, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w400)),
           ),
+          if (isLast) ...[
+            const Spacer(),
+            if (booking.status == 'accept' && booking.isPaid == false)
+              CommonButton(
+                titleText: AppString.pay_now,
+                isLoading: state.isPaymentLoading,
+                onTap: () {
+                  cubit.payBooking(bookingId ?? '', index);
+                },
+              ),
+            if (booking.status == 'pending' && booking.isPaid == false)
+              CommonText(
+                text: MyBookingSpaceStatus.PENDING.translate,
+                backgroundColor: Colors.amber.shade100,
+                left: 10,
+                right: 10,
+                borderRadious: 20,
+                style: const TextStyle(
+                  color: Colors.orangeAccent,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 14,
+                ),
+              ),
+          ],
         ],
       ),
     );

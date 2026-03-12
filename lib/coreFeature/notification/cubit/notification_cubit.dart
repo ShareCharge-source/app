@@ -4,6 +4,8 @@
  * @Email: km.muzahid@gmail.com
  */
 import 'package:core_kit/core_kit.dart';
+import 'package:core_kit/network/request_input.dart';
+import 'package:mygarage/config/api/api_end_point.dart';
 import 'package:mygarage/config/bloc/safe_cubit.dart';
 import 'package:mygarage/config/route/app_router.dart';
 import 'package:mygarage/config/route/app_router.gr.dart';
@@ -14,9 +16,11 @@ class NotificationCubit extends SafeCubit<NotificationState> {
   NotificationCubit() : super(const NotificationState());
 
   Future<void> init() async {
-    fetch();
-    getUnreadCount();
-   
+    fetch(); 
+  }
+
+  void reset() {
+    emit(const NotificationState());
   }
 
   Future<void> addNotification(NotificationModel notification) async {
@@ -28,31 +32,69 @@ class NotificationCubit extends SafeCubit<NotificationState> {
   }
 
   Future<void> getUnreadCount() async {
-    emit(state.copyWith(unreadCount: 0));
+    final result = await DioService.instance.request<int>(
+      input: RequestInput(
+        endpoint: ApiEndPoint.instance.notification,
+        method: .GET,
+        queryParams: {'page': 1, 'limit': 1},
+      ),
+      responseBuilder: (data) => data['unReadCount']?.toInt() ?? 0,
+    );
+    emit(state.copyWith(unreadCount: result.data ?? 0, notifications: []));
   }
 
   Future<void> fetch({bool isRefresh = false, int page = 1}) async {
-    emit(state.copyWith(isLoading: true));
-    await Future.delayed(const Duration(milliseconds: 500));
+    emit(state.copyWith(isLoading: true)); 
+
+    final result = await DioService.instance.request(
+      input: RequestInput(
+        endpoint: ApiEndPoint.instance.notification,
+        method: .GET,
+        queryParams: {'page': page, 'limit': 10},
+      ),
+      responseBuilder: (data) =>
+          List<dynamic>.from(data['result']).map((e) => NotificationModel.fromJson(e)).toList(),
+    );
 
     emit(
       state.copyWith(
         isLoading: false,
-        notifications: [
-          if (!isRefresh) ...state.notifications,
-          ...List.generate(
-            20,
-            (index) => NotificationModel(
-              title: 'Slots Booked!',
-              message: 'JAN 12 2026 10:00 AM -12:00 PM have been booked',
-              time: DateTime.now()
-                  .subtract(Duration(minutes: state.notifications.length * 10))
-                  .checkTime,
-              isUnread: index % 2 == 0,
-            ),
-          ),
-        ],
+        notifications: [...state.notifications, ...result.data ?? []],
       ),
     );
+  }
+
+  Future<void> markAsSingleRead(String id, int index) async {
+    emit(state.copyWith(isLoading: true));
+    final result = await DioService.instance.request(
+      input: RequestInput(
+        endpoint: ApiEndPoint.instance.notificationRead,
+        method: .PATCH,
+        pathParams: [id], 
+      ),
+      responseBuilder: (data) => data,
+    );
+    emit(state.copyWith(isLoading: false));
+    if (result.isSuccess) {
+      final newList = List<NotificationModel>.from(state.notifications);
+      final newModel = newList[index].copyWith(isRead: true);
+      newList[index] = newModel;
+      emit(state.copyWith(notifications: newList));
+    }
+  }
+
+  Future<void> markAsAllRead() async {
+    emit(state.copyWith(isLoading: true));
+    final result = await DioService.instance.request(
+      input: RequestInput(endpoint: ApiEndPoint.instance.notificationAllRead, method: .POST, 
+      ),
+      responseBuilder: (data) => data,
+    );
+    emit(state.copyWith(isLoading: false));
+    if (result.isSuccess) {
+      final newList = List<NotificationModel>.from(state.notifications);
+      final newModel = newList.map((e) => e.copyWith(isRead: true)).toList();
+      emit(state.copyWith(notifications: newModel));
+    }
   }
 }

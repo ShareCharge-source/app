@@ -49,6 +49,38 @@ class UserBookingModel {
 
   factory UserBookingModel.fromJson(Map<String, dynamic> json) => _$UserBookingModelFromJson(json);
   Map<String, dynamic> toJson() => _$UserBookingModelToJson(this);
+
+  UserBookingModel copyWith({
+    String? id,
+    String? userId,
+    ParkingPlaceOwner? parkingPlaceOwner,
+    ParkingPlaceId? parkingPlace,
+    DateTime? bookingDate,
+    DateTime? startTime,
+    int? amount,
+    DateTime? endTime,
+    String? status,
+    bool? isPaid,
+    bool? isDeleted,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) {
+    return UserBookingModel(
+      id: id ?? this.id,
+      userId: userId ?? this.userId,
+      parkingPlaceOwner: parkingPlaceOwner ?? this.parkingPlaceOwner,
+      parkingPlace: parkingPlace ?? this.parkingPlace,
+      bookingDate: bookingDate ?? this.bookingDate,
+      startTime: startTime ?? this.startTime,
+      amount: amount ?? this.amount,
+      endTime: endTime ?? this.endTime,
+      status: status ?? this.status,
+      isPaid: isPaid ?? this.isPaid,
+      isDeleted: isDeleted ?? this.isDeleted,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
 }
 
 @JsonSerializable()

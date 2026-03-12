@@ -169,7 +169,9 @@ class MapCubit extends SafeCubit<MapState> {
         await getPolylinePoints(coordinate, state.destination!.coordinate);
       } else {
         // Move camera to the single marker to make selection visible
-        await mapController.animateCamera(CameraUpdate.newLatLngZoom(coordinate, 15));
+        if (!isClosed) {
+          await mapController.animateCamera(CameraUpdate.newLatLngZoom(coordinate, 15));
+        }
       }
     } else if (state.lastPikedPointType == PointType.destination) {
       final destMarker = await markerCreationUseCase.createDestinationMarker(coordinate);

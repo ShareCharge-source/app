@@ -17,21 +17,32 @@ import 'package:mygarage/coreFeature/notification/widget/notification_item_widge
 class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key});
 
-
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBarSimple(
-        title: AppString.notifications,
-        actions: [IconButton(onPressed: () {}, icon: const Icon(Icons.checklist_rtl))],
-      ),
-      body: CubitScopeValue(
-        cubit: context.read<NotificationCubit>()..init(),
-        builder: (context, cubit, state) {
-          return SmartListLoader(
+    return CubitScopeValue(
+      cubit: context.read<NotificationCubit>()
+        ..init()
+        ..fetch(),
+      builder: (context, cubit, state) {
+        return Scaffold(
+          appBar: AppBarSimple(
+            title: AppString.notifications,
+            onBackPress: () {
+              cubit.getUnreadCount();
+            },
+            actions: [
+              IconButton(
+                onPressed: () {
+                  cubit.markAsAllRead();
+                },
+                icon: const Icon(Icons.checklist_rtl, color: Colors.white),
+              ),
+            ],
+          ),
+          body: SmartListLoader(
             itemCount: state.notifications.length,
             isLoading: state.isLoading,
-            limit: state.notifications.length,
+            limit: 10,
             onRefresh: () {
               cubit.fetch(isRefresh: true);
             },
@@ -43,12 +54,15 @@ class NotificationScreen extends StatelessWidget {
                 title: state.notifications[index].title,
                 message: state.notifications[index].message,
                 time: state.notifications[index].time,
-                isUnread: state.notifications[index].isUnread,
+                isUnread: state.notifications[index].isRead,
+                onTap: () {
+                  cubit.markAsSingleRead(state.notifications[index].id, index);
+                },
               );
             },
-          );
-        }
-      ),
+          ),
+        );
+      },
     );
   }
 }

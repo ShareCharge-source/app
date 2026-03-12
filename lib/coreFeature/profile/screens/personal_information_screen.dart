@@ -66,7 +66,13 @@ class PersonalInformationScreen extends StatelessWidget {
                       SizedBox(height: 15.h),
 
                       buildLabel(AppString.ev_brand),
-                      buildTextField("wrewf23432"),
+                      buildTextField(
+                        "Tesla",
+                        initalValue: authCubit.state.profileModel?.evBrand,
+                        onChanged: (value) {
+                          cubit.onEvBrandChanged(value);
+                        },
+                      ),
                       SizedBox(height: 15.h),
 
                       buildLabel(AppString.charger_type),
@@ -77,13 +83,25 @@ class PersonalInformationScreen extends StatelessWidget {
                       CommonDropDown(
                         hint: AppString.select_charging_speed,
                         items: ChargingSpeed.values,
+                        initalValue:
+                            authCubit.state.profileModel?.chargerType != null &&
+                                authCubit.state.profileModel?.chargerType?.isNotEmpty == true
+                            ? ChargingSpeed.values.firstWhere(
+                                (e) =>
+                                    e.name.toLowerCase() ==
+                                    authCubit.state.profileModel?.chargerSpeed?.toLowerCase(),
+                                orElse: () => ChargingSpeed.KWH_3,
+                              )
+                            : null,
                         textStyle: TextStyle(color: Colors.black87, fontSize: 14.sp),
-                        onChanged: (value) {},
+                        onChanged: (value) {
+                          cubit.onChargingSpeedChange(value?.name ?? '');
+                        },
                         nameBuilder: (value) => value.displayName,
                       ),
                     ],
                     40.height,
-                    CommonButton( 
+                    CommonButton(
                       titleText: AppString.save_all_changes,
                       buttonWidth: double.infinity,
                       isLoading: state.isLoading,

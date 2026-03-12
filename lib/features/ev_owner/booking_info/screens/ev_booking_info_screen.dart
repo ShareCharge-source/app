@@ -116,7 +116,12 @@ class EvBookingInfoScreen extends StatelessWidget {
                     physics: const NeverScrollableScrollPhysics(),
                     itemCount: state.bookings.length,
                     itemBuilder: (_, index) =>
-                        BookingInfoCard(booking: state.bookings[index], index: index),
+                        BookingInfoCard(
+                      booking: state.bookings[index],
+                      index: index,
+                      cubit: cubit,
+                      state: state,
+                    ),
                   )
                 ],
               ),

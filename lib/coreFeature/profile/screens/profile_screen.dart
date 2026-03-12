@@ -16,6 +16,7 @@ import 'package:mygarage/coreFeature/language/data/en.dart';
 import 'package:mygarage/coreFeature/navigation/cubit/navigation_cubit.dart';
 import 'package:mygarage/coreFeature/navigation/widget/account_delete_widget.dart';
 import 'package:mygarage/coreFeature/navigation/widget/logout_dailog.dart';
+import 'package:mygarage/coreFeature/notification/notification_button.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -224,11 +225,7 @@ class ProfileScreen extends StatelessWidget {
         ],
       ),
       actions: [
-        Container(
-          padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10)),
-          child: const Icon(Icons.notifications_none, color: Colors.green),
-        ),
+        const NotificationIconWidget()
       ],
       title: '',
     );
@@ -256,17 +253,10 @@ class ProfileScreen extends StatelessWidget {
             ),
             alignment: Alignment.topCenter,
             padding: const EdgeInsets.only(top: 50, left: 20, right: 20),
-            child: Row(
+            child: const Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: const Icon(Icons.notifications_none, color: Colors.green),
-                ),
+                 NotificationIconWidget(),
               ],
             ),
           ),

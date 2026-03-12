@@ -6,9 +6,11 @@
 import 'package:core_kit/core_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:mygarage/common_widgets/appbar/appbar_simple.dart';
+import 'package:mygarage/config/bloc/cubit_scope.dart';
 import 'package:mygarage/constant/app_string.dart';
 import 'package:mygarage/constant/constants.dart';
 import 'package:mygarage/coreFeature/notification/notification_button.dart';
+import 'package:mygarage/features/ev_owner/payments/cubit/ev_payment_cubit.dart';
 import 'package:mygarage/features/ev_owner/payments/widgets/balance_card_widget.dart';
 import 'package:mygarage/features/ev_owner/payments/widgets/spending_tile_widget.dart';
 
@@ -24,29 +26,35 @@ class PaymentScreen extends StatelessWidget {
         hideBack: true,
         actions: [const NotificationIconWidget()],
       ),
-      body: Padding(
-        padding: Constants.bodyPadding,
-        child: SmartListLoader(
-          itemCount: 20 + 1,
-          appbar: const BalanceCardWidget(balance: 1000),
-          itemBuilder: (context, index) {
-            if (index == 0) {
-              return CommonText(
-                left: 10,
-                text: AppString.spending_history,
-                fontWeight: FontWeight.bold,
-                fontSize: 18,
-              );
-            }
-            return const SpendingTileWidget(
-              time: '10:30 AM',
-              date: '2022-01-01',
-              amount: 100,
-              currencySymbol: '€',
-              address: '123 Main St',
-            );
-          },
-        ),
+      body: CubitScope(
+        create: () => EvPaymentCubit()..fetch(page: 1),
+        builder: (context, cubit, state) {
+          return Padding(
+            padding: Constants.bodyPadding,
+            child: SmartListLoader(
+              itemCount: state.history.length,
+              isLoading: state.isLoding,
+              onRefresh: () {
+                cubit.fetch(isRefresh: true);
+              },
+              onLoadMore: (page) {
+                cubit.fetch(page: page);
+              },
+              appbar: BalanceCardWidget(balance: state.totalSpent),
+              itemBuilder: (context, index) {
+                final item = state.history[index];
+                return SpendingTileWidget(
+                  time: item.transactionDate?.time ?? '',
+                  date: item.transactionDate?.toLocal().date ?? '',
+                  amount: item.totalAmount?.toDouble() ?? 0.0,
+                  spaceName: item.bookingParkingPlaceId?.parkingPlaceId?.name ?? '',
+                  currencySymbol: '€',
+                  address: item.bookingParkingPlaceId?.parkingPlaceId?.locationAddress ?? '',
+                );
+              },
+            ),
+          );
+        },
       ),
     );
   }

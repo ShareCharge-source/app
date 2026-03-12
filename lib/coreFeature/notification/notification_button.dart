@@ -30,8 +30,16 @@ class NotificationIconWidget extends StatelessWidget {
           child: Container(
             margin: margin,
             height: size,
-            width: size,
-            padding: const EdgeInsets.all(8),
+            padding: EdgeInsets.only(
+              left: 8,
+              top: 8,
+              bottom: 8,
+              right: state.unreadCount > 0 && state.unreadCount < 10
+                  ? 10
+                  : state.unreadCount > 10
+                  ? 20
+                  : 8,
+            ),
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(12),

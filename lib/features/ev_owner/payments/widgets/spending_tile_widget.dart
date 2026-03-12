@@ -3,6 +3,7 @@
  * @Date: 2026-02-07 17:13:15
  * @Email: km.muzahid@gmail.com
  */
+import 'package:core_kit/core_kit.dart';
 import 'package:flutter/material.dart';
 
 class SpendingTileWidget extends StatelessWidget {
@@ -11,6 +12,7 @@ class SpendingTileWidget extends StatelessWidget {
   final String address;
   final double amount;
   final String currencySymbol;
+  final String spaceName;
 
   const SpendingTileWidget({
     super.key,
@@ -19,6 +21,7 @@ class SpendingTileWidget extends StatelessWidget {
     required this.address,
     required this.amount,
     this.currencySymbol = '€',
+    required this.spaceName
   });
 
   @override
@@ -37,6 +40,14 @@ class SpendingTileWidget extends StatelessWidget {
           Expanded(
             child: Column(
               children: [
+                CommonText(
+                  text: spaceName,
+                  textColor: Colors.black,
+                  maxLines: 1,
+                  fontSize: 16,
+                  fontWeight: .w600,
+                ).start,
+                const SizedBox(height: 8),
                 _buildRow(Icons.access_time, time),
                 const SizedBox(height: 8),
                 _buildRow(Icons.location_on_outlined, address),

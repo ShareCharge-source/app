@@ -12,7 +12,6 @@
 import 'package:auto_route/auto_route.dart' as _i20;
 import 'package:flutter/foundation.dart' as _i21;
 import 'package:flutter/material.dart' as _i22;
-import 'package:mygarage/coreFeature/about_us/about_us_screen.dart' as _i1;
 import 'package:mygarage/coreFeature/auth/screens/change_password_screen.dart'
     as _i4;
 import 'package:mygarage/coreFeature/auth/screens/login_screen.dart' as _i7;
@@ -29,6 +28,7 @@ import 'package:mygarage/coreFeature/onboarding/onboarding_screen.dart' as _i10;
 import 'package:mygarage/coreFeature/profile/screens/personal_information_screen.dart'
     as _i12;
 import 'package:mygarage/coreFeature/splash/splash_screen.dart' as _i18;
+import 'package:mygarage/coreFeature/terms/about_us_screen.dart' as _i1;
 import 'package:mygarage/coreFeature/terms/privacy_policy_screen.dart' as _i13;
 import 'package:mygarage/coreFeature/terms/terms_of_use_screen.dart' as _i19;
 import 'package:mygarage/features/custom_google_map/model/map_saved_points_model.dart'

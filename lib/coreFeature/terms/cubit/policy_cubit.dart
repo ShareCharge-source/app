@@ -19,6 +19,13 @@ class PolicyCubit extends SafeCubit<PolicyState> {
     }
   }
 
+  Future<void> getAboutUs() async {
+    final result = await _fetch('aboutUs');
+    if (result.isSuccess) {
+      emit(state.copyWith(aboutUs: result.data));
+    }
+  }
+
   Future<void> getTermsAndConditions() async {
     final result = await _fetch('termsOfService');
     if (result.isSuccess) {
@@ -28,7 +35,11 @@ class PolicyCubit extends SafeCubit<PolicyState> {
 
   Future<ResponseState<String?>> _fetch(String key) async {
     return await DioService.instance.request(
-      input: RequestInput(endpoint: ApiEndPoint.instance.privacyPolicy, method: .GET),
+      input: RequestInput(
+        endpoint: ApiEndPoint.instance.privacyPolicy,
+        queryParams: {key: key},
+        method: .GET,
+      ),
       responseBuilder: (data) => data[key]?.toString(),
     );
   }

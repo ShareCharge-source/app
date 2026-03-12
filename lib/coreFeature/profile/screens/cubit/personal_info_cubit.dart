@@ -21,11 +21,30 @@ class PersonalInfoCubit extends SafeCubit<PersonalInfoState> {
 
   void init() {
     final user = authCubit.state.profileModel;
-    emit(state.copyWith(phone: user?.phone));
+    emit(
+      state.copyWith(
+        phone: user?.phone,
+        evBrand: user?.evBrand,
+        chargingSpeed: user?.chargerSpeed,
+
+        slectedEvType: ChargerType.values.firstWhere(
+          (e) => e.name.toLowerCase() == user?.chargerType?.toLowerCase(),
+          orElse: () => ChargerType.AC,
+        ),
+      ),
+    );
   }
 
   void selectEvType(ChargerType type) {
     emit(state.copyWith(slectedEvType: type));
+  }
+
+  void onEvBrandChanged(String value) {
+    emit(state.copyWith(evBrand: value));
+  }
+
+  void onChargingSpeedChange(String chargingSpeed) {
+    emit(state.copyWith(chargingSpeed: chargingSpeed));
   }
 
   void setPhone(String phone) {
@@ -41,7 +60,7 @@ class PersonalInfoCubit extends SafeCubit<PersonalInfoState> {
   }
 
   Future<void> updateProfile() async {
-    if (state.phone.isEmpty || state.profileImage == null) {
+    if (state.isLoading) {
       return;
     }
     emit(state.copyWith(isLoading: true));
@@ -51,7 +70,13 @@ class PersonalInfoCubit extends SafeCubit<PersonalInfoState> {
         endpoint: ApiEndPoint.instance.updateMyProfile,
         method: .PATCH,
         files: {if (state.profileImage != null) 'profile': state.profileImage!},
-        jsonBody: {if (state.phone.isNotEmpty) 'phone': state.phone},
+        formFields: {
+          if (state.phone.isNotEmpty) 'phone': state.phone,
+          if (state.evBrand != null) 'ev_brand': state.evBrand,
+          if (state.chargingSpeed != null) 'charger_speed': state.chargingSpeed,
+          if (authCubit.state.role == Role.EV_OWNER)
+            'charger_type': state.slectedEvType.name.toLowerCase(),
+        },
       ),
       responseBuilder: (data) => data,
     );

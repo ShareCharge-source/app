@@ -48,4 +48,9 @@ class ApiEndPoint {
   final String booking = '$_baseUrl/booking-parking-place/create';
   final String userByBookingDate = '$_baseUrl/booking-parking-place/user-by-booking-date';
   final String userBookings = '$_baseUrl/booking-parking-place/user';
+  final String payment = '$_baseUrl/payment/add-payment';
+  final String notification = '$_baseUrl/notification';
+  final String notificationRead = '$_baseUrl/notification/read';
+  final String notificationAllRead = '$_baseUrl/notification/all-read';
+  final String spentHistory = '$_baseUrl/payment/spent-history';
 }

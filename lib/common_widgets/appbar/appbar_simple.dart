@@ -23,6 +23,7 @@ CommonAppBar AppBarSimple({
     disableBack: hideBack,
     title: title,
     hideBack: hideBack,
+    onBackPress: onBackPress,
     titleWidget: titleWidget,
     appbarConfig: AppbarConfig(
       actions: fAction,
