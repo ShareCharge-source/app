@@ -35,7 +35,11 @@ class SplashScreen extends StatelessWidget {
         ),
         padding: EdgeInsets.symmetric(horizontal: 90.w),
         child: Center(
-          child: CommonImage(src: Assets.images.appIcon.path, fill: BoxFit.contain),
+          child: CommonImage(
+            src: Assets.images.appIcon.path,
+            fill: BoxFit.contain,
+            width: MediaQuery.of(context).size.width * 0.54,
+          ),
         ),
             
       ),

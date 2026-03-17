@@ -13,7 +13,6 @@ import 'package:mygarage/coreFeature/auth/cubit/auth_state.dart';
 import 'package:mygarage/coreFeature/language/cubit/language_cubit.dart';
 import 'package:mygarage/coreFeature/language/data/de.dart';
 import 'package:mygarage/coreFeature/language/data/en.dart';
-import 'package:mygarage/coreFeature/navigation/cubit/navigation_cubit.dart';
 import 'package:mygarage/coreFeature/navigation/widget/account_delete_widget.dart';
 import 'package:mygarage/coreFeature/navigation/widget/logout_dailog.dart';
 import 'package:mygarage/coreFeature/notification/notification_button.dart';
@@ -57,11 +56,11 @@ class ProfileScreen extends StatelessWidget {
                 sliver: SliverList(
                   delegate: SliverChildListDelegate([
                     _buildNotificationSwitch(),
-                    _buildMenuTile(AppString.payment_history, () {
-                      if (state.role == Role.EV_OWNER) {
-                        context.read<NavigationCubit>().changeIndex(2);
-                      }
-                    }),
+                    // _buildMenuTile(AppString.payment_history, () {
+                    //   if (state.role == Role.EV_OWNER) {
+                    //     context.read<NavigationCubit>().changeIndex(2);
+                    //   }
+                    // }),
                     if (state.profileModel?.isStripeConnectedAccount != true &&
                         state.role == Role.PARKING_OWNER)
                       _buildMenuTile(AppString.connect_stripe, () {

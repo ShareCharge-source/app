@@ -170,4 +170,7 @@ abstract class AppStringBase {
   final String booking_request_is_declined = 'Booking request is declined';
 
   final String makesure_gps_is_enabled = 'Please enable GPS to continue.';
+
+  final String no_route_found_with_your_current_location =
+      'Unable to find a route from your current location to this parking place. Please check your location settings or try again after moving to an area with better GPS signal.';
 }

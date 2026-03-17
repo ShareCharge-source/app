@@ -316,4 +316,8 @@ class De extends AppStringBase {
  
   @override
   final String makesure_gps_is_enabled = 'Bitte aktivieren Sie das GPS, um fortzufahren.';
+
+  @override
+  final String no_route_found_with_your_current_location =
+      'Es konnte keine Route von Ihrem aktuellen Standort zu diesem Parkplatz gefunden werden. Bitte überprüfen Sie Ihre Standort-Einstellungen oder versuchen Sie es erneut, nachdem Sie sich in einen Bereich mit besserem GPS-Signal begeben haben.';
 }

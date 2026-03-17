@@ -266,6 +266,10 @@ Future<void> onCameraIdle() async {
               if (route.routes.isEmpty) {
                 emit(state.copyWith(isLoading: false));
                 _ignoreCameraIdle = false;
+                showSnackBar(
+                  AppString.no_route_found_with_your_current_location,
+                  type: SnackBarType.warning,
+                );
                 return;
               }
 
