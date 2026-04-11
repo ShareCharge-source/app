@@ -25,7 +25,7 @@ class RattingCubit extends SafeCubit<RattingState> {
   }) async {
     if (state.isLoading) return;
     emit(state.copyWith(isLoading: true, reviews: isRefresh ? [] : null));
-
+    await Future.delayed(const Duration(milliseconds: 300));
     try {
       final response = await DioService.instance.request(
         input: RequestInput(
@@ -38,20 +38,14 @@ class RattingCubit extends SafeCubit<RattingState> {
 
           return [
             //generate sample data here
-            ReviewModel(
-              rating: 5,
-              name: "John Doe",
-              review: "This is a sample review",
-              image: Constants.sampleImage,
-              date: "2023-01-01",
-            ),
-            ReviewModel(
-              rating: 4,
-              name: "John Doe",
-              review: "This is a sample review",
-              image: Constants.sampleImage,
-              date: "2023-01-01",
-            ),
+            for (int i = 0; i < 10; i++)
+              ReviewModel(
+                rating: 5,
+                name: "John Doe",
+                review: "This is a sample review",
+                image: Constants.sampleImage,
+                date: "2023-01-01",
+              ),
           ];
         },
       );

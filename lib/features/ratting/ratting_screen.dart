@@ -29,12 +29,12 @@ class RattingScreen extends StatelessWidget {
         )..getReviews(),
         builder: (context, cubit, state) {
           return SmartListLoader(
-            // ✅ directly return
             padding: const EdgeInsets.all(16),
             isLoading: state.isLoading,
-            topWidget: isReadOnly == false
+            appbar: isReadOnly == false
                 ? _ReviewPostingWidget(cubit: cubit, state: state)
                 : null,
+            // topWidget: ,
             onRefresh: () => cubit.getReviews(isRefresh: true),
             onLoadMore: (page) => cubit.getReviews(page: page),
             itemCount: state.reviews.length,
@@ -71,28 +71,8 @@ class RattingScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // User avatar using CommonImage
-              Container(
-                width: 48,
-                height: 48,
-                margin: const EdgeInsets.only(right: 12),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(24),
-                  border: Border.all(color: AppColor.outlineColor, width: 1),
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(24),
-                  child: review.image != null && review.image!.isNotEmpty
-                      ? CommonImage(src: review.image!, borderRadius: 24)
-                      : Container(
-                          color: AppColor.background,
-                          child: const Icon(
-                            Icons.person,
-                            color: Colors.grey,
-                            size: 24,
-                          ),
-                        ),
-                ),
-              ),
+              CommonImage(src: review.image!, borderRadius: 24, size: 48),
+              10.width,
 
               // User info (name and date)
               Expanded(
@@ -143,7 +123,7 @@ class RattingScreen extends StatelessWidget {
               ),
             ],
           ),
-          12.height,
+          2.height,
 
           // Review text
           CommonText(
