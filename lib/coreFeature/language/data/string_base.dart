@@ -5,7 +5,8 @@ abstract class AppStringBase {
   final String find_ev_charging_points_and_rental_parking_spaces_easily =
       'Find EV charging points and rental parking spaces easily';
   final String search_book_charging_points = 'Search & Book Charging Points';
-  final String quickly_find_nearby_charging_stations_and_reserve_your_spot_directly =
+  final String
+  quickly_find_nearby_charging_stations_and_reserve_your_spot_directly =
       'Quickly find nearby charging stations and reserve your spot directly.';
 
   final String rent_your_parking_space = 'Rent Your Parking Space';
@@ -16,7 +17,8 @@ abstract class AppStringBase {
   //signin screen
 
   final String sign_in_now = 'Sign In Now';
-  final String please_sign_in_to_continue_our_app = 'Please Sign in to Continue Our App';
+  final String please_sign_in_to_continue_our_app =
+      'Please Sign in to Continue Our App';
   final String forget_password = 'Forget Password?';
   final String sign_in_as_parking_owner = 'Sign In as Parking Owner';
   final String sign_in_as_ev_owner = 'Sign In as EV Owner';
@@ -47,7 +49,8 @@ abstract class AppStringBase {
   final String seconds = 'seconds';
   final String didnt_recive_code = 'Didnt Recive Code';
   final String resend_code = 'Resend Code';
-  final String verification_code_has_been_sent_to = 'Verification code has been sent to';
+  final String verification_code_has_been_sent_to =
+      'Verification code has been sent to';
   final String otp_verification = 'OTP Verification';
   final String enter_verification_code = 'Enter verification code';
   final String schedule_booking = 'Schedule Booking';
@@ -81,10 +84,12 @@ abstract class AppStringBase {
 
   final String are_you_sure_you_want_to_delete_your_account = 'Delete Account?';
 
-  final String please_be_aware_that_deleted_account_cannot_be_undone_all_your_data_will_be_lost =
+  final String
+  please_be_aware_that_deleted_account_cannot_be_undone_all_your_data_will_be_lost =
       'Please be aware that Deleted account cannot be undone. All your data will be lost.';
 
-  final String enter_your_password_to_confirm = 'Enter your password to confirm.';
+  final String enter_your_password_to_confirm =
+      'Enter your password to confirm.';
   final String enter_your_password = 'Enter your password';
   final String cancel = 'Cancel';
   final String delete = 'Delete';
@@ -103,7 +108,8 @@ abstract class AppStringBase {
 
   //change password
   final String set_your_password = "Set Your Password";
-  final String in_order_to_keep_your_account_safe_you_need_to_create_a_strong_password =
+  final String
+  in_order_to_keep_your_account_safe_you_need_to_create_a_strong_password =
       "In order to keep your account safe you need to create a strong password.";
 
   // Password Field
@@ -112,7 +118,8 @@ abstract class AppStringBase {
   final String new_password = "New password";
   final String enter_new_password_here = "Enter new password here...";
   final String confirm_new_password = "Confirm new password";
-  final String enter_confirm_new_password_here = "Enter confirm new password here...";
+  final String enter_confirm_new_password_here =
+      "Enter confirm new password here...";
   final String change_password_button = "Change Password";
   final String my_spaces = "My Spaces";
   final String bookings = "Bookings";
@@ -164,13 +171,20 @@ abstract class AppStringBase {
   final String searchHere = 'Search Here';
   final String available = 'Available';
   final String please_select_a_location = 'Please select a location';
-  final String please_select_at_least_one_image = 'Please select at least one image';
+  final String please_select_at_least_one_image =
+      'Please select at least one image';
 
-  final String booking_request_has_been_accepted = 'Booking request has been accepted';
+  final String booking_request_has_been_accepted =
+      'Booking request has been accepted';
   final String booking_request_is_declined = 'Booking request is declined';
 
   final String makesure_gps_is_enabled = 'Please enable GPS to continue.';
 
   final String no_route_found_with_your_current_location =
       'Unable to find a route from your current location to this parking place. Please check your location settings or try again after moving to an area with better GPS signal.';
+
+  final String feedback = 'Feedback';
+  final submit_feedback = "Submit feedback";
+  final ratting = 'Ratting';
+  final write_feedback = 'Write Feedback';
 }

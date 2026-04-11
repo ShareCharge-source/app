@@ -4,13 +4,16 @@
  * @Email: km.muzahid@gmail.com
  */
 
-String _domain = 'http://10.10.7.65:2000';
+String _domain = 'http://10.10.7.65:5000';
 String _baseUrl = '$_domain/api/v1';
 
 class ApiEndPoint {
   ApiEndPoint._();
+
   static final ApiEndPoint instance = ApiEndPoint._();
+
   String get domain => _domain;
+
   String get baseUrl => _baseUrl;
   final String refreshTokenEndpoint = '$_baseUrl/auth/refresh-token';
   final String login = '$_baseUrl/auth/login';
@@ -35,22 +38,28 @@ class ApiEndPoint {
   final String myProfile = '$_baseUrl/users/my-profile';
 
   final String createStripeAccount = '$_baseUrl/payment/create-stripe-account';
-  final String parkingOverview = '$_baseUrl/booking-parking-place/owner-overview';
+  final String parkingOverview =
+      '$_baseUrl/booking-parking-place/owner-overview';
   final String parkingPlaceUser = '$_baseUrl/parking-place/user';
-  final String parkingPlaceActiveDeactive = '$_baseUrl/parking-place/active/deactive';
+  final String parkingPlaceActiveDeactive =
+      '$_baseUrl/parking-place/active/deactive';
   final String ownerBookingList = '$_baseUrl/booking-parking-place/owner';
   final String updateMyProfile = '$_baseUrl/users/update-my-profile';
-  final String bookingAcceptCancel = '$_baseUrl/booking-parking-place/accept/cancel';
+  final String bookingAcceptCancel =
+      '$_baseUrl/booking-parking-place/accept/cancel';
 
   //faq
   final String faq = '$_baseUrl/faq';
   final String allParkingPlaces = '$_baseUrl/parking-place';
   final String booking = '$_baseUrl/booking-parking-place/create';
-  final String userByBookingDate = '$_baseUrl/booking-parking-place/user-by-booking-date';
+  final String userByBookingDate =
+      '$_baseUrl/booking-parking-place/user-by-booking-date';
   final String userBookings = '$_baseUrl/booking-parking-place/user';
   final String payment = '$_baseUrl/payment/add-payment';
   final String notification = '$_baseUrl/notification';
   final String notificationRead = '$_baseUrl/notification/read';
   final String notificationAllRead = '$_baseUrl/notification/all-read';
   final String spentHistory = '$_baseUrl/payment/spent-history';
+
+  final String reviews = '$_baseUrl/review-rating';
 }

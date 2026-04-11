@@ -15,7 +15,12 @@ import 'package:mygarage/features/ev_owner/booking/cubit/ev_booking_cubit.dart';
 import 'package:mygarage/features/ev_owner/booking/widgets/parking_booking_form.dart';
 
 class ParkingBookingBottomSheet extends StatelessWidget {
-  const ParkingBookingBottomSheet({super.key, required this.data, required this.distance});
+  const ParkingBookingBottomSheet({
+    super.key,
+    required this.data,
+    required this.distance,
+  });
+
   final MapSavedPointModel data;
   final num distance;
 
@@ -24,6 +29,7 @@ class ParkingBookingBottomSheet extends StatelessWidget {
     return CubitScope(
       create: () => EvBookingCubit(),
       builder: (context, cubit, state) {
+        final parkingName = data.name ?? '';
         return Container(
           padding: const EdgeInsets.all(16),
           decoration: const BoxDecoration(
@@ -49,27 +55,63 @@ class ParkingBookingBottomSheet extends StatelessWidget {
                   ),
                 ),
 
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: CommonButton(
-                    buttonWidth: 200,
-                    suffix: const Icon(
-                      Icons.add,
-                      color: Colors.white,
-                      size: 20,
-                      fontWeight: FontWeight.bold,
+                Row(
+                  children: [
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () {
+                          appRouter.push(
+                            RattingRoute(parkingId: data.id, isReadOnly: false),
+                          );
+                        },
+                        child: Column(
+                          mainAxisAlignment: .start,
+                          crossAxisAlignment: .start,
+                          children: [
+                            CommonText(
+                              text: parkingName.substring(
+                                0,
+                                parkingName.length > 15
+                                    ? 15
+                                    : parkingName.length,
+                              ),
+                              autoResize: false,
+                              fontWeight: .bold,
+                              fontSize: 14,
+                            ),
+                            CommonRatingBar(
+                              rating: data.ratting ?? 0,
+                              size: 18,
+                              spacing: 0,
+                              totalCount: data.totalCount ?? 0,
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
-                    titleText: AppString.schedule_booking,
-                    buttonColor: AppColor.secondButtonColor,
-                    titleColor: AppColor.white,
-                    onTap: () {
-                      appRouter.push(ScheduleBookingRoute(data: data, distance: distance));
-                    },
-                  ),
+                    10.width,
+                    CommonButton(
+                      buttonWidth: 200,
+                      suffix: const Icon(
+                        Icons.add,
+                        color: Colors.white,
+                        size: 20,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      titleText: AppString.schedule_booking,
+                      buttonColor: AppColor.secondButtonColor,
+                      titleColor: AppColor.white,
+                      onTap: () {
+                        appRouter.push(
+                          ScheduleBookingRoute(data: data, distance: distance),
+                        );
+                      },
+                    ),
+                  ],
                 ),
 
                 const SizedBox(height: 16),
-        
+
                 ParkingBookingForm(
                   isScheduleBooking: false,
                   data: data,
@@ -81,7 +123,7 @@ class ParkingBookingBottomSheet extends StatelessWidget {
             ),
           ),
         );
-      }
+      },
     );
   }
 }

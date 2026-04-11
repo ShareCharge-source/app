@@ -41,14 +41,21 @@ class $AssetsImagesGen {
   AssetGenImage get mapSampleImage =>
       const AssetGenImage('assets/images/map_sample_image.jpg');
 
-  /// File path: assets/images/onboarding_1.svg
-  String get onboarding1 => 'assets/images/onboarding_1.svg';
+  /// File path: assets/images/onboarding_1.png
+  AssetGenImage get onboarding1 =>
+      const AssetGenImage('assets/images/onboarding_1.png');
 
-  /// File path: assets/images/onboarding_2.svg
-  String get onboarding2 => 'assets/images/onboarding_2.svg';
+  /// File path: assets/images/onboarding_2.png
+  AssetGenImage get onboarding2 =>
+      const AssetGenImage('assets/images/onboarding_2.png');
 
-  /// File path: assets/images/onboarding_3.svg
-  String get onboarding3 => 'assets/images/onboarding_3.svg';
+  /// File path: assets/images/onboarding_3.png
+  AssetGenImage get onboarding3 =>
+      const AssetGenImage('assets/images/onboarding_3.png');
+
+  /// File path: assets/images/onboarding_line.png
+  AssetGenImage get onboardingLine =>
+      const AssetGenImage('assets/images/onboarding_line.png');
 
   /// File path: assets/images/place_map.png
   AssetGenImage get placeMap =>
@@ -64,6 +71,7 @@ class $AssetsImagesGen {
     onboarding1,
     onboarding2,
     onboarding3,
+    onboardingLine,
     placeMap,
   ];
 }

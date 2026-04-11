@@ -18,7 +18,8 @@ class EvHomeScreen extends StatelessWidget {
     return AnnotatedRegion(
       value: const SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
-        statusBarIconBrightness: Brightness.dark,
+        statusBarIconBrightness: Brightness.light,
+        statusBarBrightness: Brightness.light,
       ),
       child: SafeArea(
         bottom: false,
@@ -31,16 +32,17 @@ class EvHomeScreen extends StatelessWidget {
               headerAction: const NotificationIconWidget(
                 size: 45,
                 margin: EdgeInsets.only(left: 10),
-                boxShadow: BoxShadow(color: Colors.black38, blurRadius: 10, offset: Offset(0, 2)),
+                boxShadow: BoxShadow(
+                  color: Colors.black38,
+                  blurRadius: 10,
+                  offset: Offset(0, 2),
+                ),
               ),
-              widgets: (contex, state) => [
-
-              ],
+              widgets: (contex, state) => [],
             );
           },
         ),
       ),
     );
-    
   }
 }

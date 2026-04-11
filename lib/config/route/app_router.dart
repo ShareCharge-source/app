@@ -7,7 +7,8 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:mygarage/config/route/app_router.gr.dart';
 
-final GlobalKey<NavigatorState> navigatorRouterKey = GlobalKey<NavigatorState>();
+final GlobalKey<NavigatorState> navigatorRouterKey =
+    GlobalKey<NavigatorState>();
 
 final appRouter = AppRouter();
 
@@ -19,12 +20,12 @@ class AuthGuard extends AutoRouteGuard {
      *   appRouter.replace(OnboardingRoute());
      *   return;
      * }
-     * 
+     *
      * if(is not login){
      *   appRouter.replace(SignInOptionRoute());
      *   return;
      * }
-     * 
+     *
      * if(login){
      *   appRouter.replace(HomeRoute());
      *   resolver.next();
@@ -39,6 +40,7 @@ class AuthGuard extends AutoRouteGuard {
 @AutoRouterConfig(replaceInRouteName: 'Screen|Page,Route')
 class AppRouter extends RootStackRouter {
   AppRouter() : super(navigatorKey: navigatorRouterKey);
+
   @override
   List<AutoRouteGuard> get guards => [AuthGuard()];
 
@@ -54,7 +56,7 @@ class AppRouter extends RootStackRouter {
     AutoRoute(page: TermsOfUseRoute.page),
     AutoRoute(page: SignUpRoute.page),
     AutoRoute(page: SendOtpRoute.page),
-    AutoRoute(page: NavigationRoute.page), 
+    AutoRoute(page: NavigationRoute.page),
     AutoRoute(page: ChangePasswordRoute.page),
     AutoRoute(page: NotificationRoute.page),
     AutoRoute(page: ResetPasswordRoute.page),
@@ -62,9 +64,10 @@ class AppRouter extends RootStackRouter {
     AutoRoute(page: FaqRoute.page),
     AutoRoute(page: AboutUsRoute.page),
     AutoRoute(page: PersonalInformationRoute.page),
-    AutoRoute(page: AddNewSpaceRoute.page), 
+    AutoRoute(page: AddNewSpaceRoute.page),
     AutoRoute(page: PaymentWebView.page),
     AutoRoute(page: ActivePaymentRoute.page),
-    AutoRoute(page: CustomMapRoute.page), 
+    AutoRoute(page: CustomMapRoute.page),
+    AutoRoute(page: RattingRoute.page),
   ];
 }

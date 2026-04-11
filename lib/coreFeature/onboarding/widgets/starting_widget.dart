@@ -21,6 +21,7 @@ import 'package:mygarage/gen/assets.gen.dart';
 
 class StartingWidget extends StatelessWidget {
   const StartingWidget({super.key, required this.onTap});
+
   final Function() onTap;
 
   @override

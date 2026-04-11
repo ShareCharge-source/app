@@ -25,16 +25,19 @@ CommonAppBar AppBarSimple({
     hideBack: hideBack,
     onBackPress: onBackPress,
     titleWidget: titleWidget,
+
     appbarConfig: AppbarConfig(
       actions: fAction,
+      titleAlignment: .center,
+      titleSpacing: 0,
       decoration: () => BoxDecoration(
         gradient: LinearGradient(
-      begin: Alignment.topLeft,
-      end: Alignment.bottomRight,
-      colors: [AppColor.secondary, AppColor.primary],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [AppColor.secondary, AppColor.primary],
         ),
       ),
-    ), 
+    ),
     // leadingAlignment: Alignment.topLeft,
     // titleAlignment: Alignment.bottomCenter,
     // titleWidget: CommonImage(src: Assets.images.appIcon.path, width: 215, height: 86),

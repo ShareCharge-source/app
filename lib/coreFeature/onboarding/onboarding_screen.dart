@@ -22,24 +22,26 @@ class OnboardingScreen extends StatefulWidget {
   State<OnboardingScreen> createState() => _OnboardingScreenState();
 }
 
-class _OnboardingScreenState extends State<OnboardingScreen> { 
+class _OnboardingScreenState extends State<OnboardingScreen> {
   bool showPages = false;
   List<Map<String, Function>> pages = [
     {
       'title': () => AppString.welcome_to_sharecharge,
-      'subtitle': () => AppString.find_ev_charging_points_and_rental_parking_spaces_easily,
-      'image': () => Assets.images.onboarding1,
+      'subtitle': () =>
+          AppString.find_ev_charging_points_and_rental_parking_spaces_easily,
+      'image': () => Assets.images.onboarding1.path,
     },
     {
       'title': () => AppString.search_book_charging_points,
-      'subtitle': () =>
-          AppString.quickly_find_nearby_charging_stations_and_reserve_your_spot_directly,
-      'image': () => Assets.images.onboarding2,
+      'subtitle': () => AppString
+          .quickly_find_nearby_charging_stations_and_reserve_your_spot_directly,
+      'image': () => Assets.images.onboarding2.path,
     },
     {
       'title': () => AppString.rent_your_parking_space,
-      'subtitle': () => AppString.earn_money_with_your_parking_spaces_by_offering_ev_charging,
-      'image': () => Assets.images.onboarding3,
+      'subtitle': () =>
+          AppString.earn_money_with_your_parking_spaces_by_offering_ev_charging,
+      'image': () => Assets.images.onboarding3.path,
     },
   ];
 
@@ -66,12 +68,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
- 
     return Scaffold(
-      
       appBar: !showPages
           ? null
-          : CommonAppBar( 
+          : CommonAppBar(
               disableBack: true,
               hideBack: true,
               appbarConfig: AppbarConfig(
@@ -80,25 +80,29 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 titleAlignment: .bottomCenter,
                 decoration: () => BoxDecoration(
                   gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [AppColor.secondary, AppColor.primary],
-                
-              ),
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [AppColor.secondary, AppColor.primary],
+                  ),
                   borderRadius: const BorderRadius.only(
                     bottomLeft: Radius.circular(25),
                     bottomRight: Radius.circular(25),
                   ),
                 ),
               ),
-            
-              titleWidget: CommonImage(src: Assets.images.appIcon.path, width: 215, height: 86),
+
+              titleWidget: CommonImage(
+                src: Assets.images.appIcon.path,
+                width: 215,
+                height: 86,
+              ),
             ),
       body: showPages
           ? Column(
               children: [
                 SizedBox(
-                  height: MediaQuery.of(context).size.height * 0.6, // 75% of screen
+                  height:
+                      MediaQuery.of(context).size.height * 0.6, // 75% of screen
                   child: PageView.builder(
                     controller: pageController,
                     itemCount: pages.length,
@@ -110,14 +114,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       );
                     },
                   ),
-                ), 
+                ),
                 10.height,
                 _pageIndicator(),
                 20.height,
 
                 CommonButton(
-                  onTap: () { 
-                   
+                  onTap: () {
                     if (pageController.page == pages.length - 1) {
                       appRouter.replace(const LoginRoute());
                     } else {
@@ -132,7 +135,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   titleText: pageIndex == pages.length - 1
                       ? AppString.continueString
                       : AppString.next,
-                ), 
+                ),
               ],
             )
           : StartingWidget(
@@ -188,7 +191,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ),
         AspectRatio(
           aspectRatio: 1,
-          child: CommonImage(src: image, width: double.infinity, fill: BoxFit.fitWidth),
+          child: CommonImage(
+            src: image,
+            width: double.infinity,
+            fill: BoxFit.fitWidth,
+          ),
         ),
       ],
     );

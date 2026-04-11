@@ -9,7 +9,9 @@ import 'package:mygarage/coreFeature/language/data/string_base.dart';
 
 class De extends AppStringBase {
   static final De instance = De._();
+
   De._();
+
   @override
   final String get_started = 'Aan de slag';
   @override
@@ -22,7 +24,8 @@ class De extends AppStringBase {
   @override
   final String search_book_charging_points = 'Zoek en boek laadpunten';
   @override
-  final String quickly_find_nearby_charging_stations_and_reserve_your_spot_directly =
+  final String
+  quickly_find_nearby_charging_stations_and_reserve_your_spot_directly =
       'Vind snel laadstations in de buurt en reserveer direct je plek';
   @override
   final String rent_your_parking_space = 'Verhuur je parkeerplaats';
@@ -33,7 +36,8 @@ class De extends AppStringBase {
   @override
   final String sign_in_now = 'Nu inloggen';
   @override
-  final String please_sign_in_to_continue_our_app = 'Log in om door te gaan met de app';
+  final String please_sign_in_to_continue_our_app =
+      'Log in om door te gaan met de app';
   @override
   final String forget_password = 'Wachtwoord vergeten?';
   @override
@@ -86,7 +90,8 @@ class De extends AppStringBase {
   @override
   final String resend_code = 'Code opnieuw verzenden';
   @override
-  final String verification_code_has_been_sent_to = 'Verificatiecode is verzonden naar';
+  final String verification_code_has_been_sent_to =
+      'Verificatiecode is verzonden naar';
   @override
   final String otp_verification = 'OTP verificatie';
   @override
@@ -113,9 +118,11 @@ class De extends AppStringBase {
   @override
   final String to = 'Tot';
   @override
-  final String select_a_date_for_booking = 'Selecteer een datum voor de boeking';
+  final String select_a_date_for_booking =
+      'Selecteer een datum voor de boeking';
   @override
-  final String select_date_to_view_info = 'Selecteer een datum om info te bekijken';
+  final String select_date_to_view_info =
+      'Selecteer een datum om info te bekijken';
   @override
   final String booking_info = 'Boekingsinformatie';
   @override
@@ -147,12 +154,15 @@ class De extends AppStringBase {
   final String payment_history = 'Betalingsgeschiedenis';
 
   @override
-  final String are_you_sure_you_want_to_delete_your_account = 'Account verwijderen?';
+  final String are_you_sure_you_want_to_delete_your_account =
+      'Account verwijderen?';
   @override
-  final String please_be_aware_that_deleted_account_cannot_be_undone_all_your_data_will_be_lost =
+  final String
+  please_be_aware_that_deleted_account_cannot_be_undone_all_your_data_will_be_lost =
       'Let op, verwijdering kan niet ongedaan worden gemaakt. Alle gegevens gaan verloren.';
   @override
-  final String enter_your_password_to_confirm = 'Voer je wachtwoord in ter bevestiging';
+  final String enter_your_password_to_confirm =
+      'Voer je wachtwoord in ter bevestiging';
   @override
   final String enter_your_password = 'Voer je wachtwoord in';
   @override
@@ -183,7 +193,8 @@ class De extends AppStringBase {
   @override
   final String set_your_password = 'Stel je wachtwoord in';
   @override
-  final String in_order_to_keep_your_account_safe_you_need_to_create_a_strong_password =
+  final String
+  in_order_to_keep_your_account_safe_you_need_to_create_a_strong_password =
       'Om je account veilig te houden moet je een sterk wachtwoord aanmaken';
 
   @override
@@ -197,7 +208,8 @@ class De extends AppStringBase {
   @override
   final String confirm_new_password = 'Bevestig nieuw wachtwoord';
   @override
-  final String enter_confirm_new_password_here = 'Bevestig nieuw wachtwoord hier...';
+  final String enter_confirm_new_password_here =
+      'Bevestig nieuw wachtwoord hier...';
   @override
   final String change_password_button = 'Wachtwoord wijzigen';
 
@@ -303,21 +315,37 @@ class De extends AppStringBase {
   @override
   final String please_select_a_location = 'Selecteer een locatie';
   @override
-  final String please_select_at_least_one_image = 'Selecteer ten mindest één foto';
+  final String please_select_at_least_one_image =
+      'Selecteer ten mindest één foto';
 
   @override
   final String stripe_dashboard = 'Stripe-dashboard';
 
   @override
-  final String booking_request_has_been_accepted = 'Boekingaanvraag is geaccepteerd';
+  final String booking_request_has_been_accepted =
+      'Boekingaanvraag is geaccepteerd';
 
   @override
   final String booking_request_is_declined = 'Boekingaanvraag is afgewezen';
- 
+
   @override
-  final String makesure_gps_is_enabled = 'Bitte aktivieren Sie das GPS, um fortzufahren.';
+  final String makesure_gps_is_enabled =
+      'Bitte aktivieren Sie das GPS, um fortzufahren.';
 
   @override
   final String no_route_found_with_your_current_location =
       'Es konnte keine Route von Ihrem aktuellen Standort zu diesem Parkplatz gefunden werden. Bitte überprüfen Sie Ihre Standort-Einstellungen oder versuchen Sie es erneut, nachdem Sie sich in einen Bereich mit besserem GPS-Signal begeben haben.';
+
+  // translate to de
+  @override
+  final String feedback = 'Feedback';
+
+  @override
+  final submit_feedback = 'Feedback senden';
+
+  @override
+  final ratting = 'Bewertung';
+
+  @override
+  final write_feedback = 'Feedback schreiben';
 }

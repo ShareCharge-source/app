@@ -39,7 +39,10 @@ class MapCubit extends SafeCubit<MapState> {
     emit(state.copyWith(travelMode: mode));
 
     if (state.destination != null) {
-      getPolylinePoints(state.starting.coordinate, state.destination!.coordinate);
+      getPolylinePoints(
+        state.starting.coordinate,
+        state.destination!.coordinate,
+      );
     }
   }
 
@@ -58,7 +61,9 @@ class MapCubit extends SafeCubit<MapState> {
 
     final lastPosition = await locationInitUseCase.loadLastLocation();
     if (lastPosition != null) {
-      await setPoint(coordinate: LatLng(lastPosition.latitude, lastPosition.longitude));
+      await setPoint(
+        coordinate: LatLng(lastPosition.latitude, lastPosition.longitude),
+      );
     }
 
     await setCurrentPosition();
@@ -93,7 +98,11 @@ class MapCubit extends SafeCubit<MapState> {
     }
     emit(state.copyWith(isLoading: true));
     try {
-      final responce = await polylineUseCase.getRouteBetweenPoints(start, end, state.travelMode);
+      final responce = await polylineUseCase.getRouteBetweenPoints(
+        start,
+        end,
+        state.travelMode,
+      );
       final points = polylineUseCase.getPoints(responce.primaryRoute);
       emit(state.copyWith(isLoading: false));
 
@@ -105,8 +114,12 @@ class MapCubit extends SafeCubit<MapState> {
         });
         final midPoint = points[(points.length / 2).toInt()];
 
-        final distanceMeters = polylineUseCase.calculateDistance(responce.primaryRoute);
-        final durationSeconds = polylineUseCase.calculateDuration(responce.primaryRoute);
+        final distanceMeters = polylineUseCase.calculateDistance(
+          responce.primaryRoute,
+        );
+        final durationSeconds = polylineUseCase.calculateDuration(
+          responce.primaryRoute,
+        );
         final distanceText = distanceMeters < 1000
             ? '$distanceMeters m'
             : '${(distanceMeters / 1000).toStringAsFixed(2)} km';
@@ -132,9 +145,13 @@ class MapCubit extends SafeCubit<MapState> {
 
   Future<void> onPointTypeChange(PointType pointType) async {
     final updatedMarkers = Set<Marker>.from(state.markers);
-    updatedMarkers.removeWhere((element) => element.markerId.value == pointType.name);
+    updatedMarkers.removeWhere(
+      (element) => element.markerId.value == pointType.name,
+    );
 
-    emit(state.copyWith(lastPikedPointType: pointType, markers: updatedMarkers));
+    emit(
+      state.copyWith(lastPikedPointType: pointType, markers: updatedMarkers),
+    );
   }
 
   Future<void> setPointType(PointType pointType) async {
@@ -157,26 +174,43 @@ class MapCubit extends SafeCubit<MapState> {
     details ??= PlaceDetails(address: 'Unknown place', coordinate: coordinate);
 
     if (state.lastPikedPointType == PointType.starting) {
-      final startMarker = await markerCreationUseCase.createStartMarker(coordinate);
+      final startMarker = await markerCreationUseCase.createStartMarker(
+        coordinate,
+      );
       final updatedMarkers = Set<Marker>.from(state.markers)
-        ..removeWhere((m) => m.markerId.value == 'starting' || m.markerId.value == 'middle')
+        ..removeWhere(
+          (m) => m.markerId.value == 'starting' || m.markerId.value == 'middle',
+        )
         ..add(startMarker);
 
       // Clear existing polyline when starting changes; it will be redrawn if destination exists
-      emit(state.copyWith(starting: details, markers: updatedMarkers, mapRoute: {}));
+      emit(
+        state.copyWith(
+          starting: details,
+          markers: updatedMarkers,
+          mapRoute: {},
+        ),
+      );
 
       if (state.destination != null) {
         await getPolylinePoints(coordinate, state.destination!.coordinate);
       } else {
         // Move camera to the single marker to make selection visible
         if (!isClosed) {
-          await mapController.animateCamera(CameraUpdate.newLatLngZoom(coordinate, 15));
+          await mapController.animateCamera(
+            CameraUpdate.newLatLngZoom(coordinate, 15),
+          );
         }
       }
     } else if (state.lastPikedPointType == PointType.destination) {
-      final destMarker = await markerCreationUseCase.createDestinationMarker(coordinate);
+      final destMarker = await markerCreationUseCase.createDestinationMarker(
+        coordinate,
+      );
       final updatedMarkers = Set<Marker>.from(state.markers)
-        ..removeWhere((m) => m.markerId.value == 'destination' || m.markerId.value == 'middle')
+        ..removeWhere(
+          (m) =>
+              m.markerId.value == 'destination' || m.markerId.value == 'middle',
+        )
         ..add(destMarker);
 
       emit(state.copyWith(destination: details, markers: updatedMarkers));
@@ -186,8 +220,14 @@ class MapCubit extends SafeCubit<MapState> {
     }
   }
 
-  Future<void> setCoordinateFromPlaceId({required String placeId, required String address}) async {
-    final placeDetails = await placeDetailsUseCase.getPlaceDetailsFromPlaceId(placeId, address);
+  Future<void> setCoordinateFromPlaceId({
+    required String placeId,
+    required String address,
+  }) async {
+    final placeDetails = await placeDetailsUseCase.getPlaceDetailsFromPlaceId(
+      placeId,
+      address,
+    );
     if (placeDetails == null) return;
 
     if (state.lastPikedPointType == PointType.starting) {
@@ -202,27 +242,29 @@ class MapCubit extends SafeCubit<MapState> {
   //app based
   bool _isLoading = false;
   bool _ignoreCameraIdle = false;
-Future<void> onCameraIdle() async {
+
+  Future<void> onCameraIdle() async {
     if (_isLoading || state.initializing || _ignoreCameraIdle) return;
     _isLoading = true;
 
     try {
       final bounds = await mapController.getVisibleRegion();
-    final payload = {
+      final payload = {
         "topLat": bounds.northeast.latitude,
         "bottomLat": bounds.southwest.latitude,
         "leftLng": bounds.southwest.longitude,
         "rightLng": bounds.northeast.longitude,
-    };
+      };
 
-    final result = await DioService.instance.request(
-      input: RequestInput(
-        endpoint: ApiEndPoint.instance.allParkingPlaces,
-        method: .GET,
-        queryParams: payload,
-      ),
-        responseBuilder: (data) =>
-            List<MapSavedPointModel>.from(data.map((x) => MapSavedPointModel.fromJson(x))),
+      final result = await DioService.instance.request(
+        input: RequestInput(
+          endpoint: ApiEndPoint.instance.allParkingPlaces,
+          method: .GET,
+          queryParams: payload,
+        ),
+        responseBuilder: (data) => List<MapSavedPointModel>.from(
+          data.map((x) => MapSavedPointModel.fromJson(x)),
+        ),
       );
 
       if (result.isSuccess && result.data != null) {
@@ -232,9 +274,13 @@ Future<void> onCameraIdle() async {
         Future<Marker> buildMarker(MapSavedPointModel data) async {
           final bitmap = await ParkingPointWidgets(
             cost: data.price ?? 0,
+            ratting: data.ratting ?? 0,
+            totalCount: data.totalCount ?? 0,
             isAvailable: true,
             evType: ChargerType.values.firstWhere(
-              (d) => d.name.toLowerCase() == data.chargerType?.toString().toLowerCase(),
+              (d) =>
+                  d.name.toLowerCase() ==
+                  data.chargerType?.toString().toLowerCase(),
               orElse: () => ChargerType.AC,
             ),
           ).toBitmapDescriptor();
@@ -249,9 +295,13 @@ Future<void> onCameraIdle() async {
               _ignoreCameraIdle = true;
               emit(state.copyWith(isLoading: true));
 
-              final currentLocation = await locationInitUseCase.getCurrentPositionFast();
+              final currentLocation = await locationInitUseCase
+                  .getCurrentPositionFast();
               if (currentLocation == null) {
-                showSnackBar(AppString.makesure_gps_is_enabled, type: SnackBarType.warning);
+                showSnackBar(
+                  AppString.makesure_gps_is_enabled,
+                  type: SnackBarType.warning,
+                );
                 emit(state.copyWith(isLoading: false));
                 _ignoreCameraIdle = false;
                 return;
@@ -273,7 +323,9 @@ Future<void> onCameraIdle() async {
                 return;
               }
 
-              final distance = polylineUseCase.calculateDistance(route.routes.first);
+              final distance = polylineUseCase.calculateDistance(
+                route.routes.first,
+              );
 
               emit(state.copyWith(isLoading: false));
               showModalBottomSheet(
@@ -282,7 +334,8 @@ Future<void> onCameraIdle() async {
                 shape: const RoundedRectangleBorder(
                   borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
                 ),
-                builder: (_) => ParkingBookingBottomSheet(data: data, distance: distance),
+                builder: (_) =>
+                    ParkingBookingBottomSheet(data: data, distance: distance),
               ).whenComplete(() {
                 Future.delayed(const Duration(milliseconds: 1000), () {
                   _ignoreCameraIdle = false;
@@ -309,7 +362,10 @@ Future<void> onCameraIdle() async {
           final gpsMarker = Marker(
             markerId: const MarkerId('gps'),
             position: LatLng(location.latitude, location.longitude),
-            icon: await const Icon(Icons.my_location, color: Colors.blue).toBitmapDescriptor(),
+            icon: await const Icon(
+              Icons.my_location,
+              color: Colors.blue,
+            ).toBitmapDescriptor(),
           );
           markers.add(gpsMarker);
         }
@@ -319,7 +375,7 @@ Future<void> onCameraIdle() async {
     } catch (e, st) {
       debugPrint('Error in onCameraIdle: $e\n$st');
     } finally {
-    _isLoading = false;
+      _isLoading = false;
+    }
   }
-}
 }

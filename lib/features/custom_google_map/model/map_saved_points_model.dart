@@ -14,10 +14,27 @@ class MapSavedPointModel {
   final double? latitude;
   @JsonKey(name: 'longitude')
   final double? longitude;
+  @JsonKey(name: 'ratting')
+  final double? ratting;
+  @JsonKey(name: 'reviews')
+  final int? totalCount;
 
-  MapSavedPointModel({this.id, this.price, this.chargerType, this.latitude, this.longitude});
+  @JsonKey(name: 'name')
+  final String? name;
+
+  MapSavedPointModel({
+    this.id,
+    this.price,
+    this.chargerType,
+    this.latitude,
+    this.longitude,
+    this.ratting,
+    this.totalCount,
+    this.name,
+  });
 
   factory MapSavedPointModel.fromJson(Map<String, dynamic> json) =>
       _$MapSavedPointModelFromJson(json);
+
   Map<String, dynamic> toJson() => _$MapSavedPointModelToJson(this);
 }
