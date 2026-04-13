@@ -4,112 +4,133 @@ part 'user_booking_model.g.dart';
 
 @JsonSerializable()
 class UserBookingModel {
-  @JsonKey(name: '_id')
-  final String? id;
-  @JsonKey(name: 'userId')
+  @JsonKey(name: "_id")
+  final String? Id;
+  @JsonKey(name: "userId")
   final String? userId;
-  @JsonKey(name: 'parkingPlaceOwnerId')
-  final ParkingPlaceOwner? parkingPlaceOwner;
-  @JsonKey(name: 'parkingPlaceId')
-  final ParkingPlaceId? parkingPlace;
-  @JsonKey(name: 'bookingDate')
-  final DateTime? bookingDate;
-  @JsonKey(name: 'startTime')
-  final DateTime? startTime;
-  @JsonKey(name: 'amount')
-  final int? amount;
-  @JsonKey(name: 'endTime')
-  final DateTime? endTime;
-  @JsonKey(name: 'status')
+  @JsonKey(name: "parkingPlaceOwnerId")
+  final ParkingPlaceOwnerId? parkingPlaceOwnerId;
+  @JsonKey(name: "parkingPlaceId")
+  final ParkingPlaceId? parkingPlaceId;
+  @JsonKey(name: "bookingDate")
+  final String? bookingDate;
+  @JsonKey(name: "startTime")
+  final String? startTime;
+  @JsonKey(name: "amount")
+  final double? amount;
+  @JsonKey(name: "endTime")
+  final String? endTime;
+  @JsonKey(name: "parkingPlaceName")
+  final String? parkingPlaceName;
+  @JsonKey(name: "status")
   final String? status;
-  @JsonKey(name: 'isPaid')
+  @JsonKey(name: "isPaid")
   final bool? isPaid;
-  @JsonKey(name: 'isDeleted')
+  @JsonKey(name: "isDeleted")
   final bool? isDeleted;
-  @JsonKey(name: 'createdAt')
-  final DateTime? createdAt;
-  @JsonKey(name: 'updatedAt')
-  final DateTime? updatedAt;
+  @JsonKey(name: "isUserReviewed")
+  final bool? isUserReviewed;
+  @JsonKey(name: "isParkingOwnerReviewed")
+  final bool? isParkingOwnerReviewed;
+  @JsonKey(name: "createdAt")
+  final String? createdAt;
+  @JsonKey(name: "updatedAt")
+  final String? updatedAt;
 
   UserBookingModel({
-    this.id,
+    this.Id,
     this.userId,
-    this.parkingPlaceOwner,
-    this.parkingPlace,
+    this.parkingPlaceOwnerId,
+    this.parkingPlaceId,
     this.bookingDate,
     this.startTime,
     this.amount,
     this.endTime,
+    this.parkingPlaceName,
     this.status,
     this.isPaid,
     this.isDeleted,
+    this.isUserReviewed,
+    this.isParkingOwnerReviewed,
     this.createdAt,
     this.updatedAt,
   });
 
-  factory UserBookingModel.fromJson(Map<String, dynamic> json) => _$UserBookingModelFromJson(json);
-  Map<String, dynamic> toJson() => _$UserBookingModelToJson(this);
+  UserBookingModel copyWith({bool? isPaid, String? status}) => UserBookingModel(
+    Id: Id,
+    userId: userId,
+    parkingPlaceOwnerId: parkingPlaceOwnerId,
+    parkingPlaceId: parkingPlaceId,
+    bookingDate: bookingDate,
+    startTime: startTime,
+    amount: amount,
+    endTime: endTime,
+    parkingPlaceName: parkingPlaceName,
+    status: status ?? this.status,
+    isPaid: isPaid ?? this.isPaid,
+    isDeleted: isDeleted,
+    isUserReviewed: isUserReviewed,
+    isParkingOwnerReviewed: isParkingOwnerReviewed,
+    createdAt: createdAt,
+    updatedAt: updatedAt,
+  );
 
-  UserBookingModel copyWith({
-    String? id,
-    String? userId,
-    ParkingPlaceOwner? parkingPlaceOwner,
-    ParkingPlaceId? parkingPlace,
-    DateTime? bookingDate,
-    DateTime? startTime,
-    int? amount,
-    DateTime? endTime,
-    String? status,
-    bool? isPaid,
-    bool? isDeleted,
-    DateTime? createdAt,
-    DateTime? updatedAt,
-  }) {
-    return UserBookingModel(
-      id: id ?? this.id,
-      userId: userId ?? this.userId,
-      parkingPlaceOwner: parkingPlaceOwner ?? this.parkingPlaceOwner,
-      parkingPlace: parkingPlace ?? this.parkingPlace,
-      bookingDate: bookingDate ?? this.bookingDate,
-      startTime: startTime ?? this.startTime,
-      amount: amount ?? this.amount,
-      endTime: endTime ?? this.endTime,
-      status: status ?? this.status,
-      isPaid: isPaid ?? this.isPaid,
-      isDeleted: isDeleted ?? this.isDeleted,
-      createdAt: createdAt ?? this.createdAt,
-      updatedAt: updatedAt ?? this.updatedAt,
-    );
+  factory UserBookingModel.fromJson(Map<String, dynamic> json) {
+    return _$UserBookingModelFromJson(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return _$UserBookingModelToJson(this);
+  }
+}
+
+@JsonSerializable()
+class ParkingPlaceOwnerId {
+  @JsonKey(name: "_id")
+  final String? Id;
+  @JsonKey(name: "fullName")
+  final String? fullName;
+
+  ParkingPlaceOwnerId({this.Id, this.fullName});
+
+  factory ParkingPlaceOwnerId.fromJson(Map<String, dynamic> json) {
+    return _$ParkingPlaceOwnerIdFromJson(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return _$ParkingPlaceOwnerIdToJson(this);
   }
 }
 
 @JsonSerializable()
 class ParkingPlaceId {
-  @JsonKey(name: '_id')
-  final String? id;
-  @JsonKey(name: 'name')
+  @JsonKey(name: "rating")
+  final double? rating;
+  @JsonKey(name: "reviews")
+  final int? reviews;
+  @JsonKey(name: "_id")
+  final String? Id;
+  @JsonKey(name: "name")
   final String? name;
-  @JsonKey(name: 'locationAddress')
+  @JsonKey(name: "locationAddress")
   final String? locationAddress;
-  @JsonKey(name: 'chargerType')
+  @JsonKey(name: "chargerType")
   final String? chargerType;
 
-  ParkingPlaceId({this.id, this.name, this.locationAddress, this.chargerType});
+  ParkingPlaceId({
+    this.rating,
+    this.reviews,
+    this.Id,
+    this.name,
+    this.locationAddress,
+    this.chargerType,
+  });
 
-  factory ParkingPlaceId.fromJson(Map<String, dynamic> json) => _$ParkingPlaceIdFromJson(json);
-  Map<String, dynamic> toJson() => _$ParkingPlaceIdToJson(this);
-}
+  factory ParkingPlaceId.fromJson(Map<String, dynamic> json) {
+    return _$ParkingPlaceIdFromJson(json);
+  }
 
-@JsonSerializable()
-class ParkingPlaceOwner {
-  @JsonKey(name: '_id')
-  final String? id;
-  @JsonKey(name: 'fullName')
-  final String? fullName;
-
-  ParkingPlaceOwner({this.id, this.fullName});
-
-  factory ParkingPlaceOwner.fromJson(Map<String, dynamic> json) =>
-      _$ParkingPlaceOwnerFromJson(json);
-  Map<String, dynamic> toJson() => _$ParkingPlaceOwnerToJson(this);
+  Map<String, dynamic> toJson() {
+    return _$ParkingPlaceIdToJson(this);
+  }
 }

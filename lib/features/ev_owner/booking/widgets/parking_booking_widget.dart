@@ -61,7 +61,7 @@ class ParkingBookingBottomSheet extends StatelessWidget {
                       child: GestureDetector(
                         onTap: () {
                           appRouter.push(
-                            RattingRoute(parkingId: data.id, isReadOnly: false),
+                            RattingRoute(parkingId: data.id, isReadOnly: true),
                           );
                         },
                         child: Column(

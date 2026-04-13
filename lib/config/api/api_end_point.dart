@@ -62,4 +62,5 @@ class ApiEndPoint {
   final String spentHistory = '$_baseUrl/payment/spent-history';
 
   final String reviews = '$_baseUrl/review-rating';
+  final String postReview = '$_baseUrl/review-rating/create-review-rating';
 }

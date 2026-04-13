@@ -331,6 +331,8 @@ class RattingRoute extends _i21.PageRouteInfo<RattingRouteArgs> {
     _i23.Key? key,
     String? parkingId,
     bool isReadOnly = true,
+    String? userId,
+    dynamic Function(double)? onRattingComplete,
     List<_i21.PageRouteInfo>? children,
   }) : super(
          RattingRoute.name,
@@ -338,6 +340,8 @@ class RattingRoute extends _i21.PageRouteInfo<RattingRouteArgs> {
            key: key,
            parkingId: parkingId,
            isReadOnly: isReadOnly,
+           userId: userId,
+           onRattingComplete: onRattingComplete,
          ),
          initialChildren: children,
        );
@@ -354,13 +358,21 @@ class RattingRoute extends _i21.PageRouteInfo<RattingRouteArgs> {
         key: args.key,
         parkingId: args.parkingId,
         isReadOnly: args.isReadOnly,
+        userId: args.userId,
+        onRattingComplete: args.onRattingComplete,
       );
     },
   );
 }
 
 class RattingRouteArgs {
-  const RattingRouteArgs({this.key, this.parkingId, this.isReadOnly = true});
+  const RattingRouteArgs({
+    this.key,
+    this.parkingId,
+    this.isReadOnly = true,
+    this.userId,
+    this.onRattingComplete,
+  });
 
   final _i23.Key? key;
 
@@ -368,9 +380,13 @@ class RattingRouteArgs {
 
   final bool isReadOnly;
 
+  final String? userId;
+
+  final dynamic Function(double)? onRattingComplete;
+
   @override
   String toString() {
-    return 'RattingRouteArgs{key: $key, parkingId: $parkingId, isReadOnly: $isReadOnly}';
+    return 'RattingRouteArgs{key: $key, parkingId: $parkingId, isReadOnly: $isReadOnly, userId: $userId, onRattingComplete: $onRattingComplete}';
   }
 
   @override
@@ -379,11 +395,13 @@ class RattingRouteArgs {
     if (other is! RattingRouteArgs) return false;
     return key == other.key &&
         parkingId == other.parkingId &&
-        isReadOnly == other.isReadOnly;
+        isReadOnly == other.isReadOnly &&
+        userId == other.userId;
   }
 
   @override
-  int get hashCode => key.hashCode ^ parkingId.hashCode ^ isReadOnly.hashCode;
+  int get hashCode =>
+      key.hashCode ^ parkingId.hashCode ^ isReadOnly.hashCode ^ userId.hashCode;
 }
 
 /// generated route for

@@ -13,10 +13,18 @@ import 'package:mygarage/features/ratting/model/review_model.dart';
 
 @RoutePage()
 class RattingScreen extends StatelessWidget {
-  const RattingScreen({super.key, this.parkingId, this.isReadOnly = true});
+  const RattingScreen({
+    super.key,
+    this.parkingId,
+    this.isReadOnly = true,
+    this.userId,
+    this.onRattingComplete,
+  });
 
   final bool isReadOnly;
   final String? parkingId;
+  final String? userId;
+  final Function(double ratting)? onRattingComplete;
 
   @override
   Widget build(BuildContext context) {
@@ -24,13 +32,16 @@ class RattingScreen extends StatelessWidget {
       appBar: AppBarSimple(title: AppString.feedback),
       body: CubitScope(
         create: () => RattingCubit(
+          onRattingComplete: onRattingComplete,
           parkingId: parkingId,
+          userId: userId,
           authCubit: context.read<AuthCubit>(),
         )..getReviews(),
         builder: (context, cubit, state) {
           return SmartListLoader(
             padding: const EdgeInsets.all(16),
             isLoading: state.isLoading,
+            limit: 10,
             appbar: isReadOnly == false
                 ? _ReviewPostingWidget(cubit: cubit, state: state)
                 : null,
@@ -71,7 +82,11 @@ class RattingScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // User avatar using CommonImage
-              CommonImage(src: review.image!, borderRadius: 24, size: 48),
+              CommonImage(
+                src: review.userId?.profile ?? '',
+                borderRadius: 24,
+                size: 48,
+              ),
               10.width,
 
               // User info (name and date)
@@ -80,16 +95,21 @@ class RattingScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     CommonText(
-                      text: review.name,
+                      text: review.userId?.fullName ?? '',
                       fontSize: 15,
                       fontWeight: FontWeight.bold,
                       textColor: Colors.black,
                     ),
-                    if (review.date != null && review.date!.isNotEmpty)
+                    if (review.createdAt != null &&
+                        review.createdAt!.isNotEmpty)
                       Padding(
                         padding: const EdgeInsets.only(top: 4),
                         child: CommonText(
-                          text: review.date!,
+                          text:
+                              DateTime.tryParse(
+                                review.createdAt ?? '',
+                              )?.checkTime ??
+                              '',
                           fontSize: 12,
                           textColor: Colors.grey.shade500,
                         ),
@@ -111,10 +131,10 @@ class RattingScreen extends StatelessWidget {
                     return Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 2),
                       child: Icon(
-                        index < review.rating.toInt()
+                        index < (review.rating?.toInt() ?? 0)
                             ? Icons.star
                             : Icons.star_border,
-                        color: AppColor.primary,
+                        color: Colors.amber,
                         size: 16,
                       ),
                     );
@@ -161,14 +181,13 @@ class _ReviewPostingWidgetState extends State<_ReviewPostingWidget> {
 
   @override
   void dispose() {
-    reviewController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(16),
       margin: const EdgeInsets.only(bottom: 6),
       decoration: BoxDecoration(
         color: AppColor.white,
@@ -253,18 +272,14 @@ class _ReviewPostingWidgetState extends State<_ReviewPostingWidget> {
             titleColor: Colors.white,
             buttonRadius: 12,
             isLoading: widget.state.isReviewPosting,
-            onTap: widget.state.isReviewPosting || reviewController.text.isEmpty
-                ? null
-                : () {
-                    widget.cubit.postReview(
-                      ratting: selectedRating,
-                      review: reviewController.text,
-                    );
-                    reviewController.clear();
-                    setState(() {
-                      selectedRating = 5.0;
-                    });
-                  },
+            onTap: () {
+              if (selectedRating > 0 && reviewController.text.isNotEmpty) {
+                widget.cubit.postReview(
+                  ratting: selectedRating,
+                  review: reviewController.text,
+                );
+              }
+            },
           ).center,
         ],
       ),

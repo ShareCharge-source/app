@@ -26,6 +26,7 @@ class PaymentWebView extends StatefulWidget {
     super.key,
     this.onFailed,
   });
+
   final String checkoutUrl; // The URL to load (payment URL)
   final Function onSuccess; // Callback for successful payment
   final Function onCancel; // Callback for canceled payment
@@ -91,7 +92,6 @@ class _PaymentWebViewState extends State<PaymentWebView> {
             if (request.url.contains('/payment/payment-success') ||
                 request.url.contains('/payment/success') ||
                 request.url.contains('stripe/success')) {
-                   
               final responce = await DioService.instance.request(
                 showMessage: true,
                 input: RequestInput(
@@ -102,7 +102,7 @@ class _PaymentWebViewState extends State<PaymentWebView> {
               );
               AppLogger.debug(responce.data.toString(), tag: 'Payment webview');
               if (responce.statusCode == 200) {
-                widget.onSuccess();
+                return widget.onSuccess();
               } else {
                 widget.onCancel();
               }
@@ -128,7 +128,9 @@ class _PaymentWebViewState extends State<PaymentWebView> {
       ..addJavaScriptChannel(
         'Toaster',
         onMessageReceived: (JavaScriptMessage message) {
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message.message)));
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(message.message)));
         },
       )
       ..loadRequest(Uri.parse(widget.checkoutUrl));
@@ -141,7 +143,8 @@ class _PaymentWebViewState extends State<PaymentWebView> {
     // #docregion platform_features
     if (controller.platform is AndroidWebViewController) {
       AndroidWebViewController.enableDebugging(true);
-      (controller.platform as AndroidWebViewController).setMediaPlaybackRequiresUserGesture(false);
+      (controller.platform as AndroidWebViewController)
+          .setMediaPlaybackRequiresUserGesture(false);
     }
     // #enddocregion platform_features
 
@@ -152,7 +155,10 @@ class _PaymentWebViewState extends State<PaymentWebView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppBarSimple(title: widget.title ?? AppString.pay_now, actions: []),
+      appBar: AppBarSimple(
+        title: widget.title ?? AppString.pay_now,
+        actions: [],
+      ),
       body: WebViewWidget(controller: _controller),
     );
   }
@@ -174,9 +180,9 @@ class NavigationControls extends StatelessWidget {
               await webViewController.goBack();
             } else {
               if (context.mounted) {
-                ScaffoldMessenger.of(
-                  context,
-                ).showSnackBar(const SnackBar(content: Text('No back history item')));
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('No back history item')),
+                );
               }
             }
           },
@@ -188,14 +194,17 @@ class NavigationControls extends StatelessWidget {
               await webViewController.goForward();
             } else {
               if (context.mounted) {
-                ScaffoldMessenger.of(
-                  context,
-                ).showSnackBar(const SnackBar(content: Text('No forward history item')));
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('No forward history item')),
+                );
               }
             }
           },
         ),
-        IconButton(icon: const Icon(Icons.replay), onPressed: webViewController.reload),
+        IconButton(
+          icon: const Icon(Icons.replay),
+          onPressed: webViewController.reload,
+        ),
       ],
     );
   }

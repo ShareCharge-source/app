@@ -9,6 +9,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mygarage/config/bloc/cubit_scope.dart';
 import 'package:mygarage/config/bloc/cubit_scope_value.dart';
 import 'package:mygarage/config/color/app_color.dart';
+import 'package:mygarage/config/route/app_router.dart';
+import 'package:mygarage/config/route/app_router.gr.dart';
 import 'package:mygarage/constant/app_string.dart';
 import 'package:mygarage/constant/constants.dart';
 import 'package:mygarage/coreFeature/navigation/common_cubit/parking_overview_cubit.dart';
@@ -38,47 +40,46 @@ class ParkOwnerHome extends StatelessWidget {
                   onLoadMore: (page) => homeCubit.getBookingList(page: page),
                   appbar: _header(context, overviewState.value),
                   itemBuilder: (context, index) {
-                    return _buildBookingItem(
-                      homeState.bookingList[index]);
+                    return _buildBookingItem(homeState.bookingList[index]);
                   },
                 ),
               );
             },
           );
-        }
+        },
       ),
     );
   }
 
   Widget _header(BuildContext context, ParkingOverviewModel model) {
     return Column(
+      children: [
+        Row(
           children: [
-            Row(
-              children: [
-                Expanded(
-                  child: _buildStatCard(
-                    AppString.active_sessions,
+            Expanded(
+              child: _buildStatCard(
+                AppString.active_sessions,
                 model.allActiveSession.toString(),
-                    Icons.directions_car,
-                    Colors.blue,
-                  ),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: _buildStatCard(
-                    AppString.pending_sessions,
-                model.allPendingSession.toString(),
-                    Icons.assignment_late,
-                    Colors.orange,
-                  ),
-                ),
-              ],
+                Icons.directions_car,
+                Colors.blue,
+              ),
             ),
-            const SizedBox(height: 16),
-            // Total Earning Card
+            const SizedBox(width: 16),
+            Expanded(
+              child: _buildStatCard(
+                AppString.pending_sessions,
+                model.allPendingSession.toString(),
+                Icons.assignment_late,
+                Colors.orange,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 16),
+        // Total Earning Card
         _buildEarningCard(model),
-            15.height,
-            _onColapse(),
+        15.height,
+        _onColapse(),
       ],
     );
   }
@@ -95,7 +96,13 @@ class ParkOwnerHome extends StatelessWidget {
     ],
   );
 
-  Widget _buildStatCard(String title, String value, IconData icon, Color color, {String? subText}) {
+  Widget _buildStatCard(
+    String title,
+    String value,
+    IconData icon,
+    Color color, {
+    String? subText,
+  }) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -112,9 +119,10 @@ class ParkOwnerHome extends StatelessWidget {
             textColor: Colors.grey,
             suffix: Icon(icon, color: color, size: 20),
           ),
- 
+
           CommonText(text: value, fontSize: 24, textColor: color),
-          if (subText != null) CommonText(text: subText, fontSize: 12, textColor: Colors.grey),
+          if (subText != null)
+            CommonText(text: subText, fontSize: 12, textColor: Colors.grey),
         ],
       ),
     );
@@ -134,9 +142,15 @@ class ParkOwnerHome extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(AppString.total_earning, style: const TextStyle(color: Colors.blueGrey)),
+              Text(
+                AppString.total_earning,
+                style: const TextStyle(color: Colors.blueGrey),
+              ),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 4,
+                ),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
@@ -151,7 +165,11 @@ class ParkOwnerHome extends StatelessWidget {
           const SizedBox(height: 8),
           CommonText(
             text: state.totalEarningForthisMonths.toString(),
-            style: const TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Colors.black),
+            style: const TextStyle(
+              fontSize: 32,
+              fontWeight: FontWeight.bold,
+              color: Colors.black,
+            ),
           ),
         ],
       ),
@@ -167,7 +185,8 @@ class ParkOwnerHome extends StatelessWidget {
         padding: const EdgeInsets.all(12),
         child: Row(
           children: [
-            CommonImage(src: model.userId?.profile ?? '',
+            CommonImage(
+              src: model.userId?.profile ?? '',
               size: 50,
               borderRadius: 50,
             ),
@@ -179,13 +198,46 @@ class ParkOwnerHome extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      CommonText(
-                        text: model.userId?.fullName ?? '',
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
+                      // CommonText(
+                      //   text: model.userId?.fullName ?? '',
+                      //   fontSize: 16,
+                      //   fontWeight: FontWeight.bold,
+                      // ),
+                      GestureDetector(
+                        onTap: () {
+                          appRouter.push(
+                            RattingRoute(
+                              parkingId: model.id,
+                              userId: model.userId?.id,
+                              isReadOnly: true,
+                            ),
+                          );
+                        },
+                        child: Column(
+                          mainAxisAlignment: .start,
+                          crossAxisAlignment: .start,
+                          children: [
+                            CommonText(
+                              text: model.userId?.fullName ?? '',
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            CommonRatingBar(
+                              rating: model.userId?.rating ?? 0,
+                              size: 18,
+                              spacing: 0,
+                              totalCount: model.userId?.reviews ?? 0,
+                            ),
+                          ],
+                        ),
                       ),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 2,
+                        ),
                         margin: const EdgeInsets.only(right: 6),
                         decoration: BoxDecoration(
                           color: Colors.green.withOpacity(0.1),
@@ -222,7 +274,11 @@ class ParkOwnerHome extends StatelessWidget {
                   ),
                   Row(
                     children: [
-                      Icon(Icons.calendar_today, size: 12, color: AppColor.textGray),
+                      Icon(
+                        Icons.calendar_today,
+                        size: 12,
+                        color: AppColor.textGray,
+                      ),
                       4.width,
                       CommonText(
                         text: model.bookingDate?.date ?? '',
@@ -230,10 +286,15 @@ class ParkOwnerHome extends StatelessWidget {
                         textColor: AppColor.textGray,
                       ),
                       12.width,
-                      Icon(Icons.access_time, size: 12, color: AppColor.textGray),
+                      Icon(
+                        Icons.access_time,
+                        size: 12,
+                        color: AppColor.textGray,
+                      ),
                       4.width,
                       CommonText(
-                        text: "${model.startTime?.time} - ${model.endTime?.time}",
+                        text:
+                            "${model.startTime?.time} - ${model.endTime?.time}",
                         fontSize: 11,
                         textColor: AppColor.textGray,
                       ),

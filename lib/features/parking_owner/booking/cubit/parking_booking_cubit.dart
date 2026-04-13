@@ -22,7 +22,14 @@ class ParkingBookingCubit extends SafeCubit<ParkingBookingState> {
   String? searchTerm;
 
   void changeTab(ParkingBookingTab tab) {
-    emit(state.copyWith(selectedTab: tab, isUpcoming: false, isLoading: false, cleaneDate: true));
+    emit(
+      state.copyWith(
+        selectedTab: tab,
+        isUpcoming: false,
+        isLoading: false,
+        cleaneDate: true,
+      ),
+    );
     getBookingList(isRefresh: true);
   }
 
@@ -32,7 +39,13 @@ class ParkingBookingCubit extends SafeCubit<ParkingBookingState> {
   }
 
   void changeUpcoming() {
-    emit(state.copyWith(isUpcoming: !state.isUpcoming, isLoading: false, cleaneDate: true));
+    emit(
+      state.copyWith(
+        isUpcoming: !state.isUpcoming,
+        isLoading: false,
+        cleaneDate: true,
+      ),
+    );
     getBookingList(isRefresh: true);
   }
 
@@ -64,9 +77,12 @@ class ParkingBookingCubit extends SafeCubit<ParkingBookingState> {
           if (state.selectedTab == ParkingBookingTab.ACTIVE ||
               state.selectedTab == ParkingBookingTab.HISTORY)
             'status': 'accept',
-          if (state.selectedTab == ParkingBookingTab.ACTIVE) 'dateTime': DateTime.now().toString(),
-          if (state.date != null) 'date': DateFormat('yyyy-MM-dd').format(state.date!),
-          if (state.selectedTab == ParkingBookingTab.ACTIVE && !state.isUpcoming)
+          if (state.selectedTab == ParkingBookingTab.ACTIVE)
+            'dateTime': DateTime.now().toString(),
+          if (state.date != null)
+            'date': DateFormat('yyyy-MM-dd').format(state.date!),
+          if (state.selectedTab == ParkingBookingTab.ACTIVE &&
+              !state.isUpcoming)
             'booking': 'active',
           if (state.selectedTab == ParkingBookingTab.ACTIVE && state.isUpcoming)
             'booking': 'upcoming',
@@ -74,12 +90,25 @@ class ParkingBookingCubit extends SafeCubit<ParkingBookingState> {
           'limit': 10,
         },
       ),
-      responseBuilder: (data) =>
-          List<POwnerBookingModel>.from(data.map((x) => POwnerBookingModel.fromJson(x))),
+      responseBuilder: (data) => List<POwnerBookingModel>.from(
+        data.map((x) => POwnerBookingModel.fromJson(x)),
+      ),
     );
     emit(
-      state.copyWith(isLoading: false, bookingList: [...state.bookingList, ...result.data ?? []]),
+      state.copyWith(
+        isLoading: false,
+        bookingList: [...state.bookingList, ...result.data ?? []],
+      ),
     );
+  }
+
+  Future<void> onRattingComplete({
+    required double ratting,
+    required int index,
+  }) async {
+    final list = List<POwnerBookingModel>.from(state.bookingList);
+    list[index] = list[index].copyWith(ratting: ratting);
+    emit(state.copyWith(bookingList: list));
   }
 
   Future<void> changeStatus(int index, bool isAccept) async {
