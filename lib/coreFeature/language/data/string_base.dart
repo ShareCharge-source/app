@@ -2,17 +2,18 @@ abstract class AppStringBase {
   final String get_started = 'Get Started';
   final String continueString = 'Continue';
   final String welcome_to_sharecharge = 'Welcome to ShareCharge';
+
   final String find_ev_charging_points_and_rental_parking_spaces_easily =
-      'Find EV charging points and rental parking spaces easily';
+      'EV charging spots and rent parking spaces with ease.';
   final String search_book_charging_points = 'Search & Book Charging Points';
   final String
   quickly_find_nearby_charging_stations_and_reserve_your_spot_directly =
-      'Quickly find nearby charging stations and reserve your spot directly.';
+      'Quickly locate nearby charging stations and reserve your spot instantly.';
 
   final String rent_your_parking_space = 'Rent Your Parking Space';
 
   final String earn_money_with_your_parking_spaces_by_offering_ev_charging =
-      'Earn money with your parking spaces by offering EV charging.';
+      'Turn your parking spots into earnings by offering EV charging.';
 
   //signin screen
 

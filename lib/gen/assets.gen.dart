@@ -61,6 +61,9 @@ class $AssetsImagesGen {
   AssetGenImage get placeMap =>
       const AssetGenImage('assets/images/place_map.png');
 
+  /// File path: assets/images/seperator.svg
+  String get seperator => 'assets/images/seperator.svg';
+
   /// List of all assets
   List<dynamic> get values => [
     appIcon,
@@ -73,6 +76,7 @@ class $AssetsImagesGen {
     onboarding3,
     onboardingLine,
     placeMap,
+    seperator,
   ];
 }
 

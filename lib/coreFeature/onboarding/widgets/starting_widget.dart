@@ -8,12 +8,12 @@
  * @Date: 2026-02-02 12:34:12
  * @Email: km.muzahid@gmail.com
  */
+import 'package:core_kit/app_bar/common_app_bar.dart';
 import 'package:core_kit/button/common_button.dart';
 import 'package:core_kit/image/common_image.dart';
 import 'package:core_kit/utils/core_screen_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:mygarage/config/color/app_color.dart';
 import 'package:mygarage/coreFeature/language/cubit/language_cubit.dart';
 import 'package:mygarage/coreFeature/language/data/de.dart';
 import 'package:mygarage/coreFeature/language/data/en.dart';
@@ -29,17 +29,24 @@ class StartingWidget extends StatelessWidget {
     return Container(
       width: double.infinity,
       height: double.infinity,
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [AppColor.secondary, AppColor.primary],
-          stops: const [0.2, 0.9],
+          colors: [Color(0xFF3BA54B), Color(0xff096533)],
+          stops: [0.0, 0.4],
         ),
       ),
       padding: EdgeInsets.symmetric(horizontal: 90.w),
       child: Column(
         children: [
+          CommonAppBar(
+            disableBack: true,
+            hideBack: true,
+            appbarConfig: AppbarConfig(
+              decoration: () => BoxDecoration(color: Colors.transparent),
+            ),
+          ),
           const Spacer(),
           CommonImage(src: Assets.images.appIcon.path, fill: BoxFit.contain),
           const Spacer(),

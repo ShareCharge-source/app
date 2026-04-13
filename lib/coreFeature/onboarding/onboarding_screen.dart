@@ -7,7 +7,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:core_kit/core_kit.dart';
 import 'package:flutter/material.dart';
-import 'package:mygarage/config/color/app_color.dart';
 import 'package:mygarage/config/route/app_router.dart';
 import 'package:mygarage/config/route/app_router.gr.dart';
 import 'package:mygarage/constant/app_string.dart' show AppString, En;
@@ -69,74 +68,87 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: !showPages
-          ? null
-          : CommonAppBar(
-              disableBack: true,
-              hideBack: true,
-              appbarConfig: AppbarConfig(
-                height: 160,
-                leadingAlignment: .topCenter,
-                titleAlignment: .bottomCenter,
-                decoration: () => BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [AppColor.secondary, AppColor.primary],
-                  ),
-                  borderRadius: const BorderRadius.only(
-                    bottomLeft: Radius.circular(25),
-                    bottomRight: Radius.circular(25),
-                  ),
-                ),
-              ),
-
-              titleWidget: CommonImage(
-                src: Assets.images.appIcon.path,
-                width: 215,
-                height: 86,
-              ),
-            ),
       body: showPages
-          ? Column(
-              children: [
-                SizedBox(
-                  height:
-                      MediaQuery.of(context).size.height * 0.6, // 75% of screen
-                  child: PageView.builder(
-                    controller: pageController,
-                    itemCount: pages.length,
-                    itemBuilder: (context, index) {
-                      return _page(
-                        pages[index]['title']!(),
-                        pages[index]['subtitle']!(),
-                        pages[index]['image']!(),
-                      );
-                    },
+          ? Container(
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [Color(0xFF3BA54B), Color(0xff096533)],
+                  stops: [0.0, 0.4],
+                ),
+              ),
+              child: Column(
+                children: [
+                  CommonAppBar(
+                    disableBack: true,
+                    hideBack: true,
+                    appbarConfig: AppbarConfig(
+                      decoration: () =>
+                          BoxDecoration(color: Colors.transparent),
+                    ),
                   ),
-                ),
-                10.height,
-                _pageIndicator(),
-                20.height,
+                  CommonImage(
+                    src: Assets.images.appIcon.path,
+                    width: 215,
+                    height: 86,
+                    enableAspectRatio: true,
+                  ),
+                  8.height,
+                  CommonImage(
+                    src: Assets.images.seperator,
+                    width: CoreScreenUtils.deviceSize.width * .7,
+                    enableAspectRatio: true,
+                  ),
+                  SizedBox(
+                    height:
+                        MediaQuery.of(context).size.height *
+                        0.5, // 75% of screen
+                    child: PageView.builder(
+                      controller: pageController,
+                      itemCount: pages.length,
+                      itemBuilder: (context, index) {
+                        return _page(
+                          pages[index]['title']!(),
+                          pages[index]['subtitle']!(),
+                          pages[index]['image']!(),
+                        );
+                      },
+                    ),
+                  ),
+                  20.height,
+                  _pageIndicator(),
+                  20.height,
 
-                CommonButton(
-                  onTap: () {
-                    if (pageController.page == pages.length - 1) {
-                      appRouter.replace(const LoginRoute());
-                    } else {
-                      pageController.nextPage(
-                        duration: const Duration(milliseconds: 300),
-                        curve: Curves.ease,
-                      );
-                    }
-                  },
-                  buttonWidth: 221,
+                  Padding(
+                    padding: const .symmetric(horizontal: 16),
+                    child: CommonButton(
+                      gradient: const LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [Color(0xFF3BA54B), Color(0xff096533)],
+                        stops: [0.2, 0.9],
+                      ),
+                      onTap: () {
+                        if (pageController.page == pages.length - 1) {
+                          appRouter.replace(const LoginRoute());
+                        } else {
+                          pageController.nextPage(
+                            duration: const Duration(milliseconds: 300),
+                            curve: Curves.ease,
+                          );
+                        }
+                      },
+                      buttonWidth: .infinity,
 
-                  titleText: pageIndex == pages.length - 1
-                      ? AppString.continueString
-                      : AppString.next,
-                ),
-              ],
+                      titleText: pageIndex == pages.length - 1
+                          ? AppString.continueString
+                          : AppString.next,
+                    ),
+                  ),
+                  const Spacer(),
+                ],
+              ),
             )
           : StartingWidget(
               onTap: () {
@@ -154,11 +166,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       children: List.generate(pages.length, (index) {
         return Container(
           margin: const EdgeInsets.symmetric(horizontal: 4),
-          width: 8,
+          width: pageIndex == index ? 12 : 8,
           height: 8,
           decoration: BoxDecoration(
-            color: pageIndex == index ? AppColor.primary : Colors.grey,
-            shape: BoxShape.circle,
+            color: pageIndex == index ? Colors.white : Colors.grey,
+            borderRadius: BorderRadius.circular(4),
           ),
         );
       }),
@@ -173,30 +185,34 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           children: [
             CommonText(
               text: title,
-              fontSize: 24.sp,
+              fontSize: 28,
               fontWeight: FontWeight.w600,
-              textAlign: TextAlign.left,
-              left: 10,
-              right: 10,
+              textColor: Colors.white,
+              textAlign: TextAlign.center,
+              left: 16,
+              right: 16,
             ),
+            10.height,
             CommonText(
               text: subtitle,
-              fontSize: 16.sp,
+              fontSize: 16,
               fontWeight: FontWeight.w400,
-              textAlign: TextAlign.left,
-              left: 10,
-              right: 10,
+              textColor: Colors.white.withValues(alpha: 0.8),
+              textAlign: TextAlign.center,
+              isDescription: true,
+              left: 16,
+              right: 16,
             ),
           ],
         ),
-        AspectRatio(
-          aspectRatio: 1,
-          child: CommonImage(
-            src: image,
-            width: double.infinity,
-            fill: BoxFit.fitWidth,
-          ),
+        4.height,
+        CommonImage(
+          src: Assets.images.seperator,
+          width: CoreScreenUtils.deviceSize.width * .7,
+          enableAspectRatio: true,
         ),
+        4.height,
+        CommonImage(src: image, width: double.infinity, fill: BoxFit.fill),
       ],
     );
   }

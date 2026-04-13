@@ -7,7 +7,6 @@ import 'package:auto_route/auto_route.dart';
 import 'package:core_kit/core_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:mygarage/config/color/app_color.dart';
 import 'package:mygarage/coreFeature/auth/cubit/auth_cubit.dart';
 import 'package:mygarage/gen/assets.gen.dart';
 
@@ -21,27 +20,36 @@ class SplashScreen extends StatelessWidget {
       context.read<AuthCubit>().init();
     });
     return Scaffold(
-      
       body: Container(
         width: double.infinity,
         height: double.infinity,
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [AppColor.secondary, AppColor.primary],
-            stops: const [0.2, 0.9],
+            colors: [Color(0xFF3BA54B), Color(0xff096533)],
+            stops: [0.0, 0.4],
           ),
         ),
         padding: EdgeInsets.symmetric(horizontal: 90.w),
-        child: Center(
-          child: CommonImage(
-            src: Assets.images.appIcon.path,
-            fill: BoxFit.contain,
-            width: MediaQuery.of(context).size.width * 0.54,
-          ),
+        child: Column(
+          children: [
+            CommonAppBar(
+              disableBack: true,
+              hideBack: true,
+              appbarConfig: AppbarConfig(
+                decoration: () => BoxDecoration(color: Colors.transparent),
+              ),
+            ),
+            const Spacer(),
+            CommonImage(
+              src: Assets.images.appIcon.path,
+              fill: BoxFit.contain,
+              width: MediaQuery.of(context).size.width * 0.54,
+            ),
+            const Spacer(),
+          ],
         ),
-            
       ),
     );
   }

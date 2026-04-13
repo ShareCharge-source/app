@@ -18,20 +18,25 @@ class De extends AppStringBase {
   final String continueString = 'Doorgaan';
   @override
   final String welcome_to_sharecharge = 'Welkom bij ShareCharge';
+
   @override
   final String find_ev_charging_points_and_rental_parking_spaces_easily =
-      'Vind eenvoudig EV-laadpunten en huurparkeerplaatsen';
+      'Finden Sie mühelos EV-Ladestationen und mietbare Parkplätze.';
+
   @override
-  final String search_book_charging_points = 'Zoek en boek laadpunten';
+  final String search_book_charging_points = 'Ladestationen suchen & buchen';
+
   @override
   final String
   quickly_find_nearby_charging_stations_and_reserve_your_spot_directly =
-      'Vind snel laadstations in de buurt en reserveer direct je plek';
+      'Finden Sie schnell nahegelegene Ladestationen und reservieren Sie Ihren Platz direkt.';
+
   @override
-  final String rent_your_parking_space = 'Verhuur je parkeerplaats';
+  final String rent_your_parking_space = 'Vermieten Sie Ihren Parkplatz';
+
   @override
   final String earn_money_with_your_parking_spaces_by_offering_ev_charging =
-      'Verdien geld met je parkeerplaats door EV-laden aan te bieden';
+      'Verdienen Sie Geld mit Ihren Parkplätzen, indem Sie EV-Ladestationen anbieten.';
 
   @override
   final String sign_in_now = 'Nu inloggen';
