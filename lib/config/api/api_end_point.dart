@@ -4,7 +4,8 @@
  * @Email: km.muzahid@gmail.com
  */
 
-String _domain = 'http://10.10.7.65:5000';
+// String _domain = 'http://10.10.7.65:5000';
+String _domain = 'https://humayon5000.binarybards.online';
 String _baseUrl = '$_domain/api/v1';
 
 class ApiEndPoint {

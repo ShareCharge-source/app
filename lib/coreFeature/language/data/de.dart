@@ -13,37 +13,6 @@ class De extends AppStringBase {
   De._();
 
   @override
-  final String get_started = 'Aan de slag';
-  @override
-  final String continueString = 'Doorgaan';
-  @override
-  final String welcome_to_sharecharge = 'Welkom bij ShareCharge';
-
-  @override
-  final String find_ev_charging_points_and_rental_parking_spaces_easily =
-      'Finden Sie mühelos EV-Ladestationen und mietbare Parkplätze.';
-
-  @override
-  final String search_book_charging_points = 'Ladestationen suchen & buchen';
-
-  @override
-  final String
-  quickly_find_nearby_charging_stations_and_reserve_your_spot_directly =
-      'Finden Sie schnell nahegelegene Ladestationen und reservieren Sie Ihren Platz direkt.';
-
-  @override
-  final String rent_your_parking_space = 'Vermieten Sie Ihren Parkplatz';
-
-  @override
-  final String earn_money_with_your_parking_spaces_by_offering_ev_charging =
-      'Verdienen Sie Geld mit Ihren Parkplätzen, indem Sie EV-Ladestationen anbieten.';
-
-  @override
-  final String sign_in_now = 'Nu inloggen';
-  @override
-  final String please_sign_in_to_continue_our_app =
-      'Log in om door te gaan met de app';
-  @override
   final String forget_password = 'Wachtwoord vergeten?';
   @override
   final String sign_in_as_parking_owner = 'Inloggen als parkeereigenaar';
@@ -59,6 +28,41 @@ class De extends AppStringBase {
   final String privacy_policy = 'Privacybeleid';
   @override
   final String terms_and_condition = 'Algemene voorwaarden';
+
+  @override
+  final String get_started = 'Aan de slag';
+
+  @override
+  final String continueString = 'Doorgaan';
+
+  @override
+  final String welcome_to_sharecharge = 'Welkom bij ShareCharge';
+
+  @override
+  final String find_ev_charging_points_and_rental_parking_spaces_easily =
+      'Vind eenvoudig EV-laadpunten en huurparkeerplaatsen.';
+
+  @override
+  final String search_book_charging_points = 'Laadpunten zoeken en reserveren';
+
+  @override
+  final String
+  quickly_find_nearby_charging_stations_and_reserve_your_spot_directly =
+      'Vind snel laadstations in de buurt en reserveer direct je plek.';
+
+  @override
+  final String rent_your_parking_space = 'Verhuur je parkeerplaats';
+
+  @override
+  final String earn_money_with_your_parking_spaces_by_offering_ev_charging =
+      'Verdien geld met je parkeerplaatsen door EV-laadpunten aan te bieden.';
+
+  @override
+  final String sign_in_now = 'Nu inloggen';
+
+  @override
+  final String please_sign_in_to_continue_our_app =
+      'Log in om de app te blijven gebruiken';
 
   @override
   final String please_fill_the_details_and_create_account =

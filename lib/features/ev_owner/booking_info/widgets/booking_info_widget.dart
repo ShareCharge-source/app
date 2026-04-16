@@ -47,7 +47,7 @@ class BookingInfoCard extends StatelessWidget {
                     onTap: () {
                       appRouter.push(
                         RattingRoute(
-                          parkingId: booking.parkingPlaceId?.Id,
+                          parkingId: booking.Id,
                           isReadOnly: booking.isUserReviewed != false,
                         ),
                       );

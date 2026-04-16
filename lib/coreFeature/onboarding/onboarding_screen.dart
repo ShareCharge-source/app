@@ -103,7 +103,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   SizedBox(
                     height:
                         MediaQuery.of(context).size.height *
-                        0.5, // 75% of screen
+                        0.5, // 75% of screean
                     child: PageView.builder(
                       controller: pageController,
                       itemCount: pages.length,
